@@ -405,6 +405,7 @@ const MODULOS_MENU = [
   { id: 'planilhas', ic: '📋', nome: 'Planilhas', dono: true },
   { id: 'depositos', ic: '📦', nome: 'Depósitos e estoque', dono: true },
   { id: 'guilda', ic: '🏆', nome: 'Guilda da equipe', dono: false },
+  { id: 'site', ic: '🌐', nome: 'Site (conteúdo)', dono: true },
   { id: 'chat', ic: '💬', nome: 'Equipe — tempo real', dono: false }
 ];
 function montaMenu() {
@@ -436,6 +437,7 @@ async function abre(id) {
     else if (id === 'planilhas') await viewPlanilhas();
     else if (id === 'depositos') await viewDepositos();
     else if (id === 'guilda') await viewGuilda();
+    else if (id === 'site') await viewSite();
     else if (id === 'chat') await viewChat();
     else await viewGenerico(id);
   } catch (e) {
@@ -469,6 +471,8 @@ const MODULOS = {
       { k: 'admissao', l: 'Admissão', t: 'date' },
       { k: 'status', l: 'Status', t: 'select', opts: ['ativo', 'inativo', 'ferias'], def: 'ativo' },
       { k: 'bio', l: 'Cartão de visitas (bio)', t: 'textarea' },
+      { k: 'foto', l: 'Foto no site', t: 'img' },
+      { k: 'tags', l: 'Tags do site (separadas por vírgula)' },
       { k: 'publico', l: 'Exibir no site público', t: 'check' },
       { k: 'ordem', l: 'Ordem no site', t: 'number' },
       { k: 'obs', l: 'Observações', t: 'textarea' }
@@ -559,6 +563,43 @@ const MODULOS = {
     formato: { faturamento: brl, custos: brl },
     especial: 'resultados',
     ordem: 'periodo'
+  },
+  site_videos: {
+    tabela: 'site_videos', titulo: 'Vídeos do site', donoWrite: true,
+    cols: [
+      { k: 'titulo', l: 'Título do vídeo' },
+      { k: 'url', l: 'Link do YouTube', req: true },
+      { k: 'ordem', l: 'Ordem', t: 'number', def: 0 },
+      { k: 'ativo', l: 'Visível no site', t: 'check', def: true }
+    ],
+    mostrar: ['titulo', 'url', 'ordem', 'ativo'],
+    ordem: 'ordem',
+    valida: (o) => ytIdG(o.url) ? null : 'Cole um link do YouTube válido (youtube.com ou youtu.be).',
+    depois: () => abre('site')
+  },
+  site_vagas: {
+    tabela: 'site_vagas', titulo: 'Vagas do site', donoWrite: true,
+    cols: [
+      { k: 'tag', l: 'Selo (ex.: Técnico · CLT ou PJ)' },
+      { k: 'titulo', l: 'Título da vaga', req: true },
+      { k: 'descricao', l: 'Descrição', t: 'textarea' },
+      { k: 'ordem', l: 'Ordem', t: 'number', def: 0 },
+      { k: 'ativo', l: 'Visível no site', t: 'check', def: true }
+    ],
+    mostrar: ['titulo', 'tag', 'ordem', 'ativo'],
+    ordem: 'ordem',
+    depois: () => abre('site')
+  },
+  site_trabalhos: {
+    tabela: 'site_trabalhos', titulo: 'Foto da galeria', donoWrite: true,
+    cols: [
+      { k: 'titulo', l: 'Título (aparece ao passar o mouse)' },
+      { k: 'ordem', l: 'Ordem', t: 'number', def: 0 },
+      { k: 'ativo', l: 'Visível no site', t: 'check', def: true }
+    ],
+    mostrar: ['titulo', 'ordem', 'ativo'],
+    ordem: 'ordem',
+    depois: () => abre('site')
   }
 };
 
@@ -573,9 +614,10 @@ function fmtCelula(mod, c, row) {
   return esc(v);
 }
 
-async function viewGenerico(id) {
+async function viewGenerico(id, alvoSel) {
   const mod = MODULOS[id];
-  if (!mod) { $('#view').innerHTML = '<div class="vazio">Módulo não encontrado.</div>'; return; }
+  const alvo = document.querySelector(alvoSel || '#view');
+  if (!mod) { alvo.innerHTML = '<div class="vazio">Módulo não encontrado.</div>'; return; }
   const podeEscrever = eDono();
   const { data, error } = await supabase.from(mod.tabela).select('*').order(mod.ordem || 'criado_em', { ascending: (mod.ordem || 'criado_em') !== 'criado_em' });
   if (error) throw new Error(error.message);
@@ -614,7 +656,7 @@ async function viewGenerico(id) {
     </div>
     ${rows.length === 0 ? '<div class="vazio" style="margin-top:14px">Nada por aqui ainda. Clique em “＋ Novo” para cadastrar.</div>' : ''}
   `;
-  $('#view').innerHTML = html;
+  alvo.innerHTML = html;
 
   $('#gBusca').oninput = (e) => {
     const q = e.target.value.trim().toLowerCase();
@@ -627,7 +669,7 @@ async function viewGenerico(id) {
       b.onclick = async () => {
         if (!confirm('Excluir este registro?')) return;
         const { error: e } = await supabase.from(mod.tabela).delete().eq('id', b.dataset.del);
-        if (e) toast('Erro: ' + e.message, true); else { toast('Excluído.'); abre(id); }
+        if (e) toast('Erro: ' + e.message, true); else { toast('Excluído.'); if (mod.depois) await mod.depois(); else abre(id); }
       };
     });
   }
@@ -660,7 +702,7 @@ function resultadosCharte(rows) {
     <div class="cards">${lucros}</div>`;
 }
 
-function formGenerico(mod, row) {
+function formGenerico(mod, row, apos) {
   const campos = mod.cols.map((c) => {
     const v = row ? row[c.k] : (typeof c.def === 'function' ? c.def() : (c.def ?? ''));
     const id = 'f_' + c.k;
@@ -668,6 +710,7 @@ function formGenerico(mod, row) {
     if (c.t === 'textarea') inp = `<textarea id="${id}">${esc(v ?? '')}</textarea>`;
     else if (c.t === 'select') inp = `<select id="${id}">${(c.opts || []).map((o) => `<option value="${esc(o)}" ${v === o ? 'selected' : ''}>${esc(String(o).replace('_', ' '))}</option>`).join('')}</select>`;
     else if (c.t === 'check') inp = `<label class="checkline"><input type="checkbox" id="${id}" ${v ? 'checked' : ''}> Sim</label>`;
+    else if (c.t === 'img') inp = `<input type="file" id="${id}" accept="image/*"><div style="margin-top:6px">${v ? `<img src="${esc(v)}" style="max-height:60px;border-radius:8px">` : '<span style="font-size:12px;color:var(--muted)">nenhuma imagem</span>'}</div>`;
     else if (c.t === 'date') inp = `<input type="date" id="${id}" value="${esc(v ?? '')}">`;
     else if (c.t === 'time') inp = `<input type="time" id="${id}" value="${esc(v ?? '')}">`;
     else if (c.t === 'number' || c.t === 'money') inp = `<input type="number" step="${c.t === 'money' ? '0.01' : '1'}" id="${id}" value="${esc(v ?? '')}">`;
@@ -679,22 +722,238 @@ function formGenerico(mod, row) {
     for (const c of mod.cols) {
       const el = $('#f_' + c.k);
       if (c.t === 'check') obj[c.k] = el.checked;
+      else if (c.t === 'img') {
+        const f = el.files && el.files[0];
+        if (f) {
+          if (f.size > 8 * 1024 * 1024) { toast('Imagem muito grande (máx. 8 MB).', true); return; }
+          const blob = await comprimeImagem(f);
+          const caminho = `site/${mod.tabela}/${Date.now()}-${f.name.replace(/[^\w.-]/g, '_')}`;
+          const { error: up } = await supabase.storage.from('gestao').upload(caminho, blob);
+          if (up) { toast('Falha no envio: ' + up.message, true); return; }
+          const { data: pub } = supabase.storage.from('gestao').getPublicUrl(caminho);
+          obj[c.k] = pub.publicUrl;
+        } else obj[c.k] = row ? row[c.k] : null;
+      }
       else if (c.t === 'number' || c.t === 'money') obj[c.k] = el.value === '' ? null : Number(el.value);
       else obj[c.k] = el.value === '' ? null : el.value;
     }
     for (const c of mod.cols) {
       if (c.req && (obj[c.k] === null || obj[c.k] === '')) { toast('Preencha: ' + c.l, true); return; }
     }
+    if (mod.valida) { const msg = mod.valida(obj); if (msg) { toast(msg, true); return; } }
     let res;
     if (row) res = await supabase.from(mod.tabela).update(obj).eq('id', row.id);
     else res = await supabase.from(mod.tabela).insert(Object.assign({ empresa_id: EMPRESA_ID }, obj));
     if (res.error) { toast('Erro: ' + res.error.message, true); return; }
     fechaModal();
     toast('Salvo!');
-    abre(idFromTitulo(mod));
+    if (apos) await apos();
+    else if (mod.depois) await mod.depois();
+    else abre(idFromTitulo(mod));
   });
 }
 function idFromTitulo(mod) { return Object.keys(MODULOS).find((k) => MODULOS[k] === mod); }
+
+/* ================= site (conteúdo público) ================= */
+async function comprimeImagem(f, max) {
+  max = max || 1400;
+  const bmp = await createImageBitmap(f);
+  const escala = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * escala);
+  c.height = Math.round(bmp.height * escala);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  if (bmp.close) bmp.close();
+  return await new Promise((res) => c.toBlob((b) => res(b), 'image/jpeg', 0.82));
+}
+function ytIdG(u) {
+  try {
+    const x = new URL(u);
+    if (x.hostname.indexOf('youtu.be') === 0) return x.pathname.slice(1).split('/')[0];
+    const v = x.searchParams.get('v');
+    if (v) return v;
+    const m = x.pathname.match(/\/(shorts|embed)\/([\w-]+)/);
+    if (m) return m[2];
+  } catch (e) { /* inválido */ }
+  return null;
+}
+const TEXTOS_DEF = [
+  { g: 'Página inicial', k: 'home.titulo', l: 'Título principal (topo do site)', multi: true, padrao: 'Ar-condicionado <em>instalado, mantido</em> e funcionando do jeito certo.' },
+  { g: 'Página inicial', k: 'home.sub', l: 'Texto abaixo do título', multi: true, padrao: 'Engenharia de climatização para residências, comércios, escritórios, clínicas e prédios. Técnicos especializados em todas as marcas, com laudos, ART e PMOC.' },
+  { g: 'Trabalhos (galeria)', k: 'trabalhos.titulo', l: 'Título da galeria', padrao: 'Instalações e manutenções recentes' },
+  { g: 'Trabalhos (galeria)', k: 'trabalhos.sub', l: 'Texto da galeria', multi: true, padrao: 'Um pouco do que a equipe THM entrega por dia em Campo Grande. Toque numa foto para ver em tamanho cheio.' },
+  { g: 'Trabalhe conosco', k: 'trabalhe.titulo', l: 'Título', padrao: 'Faça parte da equipe THM' },
+  { g: 'Trabalhe conosco', k: 'trabalhe.sub', l: 'Texto de introdução', multi: true, padrao: 'Estamos sempre em busca de profissionais de climatização em Campo Grande. Escolha a área de interesse, preencha a ficha em poucos minutos e envie seu currículo.' },
+  { g: 'Laudo técnico', k: 'laudo.titulo', l: 'Título', padrao: 'Laudo técnico de ar-condicionado' },
+  { g: 'Laudo técnico', k: 'laudo.sub', l: 'Texto de introdução', multi: true, padrao: 'Um relatório claro sobre o estado do seu sistema de climatização, com diagnóstico, riscos identificados e o que fazer para manter o equipamento seguro e eficiente.' },
+  { g: 'PMOC', k: 'pmoc.titulo', l: 'Título', padrao: 'PMOC: Plano de Manutenção, Operação e Controle' },
+  { g: 'PMOC', k: 'pmoc.sub', l: 'Texto de introdução', multi: true, padrao: 'O PMOC organiza a manutenção do sistema de climatização de ambientes de uso coletivo. Elaboramos o plano e acompanhamos a execução ao longo do ano.' },
+  { g: 'ART', k: 'art.titulo', l: 'Título', padrao: 'ART: Anotação de Responsabilidade Técnica' },
+  { g: 'ART', k: 'art.sub', l: 'Texto de introdução', multi: true, padrao: 'A ART registra no CREA quem é o responsável técnico por um serviço de engenharia. Para climatização, ela protege o cliente e a empresa e é exigida em muitos serviços.' },
+  { g: 'Instalação', k: 'instalacao.titulo', l: 'Título', padrao: 'Instalação de ar-condicionado' },
+  { g: 'Instalação', k: 'instalacao.sub', l: 'Texto de introdução', multi: true, padrao: 'Instalação de split, cassete, multi-split e VRV com a infraestrutura correta, teste de funcionamento e acabamento limpo, de residências a prédios.' },
+  { g: 'Manutenção', k: 'manutencao.titulo', l: 'Título', padrao: 'Manutenção preventiva e corretiva' },
+  { g: 'Manutenção', k: 'manutencao.sub', l: 'Texto de introdução', multi: true, padrao: 'Revisões que evitam quebras e conserto rápido quando o aparelho para. Atendemos residências, comércios e prédios em todas as marcas.' }
+];
+let siteAba = 'textos';
+async function viewSite() {
+  const abas = [['textos', '📝', 'Textos'], ['fotos', '🖼️', 'Fotos'], ['videos', '🎬', 'Vídeos'], ['vagas', '💼', 'Vagas'], ['equipe', '👥', 'Equipe']];
+  $('#view').innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      ${abas.map((a) => `<button class="btn ${siteAba === a[0] ? 'btn-pri' : 'btn-sec'}" type="button" data-saba="${a[0]}">${a[1]} ${a[2]}</button>`).join('')}
+    </div>
+    <div id="siteCorpo"></div>`;
+  document.querySelectorAll('[data-saba]').forEach((b) => { b.onclick = () => { siteAba = b.dataset.saba; viewSite(); }; });
+  if (siteAba === 'textos') await siteTextos();
+  else if (siteAba === 'fotos') await siteFotos();
+  else if (siteAba === 'videos') await viewGenerico('site_videos', '#siteCorpo');
+  else if (siteAba === 'vagas') await viewGenerico('site_vagas', '#siteCorpo');
+  else await siteEquipe();
+}
+async function siteTextos() {
+  const { data, error } = await supabase.from('site_textos').select('*');
+  if (error) throw new Error(error.message);
+  const mapa = {};
+  (data || []).forEach((r) => { mapa[r.chave] = r.valor; });
+  const grupos = {};
+  TEXTOS_DEF.forEach((d) => { (grupos[d.g] = grupos[d.g] || []).push(d); });
+  $('#siteCorpo').innerHTML = `
+    <div class="toolbar"><h2>Textos do site</h2><button class="btn btn-pri" type="button" id="txSalva">💾 Salvar e publicar</button></div>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">Edite os campos e clique em salvar — as mudanças aparecem no site na hora. Use quebra de linha para novos parágrafos.</p>
+    ${Object.keys(grupos).map((g) => `
+      <div style="border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff">
+        <h3 style="font-size:15px;margin-bottom:10px">${esc(g)}</h3>
+        ${grupos[g].map((d) => `<div class="campo"><label for="tx_${d.k.replace(/\./g, '_')}">${esc(d.l)}</label>
+          <textarea id="tx_${d.k.replace(/\./g, '_')}" style="${d.multi ? 'min-height:64px' : 'min-height:44px'}">${esc(mapa[d.k] ?? d.padrao ?? '')}</textarea></div>`).join('')}
+      </div>`).join('')}`;
+  $('#txSalva').onclick = async () => {
+    const rows = TEXTOS_DEF.map((d) => ({
+      empresa_id: EMPRESA_ID,
+      chave: d.k,
+      valor: document.getElementById('tx_' + d.k.replace(/\./g, '_')).value
+    }));
+    const { error: e } = await supabase.from('site_textos').upsert(rows, { onConflict: 'empresa_id,chave' });
+    if (e) { toast('Erro: ' + e.message, true); return; }
+    toast('Textos publicados no site! ✓');
+  };
+}
+async function siteFotoEnvia(files) {
+  if (!files || !files.length) return;
+  for (const f of files) {
+    if (f.size > 10 * 1024 * 1024) { toast(`${f.name}: muito grande (máx. 10 MB).`, true); continue; }
+    try {
+      const blob = await comprimeImagem(f);
+      const caminho = `site/trabalhos/${Date.now()}-${f.name.replace(/[^\w.-]/g, '_')}`;
+      const { error: up } = await supabase.storage.from('gestao').upload(caminho, blob);
+      if (up) { toast('Falha no envio: ' + up.message, true); continue; }
+      const { data: pub } = supabase.storage.from('gestao').getPublicUrl(caminho);
+      const { data: ult } = await supabase.from('site_trabalhos').select('ordem').order('ordem', { ascending: false }).limit(1);
+      const ordem = (ult && ult[0] ? Number(ult[0].ordem) : 0) + 1;
+      const { error: ins } = await supabase.from('site_trabalhos').insert({ empresa_id: EMPRESA_ID, arquivo: pub.publicUrl, titulo: null, ordem, ativo: true });
+      if (ins) toast('Erro ao salvar registro: ' + ins.message, true);
+    } catch (err) { toast('Erro: ' + (err.message || err), true); }
+  }
+  toast('Foto(s) publicada(s) na galeria! ✓');
+  siteFotos();
+}
+async function siteFotos() {
+  const { data, error } = await supabase.from('site_trabalhos').select('*').order('ordem');
+  if (error) throw new Error(error.message);
+  const rows = data || [];
+  $('#siteCorpo').innerHTML = `
+    <div class="toolbar">
+      <h2>Fotos da galeria <span style="color:var(--muted);font-weight:600">(${rows.length})</span></h2>
+      <label class="btn btn-pri" style="cursor:pointer">＋ Adicionar fotos<input type="file" accept="image/*" multiple id="siteFotoIn" hidden></label>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">As fotos aparecem na página “Trabalhos”. O nome do arquivo vira o endereço da imagem.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">
+      ${rows.map((r) => `
+        <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff">
+          <img src="${esc(r.arquivo)}" alt="" style="width:100%;height:110px;object-fit:cover;display:block;background:#eef2fa">
+          <div style="padding:8px">
+            <div style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.titulo || '')}">${esc(r.titulo || 'Sem título')}</div>
+            <div style="font-size:11px;color:var(--muted)">ordem ${r.ordem ?? '—'}${r.ativo ? '' : ' · oculta'}</div>
+            <div style="display:flex;gap:6px;margin-top:6px">
+              <button class="btn btn-sec btn-sm" type="button" data-fed="${r.id}">Editar</button>
+              <button class="btn btn-red btn-sm" type="button" data-fdel="${r.id}">Excluir</button>
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>
+    ${rows.length === 0 ? '<div class="vazio" style="margin-top:14px">Nenhuma foto ainda. Clique em “＋ Adicionar fotos”.</div>' : ''}`;
+  $('#siteFotoIn').onchange = (e) => { siteFotoEnvia(e.target.files); e.target.value = ''; };
+  document.querySelectorAll('[data-fed]').forEach((b) => {
+    b.onclick = () => {
+      const r = rows.find((x) => x.id === b.dataset.fed);
+      abreModal('Editar foto', `
+        <div class="campo"><label for="fpT">Título (aparece ao passar o mouse)</label><input id="fpT" value="${esc(r.titulo || '')}"></div>
+        <div class="campo"><label for="fpO">Ordem (menor aparece primeiro)</label><input type="number" id="fpO" value="${r.ordem ?? 0}"></div>
+        <div class="campo"><label class="checkline"><input type="checkbox" id="fpA" ${r.ativo ? 'checked' : ''}> Visível no site</label></div>`,
+        async () => {
+          const { error: e } = await supabase.from('site_trabalhos').update({
+            titulo: $('#fpT').value.trim() || null,
+            ordem: Number($('#fpO').value) || 0,
+            ativo: $('#fpA').checked
+          }).eq('id', r.id);
+          if (e) { toast('Erro: ' + e.message, true); return; }
+          fechaModal(); toast('Salvo!'); siteFotos();
+        });
+    };
+  });
+  document.querySelectorAll('[data-fdel]').forEach((b) => {
+    b.onclick = async () => {
+      if (!confirm('Excluir esta foto da galeria?')) return;
+      const { error: e } = await supabase.from('site_trabalhos').delete().eq('id', b.dataset.fdel);
+      if (e) toast('Erro: ' + e.message, true); else { toast('Excluída.'); siteFotos(); }
+    };
+  });
+}
+async function siteEquipe() {
+  const { data, error } = await supabase.from('funcionarios').select('*').order('ordem', { ascending: true });
+  if (error) throw new Error(error.message);
+  const rows = data || [];
+  const visiveis = rows.filter((r) => r.publico).length;
+  $('#siteCorpo').innerHTML = `
+    <div class="toolbar">
+      <h2>Equipe na página inicial <span style="color:var(--muted);font-weight:600">(${visiveis} de ${rows.length} visíveis)</span></h2>
+      <button class="btn btn-pri" type="button" id="eqNovo">＋ Novo membro</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">Foto, nome, cargo, bio e tags são editados em <b>Editar</b> (mesmos dados do módulo Funcionários). O botão <b>No site</b> mostra ou esconde o card na home.</p>
+    <div style="overflow:auto">
+    <table class="tabela">
+      <thead><tr><th>Nome</th><th>Cargo</th><th>No site</th><th></th></tr></thead>
+      <tbody>
+      ${rows.map((r) => `<tr>
+        <td>${esc(r.nome)}</td>
+        <td>${esc(r.cargo || '—')}</td>
+        <td><button class="btn btn-sec btn-sm" type="button" data-eqtog="${r.id}">${r.publico ? '✅ Visível' : '— Oculta'}</button></td>
+        <td class="acoes">
+          <button class="btn btn-sec btn-sm" type="button" data-eqed="${r.id}">Editar</button>
+          <button class="btn btn-red btn-sm" type="button" data-eqdel="${r.id}">Excluir</button>
+        </td></tr>`).join('')}
+      </tbody>
+    </table>
+    </div>
+    ${rows.length === 0 ? '<div class="vazio" style="margin-top:14px">Nenhum membro ainda. Clique em “＋ Novo membro”.</div>' : ''}`;
+  $('#eqNovo').onclick = () => formGenerico(MODULOS.funcionarios, null, () => siteEquipe());
+  document.querySelectorAll('[data-eqtog]').forEach((b) => {
+    b.onclick = async () => {
+      const r = rows.find((x) => x.id === b.dataset.eqtog);
+      const { error: e } = await supabase.from('funcionarios').update({ publico: !r.publico }).eq('id', r.id);
+      if (e) toast('Erro: ' + e.message, true); else { toast(r.publico ? 'Oculto do site.' : 'Visível no site!'); siteEquipe(); }
+    };
+  });
+  document.querySelectorAll('[data-eqed]').forEach((b) => {
+    b.onclick = () => formGenerico(MODULOS.funcionarios, rows.find((x) => x.id === b.dataset.eqed), () => siteEquipe());
+  });
+  document.querySelectorAll('[data-eqdel]').forEach((b) => {
+    b.onclick = async () => {
+      if (!confirm('Excluir este membro da equipe?')) return;
+      const { error: e } = await supabase.from('funcionarios').delete().eq('id', b.dataset.eqdel);
+      if (e) toast('Erro: ' + e.message, true); else { toast('Excluído.'); siteEquipe(); }
+    };
+  });
+}
 
 /* ================= painel ================= */
 async function viewPainel() {
