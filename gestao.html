@@ -128,7 +128,8 @@ select.filtro{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px
 .msg .hr{font-size:10px;color:var(--muted);text-align:right;margin-top:3px}
 .msg img{max-width:260px;border-radius:9px;display:block;margin-top:5px;cursor:zoom-in}
 .chat-envio{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
-.chat-envio input[type=text]{flex:1;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px}
+.chat-envio input[type=text]{flex:1;min-width:0;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px}
+.chat-envio .btn,.chat-envio .icobtn{flex-shrink:0}
 .icobtn{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:0 13px;font-size:17px}
 .icobtn:hover{border-color:var(--navy)}
 
@@ -411,7 +412,12 @@ function montaMenu() {
     `<button class="mitem" data-v="${m.id}"><span class="ic">${m.ic}</span>${esc(m.nome)}</button>`).join('');
   $('#menuNav').querySelectorAll('.mitem').forEach((b) => { b.onclick = () => abre(b.dataset.v); });
 }
-$('#btnMenu').onclick = () => $('#sidebar').classList.toggle('aberto');
+$('#btnMenu').onclick = (e) => { e.stopPropagation(); $('#sidebar').classList.toggle('aberto'); };
+document.addEventListener('click', (e) => {
+  const sb = $('#sidebar'), bt = $('#btnMenu');
+  if (sb.classList.contains('aberto') && !sb.contains(e.target) && !bt.contains(e.target)) sb.classList.remove('aberto');
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#sidebar').classList.remove('aberto'); });
 
 function marcaMenu(id) {
   document.querySelectorAll('.mitem').forEach((b) => b.classList.toggle('on', b.dataset.v === id));
