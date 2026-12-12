@@ -1943,7 +1943,7 @@
   });
   var cq=document.getElementById('compartilharQr');
   if(cq){cq.addEventListener('click',async function(){
-    var url='https://thm-climatizacao.netlify.app/#qr', txt='Fale com a THM Climatização pelo WhatsApp: ';
+    var url='https://thm-climatizacao.vercel.app/#qr', txt='Fale com a THM Climatização pelo WhatsApp: ';
     try{
       if(navigator.canShare){
         var blob=await fetch('assets/qr-whatsapp.png').then(function(r){return r.blob();});
