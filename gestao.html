@@ -299,9 +299,11 @@ const eDono = () => EU.papel === 'dono';
 const loginMsg = (t, tipo) => { const el = $('#loginMsg'); el.textContent = t || ''; el.className = 'msg-login' + (tipo ? ' ' + tipo : ''); };
 
 async function iniciar() {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session) { mostraLogin(); return; }
-  await entraApp(session.user);
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) { mostraLogin(); return; }
+    await entraApp(session.user);
+  } catch (e) { mostraLogin(); }
 }
 function mostraLogin() {
   $('#telaLogin').hidden = false;
@@ -313,15 +315,16 @@ $('#abaCriar').onclick = async () => {
   $('#abaCriar').classList.add('on'); $('#abaEntrar').classList.remove('on'); $('#formEntrar').hidden = true; $('#formCriar').hidden = false; loginMsg('');
   const { data } = await supabase.rpc('tem_dono');
   $('#chkDonoLinha').hidden = !!data; /* só aparece enquanto não há dono */
-  $('#crDono').checked = false;
+  $('#crDono').checked = !data; /* primeiro acesso já vem marcado como dono */
 };
 $('#btnVoltarLogin').onclick = () => $('#abaEntrar').click();
 
 $('#formEntrar').onsubmit = async (ev) => {
   ev.preventDefault();
   loginMsg('Entrando…', 'ok');
-  const { error } = await supabase.auth.signInWithPassword({ email: $('#lnEmail').value.trim(), password: $('#lnSenha').value });
+  const { data, error } = await supabase.auth.signInWithPassword({ email: $('#lnEmail').value.trim(), password: $('#lnSenha').value });
   if (error) { loginMsg(error.message.includes('Invalid login') ? 'E-mail ou senha incorretos.' : 'Não foi possível entrar: ' + error.message, 'err'); return; }
+  try { await entraApp(data.user); } catch (e) { loginMsg('Não foi possível abrir o painel: ' + ((e && e.message) || e), 'err'); }
 };
 $('#btnEsqueci').onclick = async () => {
   const email = $('#lnEmail').value.trim();
@@ -333,7 +336,6 @@ $('#btnEsqueci').onclick = async () => {
 $('#formCriar').onsubmit = async (ev) => {
   ev.preventDefault();
   const nome = $('#crNome').value.trim(), email = $('#crEmail').value.trim(), senha = $('#crSenha').value, tel = $('#crTel').value.trim();
-  const querDono = $('#crDono').checked && !$('#chkDonoLinha').hidden;
   loginMsg('Criando acesso…', 'ok');
   const { data, error } = await supabase.auth.signUp({ email, password: senha, options: { data: { nome } } });
   if (error) {
@@ -343,7 +345,7 @@ $('#formCriar').onsubmit = async (ev) => {
   const uid = data.user?.id;
   if (!uid) { loginMsg('Confirme o e-mail enviado e entre em seguida.', 'ok'); return; }
   const { data: tem } = await supabase.rpc('tem_dono');
-  if (querDono && !tem) {
+  if (!tem) { /* primeiro acesso da empresa: este usuário SEMPRE vira o dono */
     const { error: e2 } = await supabase.rpc('criar_dono', { p_user: uid, p_nome: nome });
     if (e2) { loginMsg('Conta criada, mas não virou dono: ' + e2.message, 'err'); return; }
   } else {
@@ -367,7 +369,7 @@ async function entraApp(user) {
     $('#userName').textContent = user.email || '';
     $('#userPapel').textContent = 'Acesso aguardando aprovação';
     $('#tituloView').textContent = 'Acesso pendente';
-    $('#view').innerHTML = '<div class="vazio"><b>Seu acesso ainda não foi liberado.</b><br>Peca ao dono da empresa para aprovar seu cadastro no painel dele.<br><br><button class="btn btn-sec" type="button" onclick="location.reload()">Atualizar</button> <button class="btn btn-pri" type="button" id="pendSair">Sair</button></div>';
+    $('#view').innerHTML = '<div class="vazio"><b>Seu acesso ainda não foi liberado.</b><br>Peça ao dono da empresa para aprovar seu cadastro no painel dele.<br><br><button class="btn btn-sec" type="button" onclick="location.reload()">Atualizar</button> <button class="btn btn-pri" type="button" id="pendSair">Sair</button></div>';
     $('#pendSair').onclick = async () => { await supabase.auth.signOut(); location.reload(); };
     return;
   }
