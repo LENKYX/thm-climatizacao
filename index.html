@@ -393,25 +393,25 @@
   /* Botões flutuantes antigos removidos — substituídos pelo menu de ajuda unificado */
   .bot{bottom:200px!important}
   @media(max-width:640px){.bot{left:8px!important;right:8px!important;bottom:8px!important}}
-  .cep-ajuda{font-size:12px;color:var(--muted)}
-  .cep-ajuda a{color:var(--navy);font-weight:700;text-decoration:underline}
-  .tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:20px}
-  .tr-vaga{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
-  .tr-vaga:hover{transform:translateY(-3px);box-shadow:0 20px 34px -22px rgba(11,31,75,.45);border-color:var(--navy)}
-  .tr-vaga .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
-  .tr-vaga h3{font-size:17px}
-  .tr-vaga p{font-size:14px;color:var(--muted)}
-  .tr-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:26px;box-shadow:0 26px 50px -34px rgba(11,31,75,.45)}
-  .tr-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .tr-form input,.tr-form select,.tr-form textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff;margin-bottom:10px}
-  .tr-form input:focus,.tr-form select:focus,.tr-form textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(22,53,122,.12)}
-  .tr-form input[type=checkbox]{width:18px;height:18px;margin:0}
-  .tr-form .rot{font-weight:800;color:var(--navy);margin:8px 0}
-  .tr-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-  .tr-acoes .btn{flex:1;min-width:180px}
-  @media(max-width:640px){.tr-form .row2{grid-template-columns:1fr}.tr-form{padding:18px}}
 </style>
 <style id="unbadge">#nl-badge-frame,#nl-badge,#netlify-badge,.netlify-badge,[data-netlify-badge],[id^="nl-badge"],iframe[src*="netlify.com/badge"],iframe[src*="netlify-badge"],iframe[src*="app.netlify.com/badge"]{display:none!important}</style>
+<style id="eq-css">
+  .eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:28px}
+  .eq-card{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .eq-card:hover{transform:translateY(-3px);box-shadow:0 22px 42px -26px rgba(11,31,75,.45);border-color:var(--navy)}
+  .eq-avatar{flex:0 0 52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--navy),#0b1f4b);display:grid;place-items:center;box-shadow:0 10px 22px -12px rgba(11,31,75,.6)}
+  .eq-body{min-width:0}
+  .eq-body h3{font-size:17px;line-height:1.25}
+  .eq-role{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-top:3px}
+  .eq-body p{font-size:14px;color:var(--muted);margin:9px 0 10px}
+  .eq-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .eq-tags span{font-size:11px;font-weight:700;background:#eef2fb;color:var(--navy);border-radius:999px;padding:4px 10px}
+  .eq-wpp{font-size:14px;font-weight:800;color:var(--red);text-decoration:none}
+  .eq-wpp:hover{text-decoration:underline}
+  .eq-cta{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:32px;text-align:center}
+  .eq-cta span{font-size:13px;color:var(--muted)}
+  @media(max-width:640px){.eq-grid{grid-template-columns:1fr}.eq-card{padding:16px}}
+</style>
 </head>
 
 <body>
@@ -456,7 +456,7 @@
       <a href="#produtos">Produtos</a>
       <a href="#processo">Como funciona</a>
       <a href="trabalhos.html">Trabalhos</a>
-      <a href="#trabalhe">Trabalhe conosco</a>
+      <a href="trabalhe.html">Trabalhe conosco</a>
       <a href="#faq">Dúvidas</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#contato">Contato</a>
@@ -790,55 +790,80 @@
   </div>
 </section>
 
-<section id="trabalhe">
+<section id="equipe">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Trabalhe conosco</span>
-      <h2>Faça parte da equipe THM</h2>
-      <p class="lead">Estamos sempre em busca de profissionais de climatização em Campo Grande. Escolha a área de interesse, preencha a ficha em poucos minutos e envie seu currículo.</p>
+      <span class="eyebrow">Nossa equipe</span>
+      <h2>As pessoas por trás da THM</h2>
+      <p class="lead" style="max-width:720px;margin:10px auto 0;font-size:16.5px;color:var(--muted)">Um cartão de visitas dos profissionais que cuidam do seu clima. Toque em WhatsApp e fale direto com a equipe.</p>
     </div>
-    <div class="tr-grid">
-      <div class="tr-vaga" data-vaga="Técnico de refrigeração e ar-condicionado"><span class="tag">Técnico · CLT ou PJ</span><h3>Técnico de refrigeração e ar-condicionado</h3><p>Instalação, manutenção e diagnóstico de splits e sistemas centrais.</p></div>
-      <div class="tr-vaga" data-vaga="Instalador de ar-condicionado split"><span class="tag">Instalação · CLT ou diária</span><h3>Instalador de ar-condicionado split</h3><p>Instalação completa, com acabamento, teste e orientação ao cliente.</p></div>
-      <div class="tr-vaga" data-vaga="Auxiliar técnico de instalação"><span class="tag">Auxiliar · CLT ou diária</span><h3>Auxiliar técnico de instalação</h3><p>Apoio em instalações, montagem de suportes, tubulação e limpeza do local.</p></div>
-      <div class="tr-vaga" data-vaga="Técnico de manutenção preventiva"><span class="tag">Manutenção · CLT</span><h3>Técnico de manutenção preventiva</h3><p>Revisões programadas, limpeza, higienização e registro dos serviços.</p></div>
-      <div class="tr-vaga" data-vaga="Técnico de sistemas VRV e grandes projetos"><span class="tag">Especializado · CLT ou PJ</span><h3>Técnico de sistemas VRV e projetos</h3><p>Instalação e manutenção de sistemas para prédios, lojas e empresas.</p></div>
-      <div class="tr-vaga" data-vaga="Projetista de climatização"><span class="tag">Projetos · PJ ou CLT</span><h3>Projetista de climatização</h3><p>Cálculo de carga térmica, dimensionamento de BTU e projetos executivos.</p></div>
-      <div class="tr-vaga" data-vaga="Vendedor(a) de climatização"><span class="tag">Comercial · CLT + comissão</span><h3>Vendedor(a) de climatização</h3><p>Atendimento de clientes, orçamentos e venda de aparelhos com instalação.</p></div>
-      <div class="tr-vaga" data-vaga="Atendente e assistente administrativo"><span class="tag">Administrativo · CLT</span><h3>Atendente e assistente administrativo</h3><p>Atendimento por telefone e WhatsApp, agenda técnica e controle de pedidos.</p></div>
-      <div class="tr-vaga" data-vaga="Estágio em climatização"><span class="tag">Estágio</span><h3>Estágio em climatização</h3><p>Para estudantes de engenharia, técnico em refrigeração ou áreas afins.</p></div>
+    <!-- Personalize: substitua funções e textos pelos dados reais da equipe (nomes e fotos, quando quiser) -->
+    <div class="eq-grid">
+      <article class="eq-card">
+        <div class="eq-avatar" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/></svg></div>
+        <div class="eq-body">
+          <h3>Direção &amp; Projetos</h3>
+          <span class="eq-role">Engenharia de climatização</span>
+          <p>Orçamentos, dimensionamento, laudos, ART e PMOC — do projeto à entrega.</p>
+          <div class="eq-tags"><span>ART</span><span>PMOC</span><span>Projetos</span></div>
+          <a class="eq-wpp" href="https://wa.me/556798197380?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20equipe%20THM." target="_blank" rel="noopener">WhatsApp →</a>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-avatar" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg></div>
+        <div class="eq-body">
+          <h3>Técnico(a) Líder</h3>
+          <span class="eq-role">Refrigeração &amp; diagnóstico</span>
+          <p>Diagnóstico e reparo em todas as marcas, com teste final e registro do serviço.</p>
+          <div class="eq-tags"><span>Split</span><span>Inverter</span><span>VRV</span></div>
+          <a class="eq-wpp" href="https://wa.me/556798197380?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20equipe%20THM." target="_blank" rel="noopener">WhatsApp →</a>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-avatar" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <div class="eq-body">
+          <h3>Especialista em Instalação</h3>
+          <span class="eq-role">Instalação de ar-condicionado</span>
+          <p>Instalação completa com acabamento, teste de estanqueidade e orientação de uso.</p>
+          <div class="eq-tags"><span>Split</span><span>Cassete</span><span>Piso-teto</span></div>
+          <a class="eq-wpp" href="https://wa.me/556798197380?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20equipe%20THM." target="_blank" rel="noopener">WhatsApp →</a>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-avatar" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="eq-body">
+          <h3>Manutenção &amp; PMOC</h3>
+          <span class="eq-role">Preventiva e higienização</span>
+          <p>Revisões programadas, limpeza e relatórios técnicos para empresas e condomínios.</p>
+          <div class="eq-tags"><span>Preventiva</span><span>Higienização</span></div>
+          <a class="eq-wpp" href="https://wa.me/556798197380?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20equipe%20THM." target="_blank" rel="noopener">WhatsApp →</a>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-avatar" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <div class="eq-body">
+          <h3>Atendimento &amp; Agenda</h3>
+          <span class="eq-role">Central de atendimento</span>
+          <p>WhatsApp, agendamento de visitas e retorno rápido para todos os clientes.</p>
+          <div class="eq-tags"><span>Seg a Sex</span><span>8h às 18h</span></div>
+          <a class="eq-wpp" href="https://wa.me/556798197380?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20equipe%20THM." target="_blank" rel="noopener">WhatsApp →</a>
+        </div>
+      </article>
+      <article class="eq-card">
+        <div class="eq-avatar" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+        <div class="eq-body">
+          <h3>Comercial &amp; Orçamentos</h3>
+          <span class="eq-role">Vendas e condições</span>
+          <p>Aparelhos, condições, prazo e instalação — orçamento sem compromisso.</p>
+          <div class="eq-tags"><span>Orçamento grátis</span></div>
+          <a class="eq-wpp" href="https://wa.me/556798197380?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20equipe%20THM." target="_blank" rel="noopener">WhatsApp →</a>
+        </div>
+      </article>
     </div>
-    <form class="tr-form" id="formTrabalhe" novalidate>
-      <h3 style="margin-bottom:4px">Ficha de inscrição</h3>
-      <p style="font-size:14px;color:var(--muted);margin-bottom:14px">Os dados são usados só para o processo seletivo, conforme a LGPD.</p>
-      <div class="rot">Área de interesse</div>
-      <select name="vaga" required><option value="">Escolha a área</option></select>
-      <div class="row2"><input name="nome" placeholder="Nome completo" required autocomplete="name"><input name="cpf" placeholder="CPF" inputmode="numeric"></div>
-      <div class="row2"><input name="nascimento" type="date" aria-label="Data de nascimento"><input name="telefone" placeholder="WhatsApp (com DDD)" inputmode="tel" required autocomplete="tel"></div>
-      <input name="email" type="email" placeholder="E-mail" autocomplete="email">
-      <div class="rot">Endereço</div>
-      <div class="row2"><input name="cep" placeholder="CEP" inputmode="numeric" autocomplete="postal-code"><input name="bairro" placeholder="Bairro"></div>
-      <input name="endereco" placeholder="Rua e número" autocomplete="street-address">
-      <p class="cep-ajuda">Digite o CEP e o endereço é preenchido. Não sabe o CEP? <a href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Consulte nos Correios</a>.</p>
-      <div class="rot">Experiência e disponibilidade</div>
-      <div class="row2">
-        <select name="escolaridade"><option value="">Escolaridade</option><option>Ensino fundamental</option><option>Ensino médio</option><option>Técnico completo</option><option>Superior cursando</option><option>Superior completo</option></select>
-        <select name="cnh"><option value="">CNH</option><option>Não possuo</option><option>A</option><option>B</option><option>AB</option><option>C</option><option>D</option><option>E</option></select>
-      </div>
-      <select name="disponibilidade"><option value="">Disponibilidade</option><option>Período integral</option><option>Meio período</option><option>Finais de semana</option><option>Diária / por demanda</option></select>
-      <textarea name="experiencia" rows="3" placeholder="Conte sua experiência com climatização (anos, marcas, tipos de serviço)"></textarea>
-      <input name="pretensao" placeholder="Pretensão salarial (opcional)">
-      <div class="rot">Currículo (opcional)</div>
-      <input name="curriculo" type="file" accept="application/pdf,.doc,.docx,image/jpeg,image/png" style="padding:10px">
-      <p class="cep-ajuda" style="margin-bottom:12px">PDF, Word ou foto, até 5 MB.</p>
-      <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-bottom:14px"><input type="checkbox" name="lgpd" required> Concordo que a THM guarde meus dados para o processo seletivo, conforme a LGPD.</label>
-      <div class="tr-acoes">
-        <button class="btn btn-red" type="submit" id="trEnviar">Enviar ficha e currículo</button>
-        <button class="btn btn-wpp" type="button" id="trZap">Enviar pelo WhatsApp</button>
-      </div>
-      <div class="msg" id="trMsg" style="margin-top:12px;font-size:14px"></div>
-      <p class="cep-ajuda" style="margin-top:14px">Também pode deixar seu currículo impresso na loja: Av. Duque de Caxias, 154 · Vila Planalto · Campo Grande - MS.</p>
-    </form>
+    <div class="eq-cta">
+      <a class="btn btn-red" href="https://wa.me/556798197380?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20equipe%20THM." target="_blank" rel="noopener">Falar com a equipe</a>
+      <span>Resposta rápida de segunda a sexta, das 8h às 18h.</span>
+    </div>
   </div>
 </section>
 <section id="faq" class="soft">
@@ -2073,74 +2098,6 @@
     });
   }
   ligarCep(document.getElementById('formOrcamento'));
-  ligarCep(document.getElementById('formTrabalhe'));
-
-  const ftr = document.getElementById('formTrabalhe'), trMsg = document.getElementById('trMsg');
-  const selVaga = ftr.querySelector('[name=vaga]');
-  document.querySelectorAll('.tr-vaga').forEach((v) => {
-    selVaga.insertAdjacentHTML('beforeend', `<option>${v.dataset.vaga}</option>`);
-    v.addEventListener('click', () => { selVaga.value = v.dataset.vaga; ftr.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  });
-  const vTxt = (n) => (ftr.elements[n] ? ftr.elements[n].value.trim() : '');
-  function resumoTrabalhe() {
-    return [
-      'Olá! Quero me candidatar pelo site da THM.',
-      `Área: ${vTxt('vaga') || 'não informada'}`,
-      `Nome: ${vTxt('nome')}`,
-      vTxt('cpf') ? `CPF: ${vTxt('cpf')}` : null,
-      vTxt('nascimento') ? `Nascimento: ${vTxt('nascimento')}` : null,
-      `WhatsApp: ${vTxt('telefone')}`,
-      vTxt('email') ? `E-mail: ${vTxt('email')}` : null,
-      `Endereço: ${vTxt('endereco')}, ${vTxt('bairro')} - CEP ${vTxt('cep')}, Campo Grande - MS`,
-      vTxt('escolaridade') ? `Escolaridade: ${vTxt('escolaridade')}` : null,
-      vTxt('cnh') ? `CNH: ${vTxt('cnh')}` : null,
-      vTxt('disponibilidade') ? `Disponibilidade: ${vTxt('disponibilidade')}` : null,
-      vTxt('experiencia') ? `Experiência: ${vTxt('experiencia')}` : null,
-      vTxt('pretensao') ? `Pretensão: ${vTxt('pretensao')}` : null,
-    ].filter(Boolean).join('\n');
-  }
-  function faltaTrabalhe() {
-    const falta = [];
-    if (!vTxt('vaga')) falta.push('área de interesse');
-    if (!vTxt('nome')) falta.push('nome');
-    if (vTxt('telefone').replace(/\D/g, '').length < 10) falta.push('WhatsApp');
-    if (!ftr.elements.lgpd.checked) falta.push('consentimento LGPD');
-    return falta;
-  }
-  document.getElementById('trZap').addEventListener('click', () => {
-    const falta = faltaTrabalhe();
-    if (falta.length) { trMsg.style.color = '#b42318'; trMsg.textContent = 'Preencha: ' + falta.join(', ') + '.'; return; }
-    window.open(`https://wa.me/${WHATS2}?text=${encodeURIComponent(resumoTrabalhe())}`, '_blank', 'noopener');
-    trMsg.style.color = '#14532d'; trMsg.textContent = 'Abrindo o WhatsApp com a sua ficha. Basta enviar a mensagem.';
-  });
-  ftr.addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const falta = faltaTrabalhe();
-    if (falta.length) { trMsg.style.color = '#b42318'; trMsg.textContent = 'Preencha: ' + falta.join(', ') + '.'; return; }
-    const btn = document.getElementById('trEnviar'); btn.disabled = true;
-    trMsg.style.color = '#0b1f4b'; trMsg.textContent = 'Enviando sua ficha...';
-    let caminho = null;
-    const arq = ftr.elements.curriculo.files[0];
-    if (arq) {
-      if (arq.size > 5 * 1024 * 1024) { btn.disabled = false; trMsg.style.color = '#b42318'; trMsg.textContent = 'O currículo passa de 5 MB. Envie um arquivo menor.'; return; }
-      const seguro = arq.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._-]/g, '_').slice(-80);
-      caminho = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}/${seguro}`;
-      const { error: upErr } = await supabase.storage.from('curriculos').upload(caminho, arq, { contentType: arq.type || 'application/octet-stream', upsert: false });
-      if (upErr) caminho = null;
-    }
-    const { error } = await supabase.from('candidatos').insert({
-      empresa_id: EMPRESA_ID, vaga: vTxt('vaga'), nome: vTxt('nome'), telefone: vTxt('telefone'),
-      email: vTxt('email') || null, cpf: vTxt('cpf') || null, nascimento: vTxt('nascimento') || null,
-      cep: vTxt('cep') || null, bairro: vTxt('bairro') || null, escolaridade: vTxt('escolaridade') || null,
-      experiencia: vTxt('experiencia') || null, cnh: vTxt('cnh') || null, disponibilidade: vTxt('disponibilidade') || null,
-      pretensao: vTxt('pretensao') || null, observacoes: vTxt('endereco') ? 'Endereço: ' + vTxt('endereco') : null,
-      curriculo_path: caminho, consentimento_lgpd_em: new Date().toISOString()
-    });
-    btn.disabled = false;
-    if (error) { trMsg.style.color = '#b42318'; trMsg.textContent = 'Não consegui enviar agora. Use "Enviar pelo WhatsApp" ou tente de novo.'; return; }
-    trMsg.style.color = '#14532d'; trMsg.textContent = 'Ficha recebida! Entraremos em contato pelo WhatsApp.';
-    ftr.reset();
-  });
 
   // Menu de ajuda: abrir/fechar
   const ajudaBtn = document.getElementById('ajudaBtn');
