@@ -161,7 +161,8 @@
   .msg.err{color:var(--red)}
   @media(max-width:880px){.contact{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 
-  footer{background:#060f27;color:#9aa6c4;padding:56px 0 34px;font-size:14px}
+  footer{background:#060f27;color:#9aa6c4;padding:56px 0 170px;font-size:14px}
+  @media(max-width:640px){footer{padding-bottom:230px}}
   .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
   footer strong{color:#fff;font-size:15px}
   footer ul{list-style:none;display:grid;gap:8px;margin-top:12px}
@@ -197,7 +198,7 @@
 
 
   /* Assistente */
-  .bot-btn{position:fixed;right:96px;bottom:22px;z-index:61;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--navy);color:#fff;border:0;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -10px rgba(11,31,75,.7)}
+  .bot-btn{position:fixed;right:92px;bottom:20px;z-index:61;height:46px;padding:0 15px 0 12px;border-radius:999px;background:rgba(11,31,75,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.22);font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 10px 24px -12px rgba(11,31,75,.55)}
   .bot{position:fixed;right:22px;bottom:92px;z-index:62;width:min(380px,calc(100vw - 44px));height:520px;max-height:70vh;background:#fff;border-radius:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
   .bot.open{display:flex}
   .bot-head{background:var(--navy);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
@@ -215,8 +216,16 @@
   .bot-input input{flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px}
   .bot-input button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer}
 
-  .float-wpp{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.75);transition:transform .2s}
+  .float-wpp{position:fixed;right:20px;bottom:20px;z-index:60;width:52px;height:52px;border-radius:50%;background:rgba(37,211,102,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(37,211,102,.6);transition:transform .2s}
   .float-wpp:hover{transform:scale(1.07)}
+
+  /* Galeria - nosso trabalho */
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .galeria a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft);aspect-ratio:4/3}
+  .galeria img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease,filter .45s ease;filter:saturate(1.02)}
+  .galeria a:hover img{transform:scale(1.06)}
+  @media(max-width:960px){.galeria{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.galeria{grid-template-columns:repeat(2,1fr);gap:8px}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b1f4b">
@@ -250,7 +259,7 @@
     .bot{left:8px;right:8px;bottom:8px;width:auto;height:calc(100dvh - 16px);height:calc(100vh - 16px);border-radius:18px}
     .bot-body{font-size:15px}
     .bot-opts{max-height:30vh}
-    .bot-btn{right:8px;bottom:14px}
+    .bot-btn{right:10px;bottom:12px}
   }
 
   /* Estilo moderno e efeito de ar */
@@ -388,9 +397,9 @@
   #capDlg .cap-acao{border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:15px;cursor:pointer}
 </style>
 <style id="layout-flutuantes">
-  .float-wpp{bottom:116px!important;right:16px!important}
+  .float-wpp{bottom:104px!important;right:14px!important}
   .bot-btn{position:fixed!important;bottom:116px!important;right:92px!important;background:#fff!important;color:var(--navy)!important;box-shadow:0 14px 28px -12px rgba(0,0,0,.6)!important;border:1.5px solid var(--navy)!important}
-  .topo-btn{position:fixed;left:16px;bottom:116px;z-index:58;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--navy);box-shadow:0 10px 24px -10px rgba(11,31,75,.6);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
+  .topo-btn{position:fixed;left:14px;bottom:104px;z-index:58;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--navy);box-shadow:0 8px 20px -10px rgba(11,31,75,.5);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
   .topo-btn.on{opacity:1;pointer-events:auto;transform:none}
   #instalarBox{top:82px!important;bottom:auto!important}
   .bot{bottom:200px!important}
@@ -457,6 +466,7 @@
       <a href="#buscador">Buscador</a>
       <a href="#loja">Loja</a>
       <a href="#processo">Como funciona</a>
+      <a href="#trabalhos">Trabalhos</a>
             <a href="#trabalhe">Trabalhe conosco</a>
       <a href="#faq">Dúvidas</a>
       <a href="#qr">Adesivo QR</a>
@@ -741,6 +751,7 @@
       <span class="eyebrow">Loja e instalação</span>
       <h2>Compre o seu aparelho com instalação</h2>
       <p class="lead">Escolha o modelo, peça a compra e agende a instalação. Depois, cuidamos da manutenção preventiva.</p>
+      <a class="btn btn-wpp" href="https://wa.me/556798197380?text=Ol%C3%A1!%20Falei%20com%20a%20Central%20de%20Vendas%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20aparelhos%20e%20instala%C3%A7%C3%A3o." target="_blank" rel="noopener" style="margin-top:14px;display:inline-flex">Central de vendas — falar agora</a>
     </div>
     <div class="busca-wrap"><input id="buscaProd" type="search" placeholder="Buscar produto, marca ou modelo..." aria-label="Buscar produto"></div>
     <div class="chipsf" id="filtros"></div>
@@ -765,7 +776,33 @@
   </div>
 </section>
 
-
+<section id="trabalhos">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Nosso trabalho</span>
+      <h2>Instalações e manutenções recentes</h2>
+      <p class="lead">Um pouco do que a equipe THM entrega por dia em Campo Grande. Toque numa foto para ver em tamanho cheio.</p>
+    </div>
+    <div class="galeria">
+      <a href="assets/trabalho/t01.jpg" target="_blank" rel="noopener" aria-label="Ver foto 1 do trabalho da THM"><img src="assets/trabalho/t01.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 1" loading="lazy"></a>
+      <a href="assets/trabalho/t02.jpg" target="_blank" rel="noopener" aria-label="Ver foto 2 do trabalho da THM"><img src="assets/trabalho/t02.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 2" loading="lazy"></a>
+      <a href="assets/trabalho/t03.jpg" target="_blank" rel="noopener" aria-label="Ver foto 3 do trabalho da THM"><img src="assets/trabalho/t03.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 3" loading="lazy"></a>
+      <a href="assets/trabalho/t04.jpg" target="_blank" rel="noopener" aria-label="Ver foto 4 do trabalho da THM"><img src="assets/trabalho/t04.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 4" loading="lazy"></a>
+      <a href="assets/trabalho/t05.jpg" target="_blank" rel="noopener" aria-label="Ver foto 5 do trabalho da THM"><img src="assets/trabalho/t05.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 5" loading="lazy"></a>
+      <a href="assets/trabalho/t06.jpg" target="_blank" rel="noopener" aria-label="Ver foto 6 do trabalho da THM"><img src="assets/trabalho/t06.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 6" loading="lazy"></a>
+      <a href="assets/trabalho/t07.jpg" target="_blank" rel="noopener" aria-label="Ver foto 7 do trabalho da THM"><img src="assets/trabalho/t07.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 7" loading="lazy"></a>
+      <a href="assets/trabalho/t08.jpg" target="_blank" rel="noopener" aria-label="Ver foto 8 do trabalho da THM"><img src="assets/trabalho/t08.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 8" loading="lazy"></a>
+      <a href="assets/trabalho/t09.jpg" target="_blank" rel="noopener" aria-label="Ver foto 9 do trabalho da THM"><img src="assets/trabalho/t09.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 9" loading="lazy"></a>
+      <a href="assets/trabalho/t10.jpg" target="_blank" rel="noopener" aria-label="Ver foto 10 do trabalho da THM"><img src="assets/trabalho/t10.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 10" loading="lazy"></a>
+      <a href="assets/trabalho/t11.jpg" target="_blank" rel="noopener" aria-label="Ver foto 11 do trabalho da THM"><img src="assets/trabalho/t11.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 11" loading="lazy"></a>
+      <a href="assets/trabalho/t12.jpg" target="_blank" rel="noopener" aria-label="Ver foto 12 do trabalho da THM"><img src="assets/trabalho/t12.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 12" loading="lazy"></a>
+      <a href="assets/trabalho/t13.jpg" target="_blank" rel="noopener" aria-label="Ver foto 13 do trabalho da THM"><img src="assets/trabalho/t13.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 13" loading="lazy"></a>
+      <a href="assets/trabalho/t14.jpg" target="_blank" rel="noopener" aria-label="Ver foto 14 do trabalho da THM"><img src="assets/trabalho/t14.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 14" loading="lazy"></a>
+      <a href="assets/trabalho/t15.jpg" target="_blank" rel="noopener" aria-label="Ver foto 15 do trabalho da THM"><img src="assets/trabalho/t15.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 15" loading="lazy"></a>
+      <a href="assets/trabalho/t16.jpg" target="_blank" rel="noopener" aria-label="Ver foto 16 do trabalho da THM"><img src="assets/trabalho/t16.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 16" loading="lazy"></a>
+    </div>
+  </div>
+</section>
 
 <section id="trabalhe">
   <div class="wrap">
@@ -1250,7 +1287,6 @@
             <div class="now">${reais(final)} <small>à vista</small></div>
             ${temDesc ? `<div class="prod-foot">${pct}% de desconto</div>` : ''}
           </div>
-          ${p.link_compra ? `<a class="btn btn-line" href="${escHtml(p.link_compra)}" target="_blank" rel="noopener nofollow" style="width:100%;margin-bottom:8px">Ver modelo</a>` : ''}
           <button class="btn btn-red" data-comprar="${escHtml(p.id)}" data-resumo="${escHtml(resumo)}">Comprar com instalação</button>
         </div>
       </article>`;
@@ -1303,7 +1339,6 @@
         <span style="color:#5b6b86;font-size:14px">${escHtml(p.tipo)} · ${Number(p.btu).toLocaleString('pt-BR')} BTU</span>
         <span style="font-weight:800;font-size:18px">${reais(final)} <small style="font-weight:600;color:#5b6b86">à vista</small></span>
         ${Number(pct) > 0 ? `<span style="font-size:13px;color:#1a7f37">${pct}% de desconto</span>` : ''}
-        ${p.link_compra ? `<a class="btn btn-line" href="${escHtml(p.link_compra)}" target="_blank" rel="noopener nofollow">Ver modelo</a>` : ''}
         <a class="btn btn-red" target="_blank" rel="noopener" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg + ' Modelo de interesse: ' + p.marca + ' ' + p.modelo + '.')}">Quero este modelo</a>
       </div>`;
     }).join('');
@@ -1970,8 +2005,7 @@
 
 <script>
 (function(){
-  var FONTE='Levantamento público "Modelos inverter de ar-condicionado 12.000 BTU" (Mixvale, 21/11/2026)';
-  var URL_FONTE='https://www.mixvale.com.br/2026/11/22/modelos-inverter-de-ar-condicionado-12-000-btu-tem-precos-alvo-entre-r-1-60000-e-r-3-20000/';
+  var FONTE='Levantamento público "Modelos inverter de ar-condicionado 12.000 BTU" (nov/2026)';
   var CAT=[
     {m:'Hisense Hi-Efficiency Inverter',b:'Hisense',btu:12000,t:['inverter','frio','economico'],f:[1600,1800],cat:'Econômica'},
     {m:'Midea AirVolution Connect Inverter',b:'Midea',btu:12000,t:['inverter','wi-fi','frio','economico'],f:[1700,2000],cat:'Econômica'},
@@ -1996,7 +2030,6 @@
   function brl(v){return 'R$ '+v.toLocaleString('pt-BR');}
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function zap(txt){return 'https://wa.me/556798197380?text='+encodeURIComponent(txt);}
-  function webBusca(txt){return 'https://www.google.com/search?tbm=shop&q='+encodeURIComponent(txt+' preço Campo Grande');}
   var q=document.getElementById('bscQ'), res=document.getElementById('bscResultados'),
       dica=document.getElementById('bscDica'), det=document.getElementById('bscDetalhe');
 
@@ -2045,7 +2078,6 @@
     det.hidden=false;
     det.innerHTML='<span class="eyebrow" style="color:#ffb3c1">Escolha selecionada</span><h3>'+esc(titulo)+'</h3><ul>'+pontos.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'+
       '<div class="bsc-acoes"><a class="btn btn-wpp" target="_blank" rel="noopener" href="'+zap('Olá! Quero negociar o '+(c.f?titulo:c.m)+'. Podem me ajudar com preço, disponibilidade e instalação?')+'">Negociar com um vendedor</a>'+
-      (c.f?'<a class="btn btn-ghost" target="_blank" rel="noopener" href="'+webBusca(c.b+' '+c.m)+'">Ver preços na internet</a>':'')+
       '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Av.+Duque+de+Caxias,+154,+Campo+Grande+MS">Ver endereço da THM</a></div>'+
       '<p style="font-size:13px;opacity:.8;margin-top:16px">Antes de comprar, o vendedor confirma modelo, preço, prazo, garantia e instalação.</p>';
     det.scrollIntoView({behavior:'smooth',block:'nearest'});
