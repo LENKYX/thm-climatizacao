@@ -908,6 +908,7 @@
     <p>Leva cerca de 2 minutos. Quanto mais detalhes, mais preciso fica o orçamento.</p>
     <div class="orc-barra"><i id="orcBarra"></i></div>
     <div class="orc-passos" id="orcPassos"><span class="on">1 Quem é você</span><span>2 Local</span><span>3 Serviço e fotos</span><span>4 Pagamento</span></div>
+    <div id="orcAviso" hidden></div>
   </div>
 
   <div class="orc-etapa on" data-etapa="1">
@@ -1002,6 +1003,10 @@
       <label class="orc-op"><input type="radio" name="pagamento_forma" value="Boleto"><span>Boleto</span></label>
       <label class="orc-op"><input type="radio" name="pagamento_forma" value="Dinheiro"><span>Dinheiro</span></label>
       <label class="orc-op"><input type="radio" name="pagamento_forma" value="A combinar"><span>A combinar</span></label>
+    </div>
+    <div style="margin:10px 0 4px;border:1.5px dashed #16a34a;border-radius:12px;padding:10px 12px;background:#f0fdf4;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span style="font-size:13.5px;color:#14532d">💡 Pagamento via <b>Pix</b> — chave: <b id="pixChave">52692327000175</b> (CNPJ)</span>
+      <button type="button" class="btn btn-line" id="pixCopia" style="padding:7px 12px;font-size:13px">Copiar chave</button>
     </div>
     <div class="row2">
       <input name="entrada_valor" inputmode="decimal" placeholder="Entrada (R$), se quiser dar">
@@ -1672,7 +1677,6 @@
     }
     btn.disabled = true;
     msg.className = 'msg'; msg.textContent = 'Enviando seus dados e arquivos...';
-    const janela = window.open('', '_blank');
     const pasta = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
     const subidos = [];
     const lista = [];
@@ -1682,16 +1686,21 @@
     anexos.docs.forEach((f) => lista.push({ tipo: 'documento', f }));
     for (let i = 0; i < lista.length; i++) {
       const { tipo, f } = lista[i];
+      if (lista.length > 1) msg.textContent = `Enviando arquivo ${i + 1} de ${lista.length}...`;
       const seguro = f.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._-]/g, '_').slice(-80);
       const caminho = `${pasta}/${tipo}-${i + 1}-${seguro}`;
-      const { error: upErr } = await supabase.storage.from('orcamento-anexos').upload(caminho, f, { contentType: f.type || 'application/octet-stream', upsert: false });
-      if (!upErr) subidos.push({ tipo, caminho, nome: f.name, tamanho: f.size });
-      else console.warn('Anexo não enviado:', upErr.message);
+      try {
+        const { error: upErr } = await supabase.storage.from('orcamento-anexos').upload(caminho, f, { contentType: f.type || 'application/octet-stream', upsert: false });
+        if (!upErr) subidos.push({ tipo, caminho, nome: f.name, tamanho: f.size });
+        else console.warn('Anexo não enviado:', upErr.message);
+      } catch (e) { console.warn('Anexo falhou:', e); }
     }
     const linkLoc = val('link_localizacao') || null;
     const r = resumoDados();
     const doc = tipoPessoa() === 'juridica' ? val('cnpj') : val('cpf');
-    const { error } = await supabase.from('pedidos_orcamento').insert({
+    let error = null;
+    try {
+    const { error: errIns } = await supabase.from('pedidos_orcamento').insert({
       empresa_id: EMPRESA_ID,
       nome_cliente: r.pj ? val('razao_social') : val('nome'),
       telefone: val('telefone'),
@@ -1721,18 +1730,64 @@
       consentimento_lgpd_em: new Date().toISOString(),
       indicado_por: ref().value || null,
     });
+      error = errIns;
+    } catch (e) { error = { message: (e && e.message) || String(e) }; }
     btn.disabled = false;
-    const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(linhasWhats(pasta, linkLoc))}`;
-    if (janela) janela.location.href = url; else window.location.href = url;
+    const texto = linhasWhats(pasta, linkLoc);
+    const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`;
+    // Agendamento automático na data preferida escolhida pelo cliente
+    const dataPref = val('data_preferida');
+    if (dataPref) {
+      try {
+        const { error: agErr } = await supabase.from('agendamentos').insert({
+          empresa_id: EMPRESA_ID,
+          cliente: r.pj ? val('razao_social') : val('nome'),
+          telefone: val('telefone'),
+          data: dataPref,
+          hora: null,
+          servico: val('servico') || 'Visita técnica',
+          endereco: [val('endereco'), val('numero') ? 'nº ' + val('numero') : '', val('bairro')].filter(Boolean).join(', '),
+          status: 'pendente',
+          obs: 'Agendamento automático do orçamento enviado pelo site.' + (val('urgencia') ? ' Urgência: ' + val('urgencia') + '.' : '')
+        });
+        if (agErr) console.warn('Agendamento automático não criado:', agErr.message);
+      } catch (e) { console.warn('Agendamento automático falhou:', e); }
+    }
+    // Entrega: tenta abrir o WhatsApp sozinho e deixa botões de reserva (celular bloqueia pop-up)
+    const nomeCli = r.pj ? val('razao_social') : val('nome');
+    const mailto = 'mailto:thmclimatizacao@gmail.com?subject=' + encodeURIComponent('Orçamento pelo site — ' + (nomeCli || '')) + '&body=' + encodeURIComponent(texto);
+    const urlH = url.replace(/&/g, '&amp;'), mailH = mailto.replace(/&/g, '&amp;');
+    const botoes = '<span style="display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
+      '<a class="btn btn-wpp" href="' + urlH + '" target="_blank" rel="noopener">Abrir WhatsApp e enviar</a>' +
+      '<a class="btn btn-line" href="' + mailH + '">Enviar por e-mail</a></span>';
+    try {
+      const a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) { /* bloqueado — os botões abaixo resolvem */ }
+    const aviso = document.getElementById('orcAviso');
     if (error) {
-      msg.className = 'msg err';
-      msg.textContent = 'Pedido aberto no WhatsApp. Envie a mensagem para concluir.';
+      if (aviso) {
+        aviso.hidden = false;
+        aviso.style.cssText = 'margin-top:12px;padding:14px;border-radius:12px;background:#fff4f2;border:1.5px solid #f3b3ad;color:#8a2c1f;font-size:14.5px';
+        aviso.innerHTML = '⚠️ Seus dados foram salvos, mas não consegui abrir o WhatsApp automaticamente. Use os botões:<br>' + botoes;
+        aviso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      msg.className = 'msg err'; msg.textContent = 'Se o WhatsApp não abrir, use os botões no topo do formulário.';
       return;
     }
     const falhas = lista.length - subidos.length;
+    if (aviso) {
+      aviso.hidden = false;
+      aviso.style.cssText = 'margin-top:12px;padding:14px;border-radius:12px;background:#f0fdf4;border:1.5px solid #93d5a8;color:#14532d;font-size:14.5px';
+      aviso.innerHTML = '✅ <b>Pedido enviado!</b> Nossa equipe responde em breve.' +
+        (falhas ? ` (${falhas} arquivo(s) não couberam no envio — use o WhatsApp abaixo.)` : '') +
+        (dataPref ? ' Visita preferida para <b>' + dataPref.split('-').reverse().join('/') + '</b> já entrou na nossa agenda; confirmamos pelo WhatsApp.' : '') +
+        '<br>' + botoes;
+      aviso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
     msg.className = 'msg ok';
-    msg.textContent = 'Pedido enviado! Nossa equipe responde em breve.' + (falhas ? ` (${falhas} arquivo(s) não couberam no envio. Mande pelo WhatsApp.)` : '') +
-      ' Para enviar sua posição ao vivo, toque no clipe 📎 no WhatsApp e escolha Localização > Localização em tempo real.';
+    msg.textContent = 'Tudo certo! Se o WhatsApp não abrir, use os botões no topo do formulário.';
     form.reset(); anexos.fotos = []; anexos.video = null; anexos.audio = null; anexos.docs = [];
     renderAnexos(); boxGeo.classList.remove('ok'); geoStatus.textContent = 'Opcional. Com sua permissão, envio a localização exata do local para a equipe chegar mais rápido.';
     form.querySelector('.orc-pf').hidden = false; form.querySelector('.orc-pj').hidden = true;
@@ -2099,6 +2154,18 @@
     });
   }
   ligarCep(document.getElementById('formOrcamento'));
+  const pixBtn = document.getElementById('pixCopia');
+  if (pixBtn) pixBtn.onclick = async () => {
+    try { await navigator.clipboard.writeText('52692327000175'); }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = '52692327000175';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (e2) { /* ignora */ }
+      t.remove();
+    }
+    pixBtn.textContent = 'Copiado ✓';
+    setTimeout(() => { pixBtn.textContent = 'Copiar chave'; }, 2200);
+  };
 
   // Menu de ajuda: abrir/fechar
   const ajudaBtn = document.getElementById('ajudaBtn');

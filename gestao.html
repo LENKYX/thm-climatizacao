@@ -397,6 +397,7 @@ const MODULOS_MENU = [
   { id: 'funcionarios', ic: '👥', nome: 'Funcionários', dono: true },
   { id: 'equipamentos', ic: '❄️', nome: 'Equipamentos e valores', dono: true },
   { id: 'agendamentos', ic: '📅', nome: 'Agendamentos', dono: false },
+  { id: 'orcamentos', ic: '📋', nome: 'Orçamentos', dono: true },
   { id: 'metas', ic: '🎯', nome: 'Metas', dono: true },
   { id: 'veiculos', ic: '🚗', nome: 'Veículos', dono: true },
   { id: 'ferramentas', ic: '🔧', nome: 'Ferramentas', dono: true },
@@ -496,6 +497,22 @@ const MODULOS = {
     mostrar: ['marca', 'modelo', 'tipo', 'btu', 'custo', 'venda', 'estoque'],
     formato: { custo: brl, venda: brl },
     ordem: 'marca'
+  },
+  orcamentos: {
+    tabela: 'pedidos_orcamento', titulo: 'Orçamentos', donoWrite: true, desc: true,
+    cols: [
+      { k: 'nome_cliente', l: 'Cliente', req: true },
+      { k: 'telefone', l: 'WhatsApp' },
+      { k: 'email', l: 'E-mail' },
+      { k: 'servico', l: 'Serviço' },
+      { k: 'data_preferida', l: 'Data preferida', t: 'date' },
+      { k: 'pagamento_forma', l: 'Pagamento' },
+      { k: 'status', l: 'Status', t: 'select', opts: ['novo', 'em_contato', 'aprovado', 'em_visita', 'concluido', 'cancelado'], def: 'novo' },
+      { k: 'observacoes', l: 'Observações', t: 'textarea' }
+    ],
+    mostrar: ['nome_cliente', 'telefone', 'servico', 'data_preferida', 'pagamento_forma', 'status'],
+    ordem: 'created_at',
+    depois: () => abre('orcamentos')
   },
   metas: {
     tabela: 'metas', titulo: 'Metas', donoWrite: true,
@@ -619,7 +636,7 @@ async function viewGenerico(id, alvoSel) {
   const alvo = document.querySelector(alvoSel || '#view');
   if (!mod) { alvo.innerHTML = '<div class="vazio">Módulo não encontrado.</div>'; return; }
   const podeEscrever = eDono();
-  const { data, error } = await supabase.from(mod.tabela).select('*').order(mod.ordem || 'criado_em', { ascending: (mod.ordem || 'criado_em') !== 'criado_em' });
+  const { data, error } = await supabase.from(mod.tabela).select('*').order(mod.ordem || 'criado_em', { ascending: mod.desc ? false : (mod.ordem || 'criado_em') !== 'criado_em' });
   if (error) throw new Error(error.message);
   let rows = data || [];
   const buscas = mod.mostrar.map((k) => {
@@ -957,13 +974,14 @@ async function siteEquipe() {
 
 /* ================= painel ================= */
 async function viewPainel() {
-  const [ag, met, res, cad, est, gui] = await Promise.all([
+  const [ag, met, res, cad, est, gui, orc] = await Promise.all([
     supabase.from('agendamentos').select('*').eq('empresa_id', EMPRESA_ID),
     supabase.from('metas').select('*').eq('empresa_id', EMPRESA_ID),
     supabase.from('resultados').select('*').eq('empresa_id', EMPRESA_ID),
     supabase.from('cadastros').select('*').eq('status', 'pendente'),
     supabase.from('estoque').select('*').eq('empresa_id', EMPRESA_ID),
-    supabase.from('guilda').select('*, funcionarios(nome)').eq('empresa_id', EMPRESA_ID)
+    supabase.from('guilda').select('*, funcionarios(nome)').eq('empresa_id', EMPRESA_ID),
+    supabase.from('pedidos_orcamento').select('id, status')
   ]);
   const ags = ag.data || [];
   const hojeN = ags.filter((a) => a.data === hoje() && a.status !== 'cancelado').length;
@@ -971,6 +989,7 @@ async function viewPainel() {
   const m = (met.data || []).find((x) => x.periodo === mesAtual());
   const r = (res.data || []).find((x) => x.periodo === mesAtual());
   const pendCad = (cad.data || []).length;
+  const orcNovos = (orc.data || []).filter((o) => o.status === 'novo').length;
   const critico = (est.data || []).filter((i) => Number(i.quantidade) <= Number(i.minimo) && Number(i.minimo) > 0).length;
   const guilda = (gui.data || []);
   const soma = {};
@@ -988,6 +1007,7 @@ async function viewPainel() {
       <div class="card"><div class="k">Líder da guilda</div><div class="v" style="font-size:20px">${lider ? esc(lider[0]) : '—'}</div><div class="s">${lider ? lider[1] + ' pontos' : 'sem pontuações'}</div></div>
       <div class="card"><div class="k">Acessos pendentes</div><div class="v">${pendCad}</div><div class="s">${pendCad ? 'aprovar no módulo Funcionários' : 'tudo em dia'}</div></div>
       <div class="card"><div class="k">Estoque crítico</div><div class="v">${critico}</div><div class="s">itens no mínimo ou abaixo</div></div>
+      <div class="card"><div class="k">Orçamentos novos</div><div class="v">${orcNovos}</div><div class="s">${orcNovos ? 'abrir módulo Orçamentos' : 'tudo em dia'}</div></div>
     </div>
     <div class="toolbar"><h2>Acesso rápido</h2></div>
     <div class="cards">
