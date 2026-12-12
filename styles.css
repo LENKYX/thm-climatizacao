@@ -81,8 +81,7 @@ footer ul{list-style:none;display:grid;gap:8px;margin-top:12px}
 footer a:hover{color:#fff}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 @media(max-width:880px){.foot{grid-template-columns:1fr}}
-.float-wpp{position:fixed;right:20px;bottom:20px;z-index:60;width:52px;height:52px;border-radius:50%;background:rgba(37,211,102,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(37,211,102,.6)}
-@media(max-width:640px){.float-wpp{bottom:84px}}
+@media(max-width:640px){}
 
 
 /* ===== Galeria (página Trabalhos) ===== */
@@ -94,9 +93,34 @@ footer a:hover{color:#fff}
 @media(max-width:960px){.galeria{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.galeria{grid-template-columns:repeat(2,1fr);gap:8px}}
 
-/* Botões flutuantes: recuam ao rolar para baixo */
-.bot-btn,.float-wpp,.topo-btn{transition:transform .3s ease,opacity .3s ease}
-.bot-btn.recuado,.float-wpp.recuado,.topo-btn.recuado{transform:translateY(150px)!important;opacity:0!important;pointer-events:none!important}
-
+/* Botões flutuantes antigos removidos — substituídos pelo menu de ajuda unificado */
 /* Badge Netlify (não exibir) */
 #nl-badge-frame,#nl-badge,#netlify-badge,.netlify-badge,[data-netlify-badge],[id^="nl-badge"],iframe[src*="netlify.com/badge"],iframe[src*="netlify-badge"],iframe[src*="app.netlify.com/badge"]{display:none!important}
+
+/* ===== Botão de ajuda unificado (substitui float-wpp + bot-btn + topo-btn) ===== */
+.ajuda-wrap{position:fixed;right:20px;bottom:20px;z-index:70}
+.ajuda-btn{width:56px;height:56px;border-radius:50%;background:rgba(11,31,75,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.22);color:#fff;font-weight:800;font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(11,31,75,.55);transition:transform .2s,box-shadow .2s;line-height:1}
+.ajuda-btn:hover{transform:scale(1.07);box-shadow:0 18px 36px -12px rgba(11,31,75,.65)}
+.ajuda-txt{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block;margin-top:-2px}
+.ajuda-menu{position:absolute;bottom:68px;right:0;width:min(220px,calc(100vw-36px));background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 24px 48px -16px rgba(11,31,75,.35);display:none;flex-direction:column;gap:4px;animation:ajudaFade .2s ease}
+.ajuda-menu.open{display:flex}
+@keyframes ajudaFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ajuda-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;background:#fff;border:1px solid transparent;transition:background .15s,border-color .15s;cursor:pointer;text-align:left}
+.ajuda-item:hover{background:var(--soft);border-color:var(--line)}
+.ajuda-ic{font-size:16px;width:28px;height:28px;display:grid;place-items:center;flex-shrink:0}
+@media(max-width:640px){.ajuda-wrap{right:14px;bottom:14px}.ajuda-menu{bottom:64px;right:-4px;width:min(200px,calc(100vw-24px))}}
+
+/* ===== Compactação das informações (menos espaço, mais agrupado) ===== */
+section{padding:60px 0!important}
+.wrap{max-width:1060px}
+.head{margin-bottom:32px!important}
+.hero{padding:70px 0 80px!important}
+.hero-points{margin-top:28px!important;gap:16px!important}
+.about{gap:36px!important}
+.steps{gap:14px!important}
+.step{padding:20px!important}
+.cta{padding:30px!important}
+.cta h2{font-size:26px!important}
+faq details{padding:16px 0!important}
+.foot{gap:28px!important}
+@media(max-width:640px){.hero{padding:50px 0 60px!important}}
