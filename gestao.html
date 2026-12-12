@@ -10,7 +10,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:#12203a;min-height:100vh}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .12s,transform .08s}
+button:active{transform:translateY(1px);filter:brightness(.9)}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+a,label,summary{-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 
 /* ===== LOGIN ===== */
@@ -95,7 +99,7 @@ select.filtro{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px
 .campo textarea{min-height:74px;resize:vertical}
 .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--navy)}
 .campo .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.modal-acoes{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.modal-acoes{display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;z-index:2;background:#fff;border-top:1px solid var(--line);margin:16px -24px -24px;padding:14px 24px calc(14px + env(safe-area-inset-bottom,0px))}
 .checkline{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
 .checkline input{width:17px;height:17px}
 
@@ -113,7 +117,7 @@ select.filtro{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px
 .nv-bronze{color:#a16207}.nv-prata{color:#64748b}.nv-ouro{color:#ca8a04}.nv-platina{color:#0891b2}.nv-diamante{color:#7c3aed}
 
 /* ===== CHAT ===== */
-.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 130px);max-width:900px}
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 105px);height:calc(100dvh - 105px);max-width:900px}
 .chat-topo{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 .chat-topo h2{margin-right:auto;font-size:17px;color:var(--navy)}
 .chat-caixa{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
@@ -176,6 +180,7 @@ table.pln th.x{background:#122a5e;text-align:center}
   #sidebar.aberto{transform:none;box-shadow:0 0 60px rgba(0,0,0,.4)}
   #btnMenu{display:block}
   #view{padding:16px}
+  .chat-wrap{height:calc(100vh - 89px);height:calc(100dvh - 89px)}
   .dep-wrap{grid-template-columns:1fr}
   #chamada video{width:min(92vw,420px)}
 }
