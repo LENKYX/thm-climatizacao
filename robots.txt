@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /gestao.html
+
+Sitemap: https://thm-climatizacao.vercel.app/sitemap.xml

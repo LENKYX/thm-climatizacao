@@ -1,8 +1,8 @@
 // Atualização automática: o site sempre tenta a versão nova da rede primeiro.
 // Só usa o cache quando estiver sem internet. Não guarda respostas do banco nem do WhatsApp.
-const CACHE = 'thm-site-v2';
+const CACHE = 'thm-site-v3';
 const ARQUIVOS = [
-  './', './index.html', './laudo-tecnico.html', './pmoc.html', './art.html',
+  './', './index.html', './trabalhe.html', './trabalhos.html', './laudo-tecnico.html', './pmoc.html', './art.html',
   './instalacao.html', './manutencao.html', './styles.css', './supabase.js',
   './assets/logo-thm.png', './assets/icon-192.png', './assets/icon-512.png', './manifest.json'
 ];
