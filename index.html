@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THM Climatização | Engenharia de Climatização em Campo Grande - MS</title>
+<meta name="description" content="Instalação, manutenção, limpeza, carga de gás, projeto, sistema VRV, laudos, ART e PMOC de ar-condicionado em Campo Grande - MS. Orçamento sem custo.">
+<meta property="og:title" content="THM Climatização | Ar-condicionado em Campo Grande - MS">
+<meta property="og:description" content="Engenharia de climatização: instalação, manutenção e projetos. Orçamento sem custo.">
+<link rel="icon" href="assets/logo-thm.png">
+<style>
+  :root{--navy:#0b1f4b;--navy-2:#16357a;--red:#c8102e;--red-2:#e11d3f;--ink:#101828;--muted:#5b6478;--soft:#f3f6fc;--line:#e1e7f2;--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  svg{display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  section{padding:92px 0}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.025em}
+  h1{font-size:clamp(38px,5.6vw,64px);font-weight:900}
+  h2{font-size:clamp(30px,3.8vw,46px);font-weight:900;color:var(--navy)}
+  h3{font-size:20px;font-weight:800;color:var(--navy)}
+  .lead{font-size:18px;color:var(--muted);max-width:660px;margin-top:16px}
+  .head{margin-bottom:52px;max-width:720px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:12px;font-weight:800;font-size:16px;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 14px 30px -12px rgba(200,16,46,.8)}
+  .btn-red:hover{background:var(--red-2)}
+  .btn-wpp{background:#25d366;color:#fff;box-shadow:0 14px 30px -14px rgba(37,211,102,.9)}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-line:hover{border-color:var(--navy)}
+
+  /* Topo */
+  header{position:sticky;top:0;z-index:50;background:rgba(7,19,49,.96);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:52px;height:52px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 2px rgba(255,255,255,.2)}
+  .brand strong{display:block;font-size:17px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+  .brand small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;opacity:.75}
+  .menu{display:flex;gap:22px;font-size:15px;font-weight:600;color:#d7def0}
+  .menu a:hover{color:#fff}
+  .menu a,.nav .btn{white-space:nowrap}
+  .nav .btn{padding:11px 18px;font-size:14px}
+  @media(max-width:960px){.menu{display:none}}
+  @media(max-width:640px){.nav .btn{display:none}.brand strong{font-size:15px}}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;color:#fff;padding:100px 0 110px;background:
+    radial-gradient(800px 480px at 85% 10%,rgba(200,16,46,.35),transparent 60%),
+    radial-gradient(700px 500px at 0% 100%,rgba(22,53,122,.9),transparent 60%),
+    linear-gradient(135deg,#071331 0%,var(--navy) 55%,#10295e 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(120deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(120deg,#000,transparent 70%)}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero .eyebrow{color:#ff7d91}
+  .hero .eyebrow::before{background:#ff7d91}
+  .hero h1 em{font-style:normal;color:#ff5c73}
+  .hero .lead{color:#c7d2ea}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+  .hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:44px;font-size:15px;color:#dbe4f7}
+  .hero-points span{display:flex;align-items:center;gap:9px}
+  .hero-logo{position:relative;display:grid;place-items:center}
+  .hero-logo img{width:min(380px,80vw);height:auto;border-radius:50%;box-shadow:0 40px 80px -20px rgba(0,0,0,.55),0 0 0 10px rgba(255,255,255,.06)}
+  .badge{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);font-size:14px;font-weight:700;display:flex;gap:10px;align-items:center}
+  .badge b{color:var(--red)}
+  .badge.b1{left:-6px;bottom:24px}
+  .badge.b2{right:-6px;top:24px}
+  @media(max-width:960px){.hero{padding:70px 0 80px}.hero-grid{grid-template-columns:1fr}.hero-logo{order:-1}.badge{display:none}}
+
+  /* Sobre */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about p{color:var(--muted);font-size:17px;margin-top:16px}
+  .about ul{list-style:none;display:grid;gap:14px;margin-top:26px}
+  .about li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+  .check{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex-shrink:0;margin-top:2px}
+  .panel-navy{background:var(--navy);color:#fff;border-radius:24px;padding:40px;position:relative;overflow:hidden}
+  .panel-navy::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:44px solid rgba(200,16,46,.25);right:-90px;bottom:-110px}
+  .panel-navy h3{color:#fff;font-size:24px;margin-bottom:10px}
+  .panel-navy p{color:#c7d2ea;font-size:16px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;position:relative;z-index:1}
+  .kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px}
+  .kpi strong{display:block;font-size:17px;font-weight:800}
+  .kpi span{font-size:14px;color:#b9c6e4}
+  @media(max-width:880px){.about{grid-template-columns:1fr}}
+
+  /* Serviços */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--red);transition:width .3s}
+  .card:hover{transform:translateY(-5px);box-shadow:0 24px 44px -24px rgba(11,31,75,.4);border-color:#cfd9ec}
+  .card:hover::before{width:100%}
+  .icon{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--soft),#e4ebf8);color:var(--navy);display:grid;place-items:center;margin-bottom:18px}
+  .card p{color:var(--muted);font-size:15px;margin-top:8px}
+  .card a{display:inline-flex;margin-top:16px;font-weight:800;font-size:14px;color:var(--red)}
+  @media(max-width:960px){.grid3{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.grid3{grid-template-columns:1fr}}
+
+  /* Processo */
+  .soft{background:var(--soft)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .step{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid var(--line)}
+  .num{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;margin-bottom:18px}
+  .step p{color:var(--muted);font-size:15px;margin-top:8px}
+  @media(max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+  /* Diferenciais */
+  .dark{background:linear-gradient(135deg,#071331,var(--navy));color:#fff}
+  .dark h2{color:#fff}
+  .dark .eyebrow{color:#ff7d91}
+  .dark .eyebrow::before{background:#ff7d91}
+  .dark .lead,.dark p{color:#c7d2ea}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stat{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:28px;background:rgba(255,255,255,.04)}
+  .stat strong{display:block;font-size:20px;font-weight:800;margin-bottom:8px;color:#fff}
+  .stat span{font-size:15px;color:#c7d2ea}
+  @media(max-width:960px){.grid4{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.grid4{grid-template-columns:1fr}}
+
+  /* Área */
+  .areas{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chips span{background:#fff;color:var(--navy);padding:11px 18px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line)}
+  .list{list-style:none;display:grid;gap:4px}
+  .list li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;font-weight:600}
+  @media(max-width:880px){.areas{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{max-width:840px}
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{cursor:pointer;font-weight:800;font-size:17px;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:26px;color:var(--red);font-weight:400;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--muted);margin-top:12px;font-size:16px}
+
+  /* Orçamento e contato */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .info{display:grid;gap:20px;margin-top:30px}
+  .info div{display:flex;gap:16px;align-items:flex-start}
+  .info .icon{margin:0;flex-shrink:0;width:48px;height:48px}
+  .info strong{display:block;color:var(--navy)}
+  .info span{color:var(--muted);font-size:15px}
+  .horas{margin-top:24px;background:var(--soft);border-radius:14px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15px}
+  .horas b{color:var(--navy)}
+  form.form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;display:grid;gap:14px;box-shadow:0 30px 60px -36px rgba(11,31,75,.45)}
+  form.form h3{font-size:24px}
+  form.form > p{color:var(--muted);font-size:15px;margin-top:-6px}
+  form.form input,form.form select,form.form textarea{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  form.form input:focus,form.form select:focus,form.form textarea:focus{outline:2px solid var(--navy-2);border-color:transparent}
+  form.form .btn{width:100%}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .small{font-size:12px;color:var(--muted)}
+  .msg{font-size:14px;font-weight:700;text-align:center;min-height:20px}
+  .msg.ok{color:#1a7f37}
+  .msg.err{color:var(--red)}
+  @media(max-width:880px){.contact{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+  footer{background:#060f27;color:#9aa6c4;padding:56px 0 34px;font-size:14px}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer strong{color:#fff;font-size:15px}
+  footer ul{list-style:none;display:grid;gap:8px;margin-top:12px}
+  footer a:hover{color:#fff}
+  .copy{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+  @media(max-width:880px){.foot{grid-template-columns:1fr}}
+
+
+  /* Loja */
+  .chipsf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .chipsf button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
+  .chipsf button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .prod{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .prod:hover{transform:translateY(-4px);box-shadow:0 24px 44px -24px rgba(11,31,75,.4)}
+  .prod-img{height:170px;background:linear-gradient(135deg,#e9eef9,#dbe4f5);display:grid;place-items:center;color:var(--navy)}
+  .prod-img img{width:100%;height:100%;object-fit:contain;padding:14px}
+  .prod-body{padding:22px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .prod-meta{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+  .prod h3{font-size:18px}
+  .prod .desc{font-size:14px;color:var(--muted)}
+  .promo{align-self:flex-start;background:#fff4e5;color:#8a4b00;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+  .price{margin-top:auto;padding-top:12px}
+  .price .old{font-size:14px;color:#94a3b8;text-decoration:line-through}
+  .price .now{font-size:28px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+  .price .now small{font-size:14px;font-weight:700;color:var(--muted)}
+  .prod .btn{width:100%;margin-top:12px;padding:13px}
+  .prod-foot{font-size:12px;color:var(--muted);margin-top:8px}
+  .loja-aviso{background:#fff;border:1px dashed #b9c6e4;border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+  .legal{font-size:13px;color:var(--muted);margin-top:26px;max-width:860px}
+  @media(max-width:960px){.prods{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.prods{grid-template-columns:1fr}}
+
+
+  /* Assistente */
+  .bot-btn{position:fixed;right:96px;bottom:22px;z-index:61;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--navy);color:#fff;border:0;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 14px 30px -10px rgba(11,31,75,.7)}
+  .bot{position:fixed;right:22px;bottom:92px;z-index:62;width:min(380px,calc(100vw - 44px));height:520px;max-height:70vh;background:#fff;border-radius:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+  .bot.open{display:flex}
+  .bot-head{background:var(--navy);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+  .bot-head strong{display:block;font-size:15px}
+  .bot-head span{font-size:12px;opacity:.8}
+  .bot-head button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+  .bot-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+  .msg-b{max-width:85%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-line}
+  .msg-b.bot-m{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg-b.user-m{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .bot-opts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+  .bot-opts button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+  .bot-opts button:hover{border-color:var(--navy)}
+  .bot-input{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+  .bot-input input{flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px}
+  .bot-input button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer}
+
+  .float-wpp{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.75);transition:transform .2s}
+  .float-wpp:hover{transform:scale(1.07)}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1f4b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="THM">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<style id="ux-v2">
+  /* Cabeçalho com menu de três riscos */
+  .hamb{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);cursor:pointer;padding:0 12px;flex-shrink:0}
+  .hamb span{display:block;height:2px;background:#fff;border-radius:2px;transition:transform .35s,opacity .25s}
+  .hamb[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamb[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .hamb[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu{display:none}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:rgba(7,19,49,.98);padding:10px 22px 18px;gap:0;z-index:60;box-shadow:0 26px 40px -20px rgba(0,0,0,.6);animation:descer .35s ease both}
+  .menu.open a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px}
+  @keyframes descer{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  .nav{position:relative}
+  .brand img{width:62px;height:62px;padding:4px;background:#fff;object-fit:contain;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 8px 18px -8px rgba(0,0,0,.6)}
+
+  /* Assistente: legível em celular */
+  .bot{width:min(420px,calc(100vw - 32px));height:min(640px,82vh);max-height:none}
+  .bot-body{min-height:200px}
+  .bot-opts{max-height:124px;overflow-y:auto}
+  .bot-opts.fechado{display:none}
+  .bot-head .bot-mais{font-size:12px;line-height:1.2;white-space:nowrap;padding:7px 12px}
+  .bot-mais{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;margin-right:10px}
+  @media(max-width:640px){
+    .bot{left:8px;right:8px;bottom:8px;width:auto;height:calc(100dvh - 16px);height:calc(100vh - 16px);border-radius:18px}
+    .bot-body{font-size:15px}
+    .bot-opts{max-height:30vh}
+    .bot-btn{right:8px;bottom:14px}
+  }
+
+  /* Estilo moderno e efeito de ar */
+  .hero{position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(circle at 28% 38%,rgba(120,190,255,.20),transparent 45%),radial-gradient(circle at 78% 62%,rgba(200,16,46,.12),transparent 42%);animation:brisa 10s ease-in-out infinite alternate}
+  .hero>*{position:relative;z-index:1}
+  @keyframes brisa{to{transform:translate(4%,-3%) scale(1.06)}}
+  .rv{opacity:0;transform:translateY(24px);filter:blur(5px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+  .rv.in{opacity:1;transform:none;filter:none}
+  .btn,.hamb,.bot-btn,.bot-opts button,.bot-input button{position:relative;overflow:hidden}
+  .ripple{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),rgba(160,215,255,.25) 60%,transparent 70%);transform:scale(0);animation:rip .75s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(3.4);opacity:0}}
+  .brisa-tela{position:fixed;inset:0;z-index:999;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(190,225,255,.55) 45%,rgba(255,255,255,.7) 55%,transparent 100%);transform:translateX(-100%);animation:varrer .7s ease-in-out forwards}
+  @keyframes varrer{to{transform:translateX(100%)}}
+  .prods>*{border-radius:20px;transition:transform .25s ease,box-shadow .25s ease}
+  .prods>*:hover{transform:translateY(-4px);box-shadow:0 24px 40px -22px rgba(11,31,75,.45)}
+  .busca-wrap{margin:0 0 22px}
+  .busca-wrap input{width:100%;max-width:520px;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+  .busca-wrap input:focus{border-color:var(--navy);box-shadow:0 0 0 4px rgba(22,53,122,.12)}
+  .confianca{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .confianca span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--navy)}
+  .qr-sec{background:linear-gradient(160deg,#f3f7ff,#fff)}
+  .qr-box{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:40px;align-items:center;max-width:920px;margin:0 auto}
+  .qr-box img{width:100%;background:#fff;padding:18px;border-radius:22px;box-shadow:0 30px 50px -28px rgba(11,31,75,.5)}
+  .qr-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  @media(max-width:720px){.qr-box{grid-template-columns:1fr;text-align:center}.qr-acoes{justify-content:center}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+<style id="splash-css">
+#splash{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 35%,#16357a 0%,#0b1f4b 55%,#071331 100%);color:#fff;transition:opacity .6s ease,visibility .6s;font-family:inherit}
+#splash.sair{opacity:0;visibility:hidden}
+#splash .ac{width:min(300px,72vw);height:auto;overflow:visible}
+#splash .ar{fill:none;stroke:#9fd8ff;stroke-width:3;stroke-linecap:round;stroke-dasharray:14 26;animation:fluir 1.4s linear infinite;opacity:.9}
+#splash .ar.b{animation-delay:-.45s;stroke:#cfeeff}
+#splash .ar.c{animation-delay:-.9s}
+#splash .flocos circle{fill:#cfeeff;opacity:0;animation:flutuar 2.6s ease-in infinite}
+#splash .flocos circle:nth-child(2){animation-delay:.8s}
+#splash .flocos circle:nth-child(3){animation-delay:1.6s}
+#splash .fenda{animation:piscar 2.6s ease-in-out infinite}
+@keyframes fluir{to{stroke-dashoffset:-80}}
+@keyframes flutuar{0%{transform:translate(0,0);opacity:0}20%{opacity:.9}100%{transform:translate(-18px,70px);opacity:0}}
+@keyframes piscar{0%,100%{opacity:.35}50%{opacity:1}}
+#splash .marca{font-weight:900;letter-spacing:.06em;font-size:18px}
+#splash .status{font-size:13px;opacity:.8;letter-spacing:.04em}
+#splash .barra{width:min(220px,60vw);height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
+#splash .barra i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#9fd8ff,#e11d3f);border-radius:4px;animation:deslizar 1.2s ease-in-out infinite}
+@keyframes deslizar{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#splash .ar,#splash .flocos circle,#splash .fenda,#splash .barra i{animation:none}}
+</style>
+<style id="orc-css">
+  .orc{padding:26px}
+  .orc-topo h3{font-size:24px;color:var(--navy)}
+  .orc-topo p{color:var(--muted);font-size:14px;margin-top:4px}
+  .orc-barra{height:6px;background:var(--soft);border-radius:6px;overflow:hidden;margin:16px 0 10px}
+  .orc-barra i{display:block;height:100%;width:25%;background:linear-gradient(90deg,#9fd8ff,var(--red));border-radius:6px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+  .orc-passos{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted)}
+  .orc-passos span{padding:5px 10px;border-radius:999px;background:var(--soft)}
+  .orc-passos span.on{background:var(--navy);color:#fff}
+  .orc-etapa{display:none;flex-direction:column;gap:12px;margin-top:18px;animation:brisaEtapa .5s ease both}
+  .orc-etapa.on{display:flex}
+  @keyframes brisaEtapa{from{opacity:0;transform:translateX(18px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+  .orc-rot{font-weight:800;color:var(--navy);font-size:15px;margin-top:4px}
+  .orc-rot span{font-weight:500;color:var(--muted);font-size:13px}
+  .orc-escolhas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .orc-op{position:relative;cursor:pointer}
+  .orc-op input{position:absolute;opacity:0;pointer-events:none}
+  .orc-op span{display:block;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-weight:700;color:var(--navy);text-align:center;transition:all .25s ease;background:#fff}
+  .orc-op:hover span{border-color:var(--navy)}
+  .orc-op input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 14px 26px -16px rgba(11,31,75,.9)}
+  .orc-op input:focus-visible+span{outline:3px solid rgba(22,53,122,.35)}
+  .orc .form input,.orc select,.orc textarea,.orc .orc-anex{font:inherit}
+  .orc input:not([type=radio]):not([type=checkbox]):not([type=file]),.orc select,.orc textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+  .orc input:focus,.orc select:focus,.orc textarea:focus{border-color:var(--navy);box-shadow:0 0 0 4px rgba(22,53,122,.12)}
+  .orc .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .orc-anexos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .orc-anex{position:relative;display:flex;flex-direction:column;gap:3px;border:1.5px dashed #b8c4da;border-radius:14px;padding:14px;cursor:pointer;background:#fbfcff;transition:border-color .2s,background .2s}
+  .orc-anex:hover{border-color:var(--navy);background:#f3f7ff}
+  .orc-anex b{color:var(--navy);font-size:14px}
+  .orc-anex span{font-size:12px;color:var(--muted)}
+  .orc-anex input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+  .orc-lista{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+  .orc-lista li{background:var(--soft);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px}
+  .orc-dica,.orc-geo p{font-size:13px;color:var(--muted)}
+  .orc-dica{color:#8a4b00}
+  .orc-geo{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fbfcff}
+  .orc-geo.ok{border-color:#25d366;background:#effcf4}
+  .orc-geo.ok p{color:#14532d}
+  .orc-resumo{background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.7}
+  .orc-resumo b{color:#9fd8ff}
+  .orc-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer}
+  .orc-check input{margin-top:3px;width:18px;height:18px;flex-shrink:0}
+  .orc-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+  .orc-nav .btn{flex:1}
+  .orc-enviar{width:100%;margin-top:4px}
+  .orc .msg{font-size:14px}
+  .orc .msg.ok{color:#14532d} .orc .msg.err{color:#b42318}
+  @media(max-width:560px){.orc{padding:20px}.orc .row2{grid-template-columns:1fr}}
+</style>
+
+<style id="compacto">
+  section{padding:58px 0}
+  .head{margin-bottom:30px}
+  .lead{font-size:16px;margin-top:10px}
+  .bsc-grid{gap:12px;margin-top:18px}
+  .bsc-card{padding:16px}
+  .bsc-caixa{padding:16px}
+  .orc{padding:20px}
+  @media(max-width:640px){
+    section{padding:44px 0}
+    .head{margin-bottom:22px}
+    h2{font-size:28px}
+    .hero-logo{display:none}
+    .hero{padding-top:34px;padding-bottom:40px}
+    .qr-box img{max-width:200px;margin:0 auto}
+    .qr-box{gap:22px}
+    .qr-sec{padding:36px 0}
+    .bsc-detalhe{padding:20px}
+    .bsc-detalhe h3{font-size:20px}
+    .svc-card{padding:18px}
+    .svc-card .icon{display:none}
+    .svc-card h3{font-size:18px}
+    .grid3{gap:12px}
+  }
+</style>
+<style id="captura-css">
+  .orc-check{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;color:var(--muted);cursor:pointer;width:100%}
+  .orc-check input[type=checkbox]{width:18px!important;height:18px!important;min-width:18px!important;flex:0 0 18px;padding:0!important;margin:2px 0 0!important;border:1.5px solid var(--navy);border-radius:5px;accent-color:var(--navy)}
+  .orc-cap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .orc-capbtn{background:var(--navy);color:#fff;border:0;border-radius:14px;padding:14px 6px;font-weight:800;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,background .2s}
+  .orc-capbtn:hover{background:var(--navy-2)}
+  .orc-capbtn:active{transform:scale(.97)}
+  .orc-capbtn svg{width:22px;height:22px}
+  .orc-sub{font-size:13px;color:var(--muted);margin-top:4px}
+  #capDlg[hidden],#capVideo[hidden],#capAudioPrev[hidden]{display:none!important}
+  #capDlg .cap-acao{border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:15px;cursor:pointer}
+</style>
+<style id="layout-flutuantes">
+  .float-wpp{bottom:116px!important;right:16px!important}
+  .bot-btn{position:fixed!important;bottom:116px!important;right:92px!important;background:#fff!important;color:var(--navy)!important;box-shadow:0 14px 28px -12px rgba(0,0,0,.6)!important;border:1.5px solid var(--navy)!important}
+  .topo-btn{position:fixed;left:16px;bottom:116px;z-index:58;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--navy);box-shadow:0 10px 24px -10px rgba(11,31,75,.6);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
+  .topo-btn.on{opacity:1;pointer-events:auto;transform:none}
+  #instalarBox{top:82px!important;bottom:auto!important}
+  .bot{bottom:200px!important}
+  @media(max-width:640px){.bot{left:8px!important;right:8px!important;bottom:8px!important}}
+  .cep-ajuda{font-size:12px;color:var(--muted)}
+  .cep-ajuda a{color:var(--navy);font-weight:700;text-decoration:underline}
+  .tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:20px}
+  .tr-vaga{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .tr-vaga:hover{transform:translateY(-3px);box-shadow:0 20px 34px -22px rgba(11,31,75,.45);border-color:var(--navy)}
+  .tr-vaga .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+  .tr-vaga h3{font-size:17px}
+  .tr-vaga p{font-size:14px;color:var(--muted)}
+  .tr-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:26px;box-shadow:0 26px 50px -34px rgba(11,31,75,.45)}
+  .tr-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tr-form input,.tr-form select,.tr-form textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff;margin-bottom:10px}
+  .tr-form input:focus,.tr-form select:focus,.tr-form textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(22,53,122,.12)}
+  .tr-form input[type=checkbox]{width:18px;height:18px;margin:0}
+  .tr-form .rot{font-weight:800;color:var(--navy);margin:8px 0}
+  .tr-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .tr-acoes .btn{flex:1;min-width:180px}
+  @media(max-width:640px){.tr-form .row2{grid-template-columns:1fr}.tr-form{padding:18px}}
+</style>
+</head>
+
+<body>
+<div id="splash" role="status" aria-live="polite">
+  <svg class="ac" viewBox="0 0 300 200" aria-hidden="true">
+    <rect x="30" y="30" width="240" height="92" rx="26" fill="#ffffff" stroke="#0b1f4b" stroke-width="4"/>
+    <rect x="30" y="84" width="240" height="10" fill="#c8102e"/>
+    <image href="assets/logo-thm.png" x="40" y="40" width="58" height="58" preserveAspectRatio="xMidYMid meet"/>
+    <g fill="#0b1f4b" opacity=".85"><rect x="150" y="48" width="84" height="5" rx="2.5"/><rect x="150" y="60" width="84" height="5" rx="2.5"/><rect x="150" y="72" width="84" height="5" rx="2.5"/></g>
+    <rect x="62" y="122" width="176" height="18" rx="9" fill="#dbe6fb" stroke="#0b1f4b" stroke-width="2"/>
+    <g class="fenda"><rect x="72" y="126" width="156" height="10" rx="5" fill="#16357a"/></g>
+    <path class="ar" d="M90 150 Q 100 170 84 186"/>
+    <path class="ar b" d="M150 150 Q 160 170 144 186"/>
+    <path class="ar c" d="M210 150 Q 220 170 204 186"/>
+    <g class="flocos"><circle cx="110" cy="150" r="3"/><circle cx="170" cy="150" r="2.5"/><circle cx="230" cy="150" r="3"/></g>
+  </svg>
+  <div class="marca">THM CLIMATIZAÇÃO</div>
+  <div class="status" id="splashTxt">Preparando seu ambiente...</div>
+  <div class="barra"><i></i></div>
+</div>
+<script>
+(function(){
+  var sp=document.getElementById('splash');
+  if(sessionStorage.getItem('thm_atualizou')==='1') document.getElementById('splashTxt').textContent='Atualizando o site...';
+  var inicio=Date.now(), feito=false;
+  function sair(){ if(feito) return; feito=true; var falta=Math.max(0,1500-(Date.now()-inicio));
+    setTimeout(function(){ sp.classList.add('sair'); setTimeout(function(){ sp.remove(); },700); }, falta); }
+  if(document.readyState==='complete') sair(); else window.addEventListener('load', sair);
+  setTimeout(sair, 6000);
+})();
+</script>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">
+      <img src="assets/logo-thm.png" alt="Logo THM Engenharia de Climatização">
+      <span><strong>THM CLIMATIZAÇÃO</strong><small>ENGENHARIA DE CLIMATIZAÇÃO</small></span>
+    </a>
+    <nav class="menu" id="menuNav">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#buscador">Buscador</a>
+      <a href="#loja">Loja</a>
+      <a href="#processo">Como funciona</a>
+            <a href="#trabalhe">Trabalhe conosco</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#qr">Adesivo QR</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-red" href="#orcamento">Orçamento grátis</a>
+    <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuNav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Ar-condicionado · Campo Grande - MS</span>
+      <h1>Ar-condicionado <em>instalado, mantido</em> e funcionando do jeito certo.</h1>
+      <p class="lead">Engenharia de climatização para residências, comércios, escritórios, clínicas e prédios. Técnicos especializados em todas as marcas, com laudos, ART e PMOC.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="#orcamento">Pedir orçamento</a>
+      </div>
+      <div class="hero-points">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7d91" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Orçamento sem custo</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7d91" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Satisfação garantida</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7d91" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Todas as marcas</span>
+      </div>
+    </div>
+    <div class="hero-logo">
+      <img src="assets/logo-thm.png" alt="THM Engenharia de Climatização">
+      <div class="badge b1"><b>ART</b> e PMOC emitidos</div>
+      <div class="badge b2"><b>Seg–Sex</b> 08h às 18h</div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow">Sobre a THM</span>
+      <h2>Engenharia de climatização com técnica e responsabilidade</h2>
+      <p>A THM Engenharia de Climatização atende somente em Campo Grande - MS, com instalação, manutenção e projetos de sistemas de ar-condicionado. Nosso trabalho une cuidado técnico, transparência no orçamento e acompanhamento depois do serviço.</p>
+      <ul>
+        <li><span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Equipe técnica especializada em climatização</li>
+        <li><span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Especialistas em todas as marcas de ar-condicionado</li>
+        <li><span class="check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Documentação técnica: laudos, ART e PMOC</li>
+      </ul>
+    </div>
+    <div class="panel-navy">
+      <h3>Compromisso com você</h3>
+      <p>Antes de qualquer serviço, você recebe o diagnóstico e o orçamento detalhado. Se algo não ficar como combinado, a gente resolve.</p>
+          </div>
+  </div>
+</section>
+
+<section id="servicos" class="soft">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Serviços</span>
+      <h2>Tudo em climatização, em um só lugar</h2>
+      <p class="lead">Do projeto à manutenção do dia a dia, para cada tipo de ambiente.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a href='laudo-tecnico.html' style='background:#fff;border:1px solid #e1e7f2;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;color:#0b1f4b'>Laudo técnico</a><a href='pmoc.html' style='background:#fff;border:1px solid #e1e7f2;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;color:#0b1f4b'>PMOC</a><a href='art.html' style='background:#fff;border:1px solid #e1e7f2;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;color:#0b1f4b'>ART</a><a href='instalacao.html' style='background:#fff;border:1px solid #e1e7f2;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;color:#0b1f4b'>Instalação</a><a href='manutencao.html' style='background:#fff;border:1px solid #e1e7f2;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;color:#0b1f4b'>Manutenção</a></div>
+    </div>
+    <div class="grid3">
+      <article class="card svc-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Venda de aparelhos</h3>
+        <p>Aparelhos de todas as marcas, com indicação técnica do modelo ideal para o seu ambiente.</p>
+        <button type="button" class="svc-btn" data-svc="venda">Ver detalhes e pedir →</button>
+      </article>
+      <article class="card svc-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6m0 8v6M2 12h6m8 0h6M5 5l4 4m6 6l4 4M19 5l-4 4M9 15l-4 4"/></svg></div>
+        <h3>Instalação</h3>
+        <p>Instalação de split e sistemas completos, com acabamento limpo e teste de funcionamento.</p>
+        <button type="button" class="svc-btn" data-svc="instalacao">Ver detalhes e pedir →</button>
+      </article>
+      <article class="card svc-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>Manutenção preventiva</h3>
+        <p>Revisões periódicas que evitam quebras, economizam energia e prolongam a vida útil do aparelho.</p>
+        <button type="button" class="svc-btn" data-svc="preventiva">Ver detalhes e pedir →</button>
+      </article>
+      <article class="card svc-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8l2 2M18 6l-2 2M8 16l-2 2"/></svg></div>
+        <h3>Manutenção corretiva</h3>
+        <p>Diagnóstico e conserto de defeitos, com atendimento ágil para não parar a sua rotina.</p>
+        <button type="button" class="svc-btn" data-svc="corretiva">Ver detalhes e pedir →</button>
+      </article>
+      <article class="card svc-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5c3 4 5.5 6.5 5.5 10a5.5 5.5 0 0 1-11 0c0-3.5 2.5-6 5.5-10z"/></svg></div>
+        <h3>Limpeza e higienização</h3>
+        <p>Limpeza completa de filtros, serpentina e bandejas, para um ar mais puro e menor consumo.</p>
+        <button type="button" class="svc-btn" data-svc="limpeza">Ver detalhes e pedir →</button>
+      </article>
+      <article class="card svc-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 2h6M10 2v6l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V2"/></svg></div>
+        <h3>Carga de gás</h3>
+        <p>Verificação do sistema e recarga de gás refrigerante, com teste de vazamento e desempenho.</p>
+        <button type="button" class="svc-btn" data-svc="gas">Ver detalhes e pedir →</button>
+      </article>
+      <article class="card svc-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Projeto e execução</h3>
+        <p>Projeto de climatização de ambientes sob medida e execução completa, do cálculo à entrega.</p>
+        <button type="button" class="svc-btn" data-svc="projeto">Ver detalhes e pedir →</button>
+      </article>
+      <article class="card svc-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Sistema VRV</h3>
+        <p>Instalação de sistemas VRV para prédios, lojas e empreendimentos de grande porte.</p>
+        <button type="button" class="svc-btn" data-svc="vrv">Ver detalhes e pedir →</button>
+      </article>
+      <article class="card svc-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Laudos, ART e PMOC</h3>
+        <p>Documentação técnica para empresas, condomínios e exigências da vigilância sanitária.</p>
+        <button type="button" class="svc-btn" data-svc="documentos">Ver detalhes e pedir →</button>
+      </article>
+    </div>
+  </div>
+</section>
+<dialog id="svcDlg" class="svc-dlg" aria-labelledby="svcTitulo">
+  <button type="button" class="svc-x" aria-label="Fechar" id="svcFechar">×</button>
+  <div id="svcConteudo"></div>
+</dialog>
+<style>
+  .svc-btn{margin-top:auto;background:none;border:0;padding:0;color:var(--red);font-weight:800;font-size:15px;cursor:pointer;text-align:left}
+  .svc-btn:hover{text-decoration:underline}
+  .svc-card{display:flex;flex-direction:column}
+  .svc-dlg{border:0;border-radius:20px;padding:0;max-width:620px;width:calc(100% - 32px);box-shadow:0 30px 80px -20px rgba(11,31,75,.5)}
+  .svc-dlg::backdrop{background:rgba(11,31,75,.6)}
+  .svc-in{padding:30px 30px 26px}
+  .svc-in h3{font-size:24px;margin:6px 0 10px;color:var(--navy)}
+  .svc-in h4{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:20px 0 8px}
+  .svc-in ul{margin:0;padding-left:20px;line-height:1.7}
+  .svc-in p{line-height:1.6}
+  .svc-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .svc-x{position:absolute;right:14px;top:10px;background:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;color:var(--navy)}
+  .svc-dlg{position:fixed}
+  .svc-dlg .btn{font-size:15px;padding:13px 20px}
+</style>
+<script>
+(function(){
+  var WHATS = '556798197380';
+  var SVC = {
+    venda: {t:'Venda de aparelhos', o:'Indicamos o modelo pela potência (BTU) do ambiente, pelo uso e pela instalação. Trabalhamos com aparelhos de todas as marcas.',
+      inc:['Estimativa de potência (BTU) para o seu ambiente','Indicação do modelo, com base no uso e no local','Orçamento com instalação, quando solicitado','Pagamento por Pix, cartão ou dinheiro'],
+      prep:['Metragem do ambiente','Quantas pessoas usam o espaço','Se há muito sol na janela ou na parede','Fotos do local, se possível'],
+      msg:'Quero saber sobre a venda de aparelhos.', link:['#escolha','Calcular a potência do meu ambiente']},
+    instalacao: {t:'Instalação', o:'Instalação de split e sistemas completos, com acabamento limpo e teste de funcionamento antes da entrega.',
+      inc:['Visita técnica para avaliar o local','Escolha do posicionamento das unidades interna e externa','Tubulação, dreno e fiação conforme as normas','Teste de funcionamento e de drenagem','Orientação de uso ao final'],
+      prep:['Aparelho já escolhido, ou a dúvida sobre o modelo','Local previsto para as unidades interna e externa','Se for apartamento, o regulamento do condomínio'],
+      msg:'Quero um orçamento de instalação.', link:['instalacao.html','Ver página de instalação']},
+    preventiva: {t:'Manutenção preventiva', o:'Revisões periódicas que evitam quebras, economizam energia e prolongam a vida útil do aparelho.',
+      inc:['Limpeza de filtros','Verificação do dreno','Checagem elétrica e do funcionamento','Relatório do serviço ao final'],
+      prep:['Quantos aparelhos precisam de revisão','Última limpeza ou revisão, se souber','Tipo de uso do ambiente (poeira, uso intenso)'],
+      msg:'Quero agendar uma manutenção preventiva.', link:['manutencao.html','Ver página de manutenção']},
+    corretiva: {t:'Manutenção corretiva', o:'Diagnóstico e conserto de defeitos, com atendimento ágil para não parar a sua rotina.',
+      inc:['Diagnóstico na visita técnica','Orçamento detalhado antes de qualquer conserto','Conserto somente depois da sua aprovação','Garantia por escrito do serviço'],
+      prep:['Descrever o problema: não gela, pinga água, faz barulho ou cheiro','Modelo e marca do aparelho','Há quanto tempo o problema acontece'],
+      msg:'Meu ar-condicionado está com defeito. Podem verificar?', link:null,
+      aviso:'Se o aparelho estiver pingando água dentro do ambiente, desligue-o até a visita técnica.'},
+    limpeza: {t:'Limpeza e higienização', o:'Limpeza completa de filtros, serpentina e bandejas, para um ar mais puro e menor consumo de energia.',
+      inc:['Higienização dos filtros','Limpeza da serpentina e da bandeja','Desinfecção do sistema','Teste de funcionamento ao final'],
+      prep:['Quantos aparelhos serão limpos','Se há cheiro ruim ou pouca refrigeração','Data preferida para o agendamento'],
+      msg:'Quero agendar a limpeza do ar-condicionado.', link:null},
+    gas: {t:'Carga de gás', o:'Verificação do sistema e recarga de gás refrigerante, com teste de vazamento e de desempenho.',
+      inc:['Verificação do sistema antes da recarga','Teste de vazamento','Recarga do gás refrigerante','Teste de desempenho ao final'],
+      prep:['Modelo e marca do aparelho','Sintomas: o ar não gela direito, demora para esfriar','Se já houve recarga anterior'],
+      msg:'Preciso de carga de gás no ar-condicionado.', link:null,
+      aviso:'Falta de gás é uma das causas comuns de o ar não gelar, mas o técnico confirma o diagnóstico antes da recarga.'},
+    projeto: {t:'Projeto e execução', o:'Projeto de climatização sob medida e execução completa, do cálculo à entrega.',
+      inc:['Levantamento do ambiente no local','Cálculo de carga térmica','Escolha do sistema mais adequado','Execução completa e entrega'],
+      prep:['Planta ou medidas do ambiente','Uso do espaço e número de pessoas','Equipamentos que geram calor'],
+      msg:'Quero um projeto de climatização de ambiente.', link:null},
+    vrv: {t:'Sistema VRV', o:'Instalação de sistemas VRV para prédios, lojas e empreendimentos de grande porte.',
+      inc:['Avaliação do prédio e das necessidades de cada área','Projeto do sistema','Instalação das unidades e da tubulação','Comissionamento e teste final'],
+      prep:['Planta do prédio ou do imóvel','Número de salas, andares ou ambientes','Uso previsto de cada área'],
+      msg:'Quero um orçamento de sistema VRV.', link:null},
+    documentos: {t:'Laudos, ART e PMOC', o:'Documentação técnica para empresas, condomínios e exigências da vigilância sanitária.',
+      inc:['Laudo técnico do sistema de climatização','ART, emitida pelo responsável técnico','PMOC, exigido em ambientes de uso coletivo'],
+      prep:['CNPJ ou CPF e endereço do local','Lista dos equipamentos instalados'],
+      msg:'Preciso de laudo técnico, ART ou PMOC.', link:['pmoc.html','Ver página de PMOC']}
+  };
+  var dlg = document.getElementById('svcDlg');
+  var box = document.getElementById('svcConteudo');
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function abrir(id){
+    var d = SVC[id]; if (!d) return;
+    var wa = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! ' + d.msg);
+    box.innerHTML = '<div class="svc-in">' +
+      '<span class="eyebrow">Serviço</span>' +
+      '<h3 id="svcTitulo">' + esc(d.t) + '</h3>' +
+      '<p>' + esc(d.o) + '</p>' +
+      '<h4>O que está incluído</h4><ul>' + d.inc.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
+      '<h4>O que preparar para o orçamento</h4><ul>' + d.prep.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
+      (d.aviso ? '<p style="margin-top:16px;padding:12px 14px;background:#fff4e5;border-radius:10px;font-size:14px">' + esc(d.aviso) + '</p>' : '') +
+      '<div class="svc-acoes">' +
+        '<a class="btn btn-wpp" target="_blank" rel="noopener" href="' + wa + '">Pedir orçamento pelo WhatsApp</a>' +
+        (d.link ? '<a class="btn btn-line" href="' + d.link[0] + '">' + esc(d.link[1]) + '</a>' : '') +
+      '</div></div>';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  }
+  document.querySelectorAll('.svc-btn').forEach(function(b){
+    b.addEventListener('click', function(){ abrir(b.dataset.svc); });
+  });
+  document.getElementById('svcFechar').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+})();
+</script>
+
+
+<section id="escolha" class="soft">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Qual ar escolher</span>
+      <h2>Descubra a potência ideal para o seu ambiente</h2>
+      <p class="lead">Responda algumas perguntas. A estimativa indica a capacidade (BTU) e os modelos da loja compatíveis. A visita técnica confirma o cálculo final.</p>
+    </div>
+    <form id="calcForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;background:#fff;padding:24px;border-radius:16px;border:1px solid #e1e7f2">
+      <label style="font-weight:700;font-size:14px">Área (m²)<input id="m2" type="number" min="5" max="500" required style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cdd6e6;border-radius:10px;font-size:16px"></label>
+      <label style="font-weight:700;font-size:14px">Pessoas no ambiente<input id="pessoas" type="number" min="1" max="60" value="2" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cdd6e6;border-radius:10px;font-size:16px"></label>
+      <label style="font-weight:700;font-size:14px">Ambiente<select id="ambiente" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cdd6e6;border-radius:10px;font-size:16px"><option>Quarto</option><option>Sala</option><option>Escritório</option><option>Comércio</option></select></label>
+      <label style="font-weight:700;font-size:14px">Sol forte na janela ou parede?<select id="sol" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cdd6e6;border-radius:10px;font-size:16px"><option value="nao">Não</option><option value="sim">Sim</option></select></label>
+      <label style="font-weight:700;font-size:14px">Cozinha ou muitos equipamentos?<select id="equip" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cdd6e6;border-radius:10px;font-size:16px"><option value="nao">Não</option><option value="sim">Sim</option></select></label>
+      <div style="align-self:end"><button class="btn btn-red" type="submit" style="width:100%">Calcular</button></div>
+    </form>
+    <div id="resultado" style="margin-top:22px"></div>
+    <p class="legal">Estimativa com regra prática (600 BTU por m², com ajustes por pessoas, sol e cozinha). O dimensionamento definitivo depende da carga térmica do local, feita na visita técnica.</p>
+  </div>
+</section>
+
+<section id="buscador" class="soft">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Buscador inteligente</span>
+      <h2>Encontre o aparelho certo</h2>
+      <p class="lead">Digite o que procura: marca, modelo, BTU, metragem (ex.: "sala 25 m²") ou serviço (ex.: "peça", "instalação", "limpeza"). Você vê modelos, faixa de preço de mercado e fala com um vendedor da THM para fechar.</p>
+    </div>
+    <div class="bsc-caixa">
+      <input id="bscQ" type="search" placeholder="Ex.: inverter 12000 wi-fi, sala de 25 m², placa de ar-condicionado" aria-label="Buscar ar-condicionado, peça ou serviço" autocomplete="off">
+      <div class="bsc-chips">
+        <button type="button" data-q="9000 BTU">9.000 BTU</button>
+        <button type="button" data-q="12000 BTU">12.000 BTU</button>
+        <button type="button" data-q="18000 BTU">18.000 BTU</button>
+        <button type="button" data-q="wi-fi">Wi-Fi</button>
+        <button type="button" data-q="peça">Peças</button>
+        <button type="button" data-q="instalação">Instalação</button>
+        <button type="button" data-q="limpeza">Limpeza</button>
+      </div>
+      <p id="bscDica" class="bsc-dica" aria-live="polite"></p>
+    </div>
+    <div id="bscResultados" class="bsc-grid"></div>
+    <div id="bscDetalhe" class="bsc-detalhe" hidden></div>
+    <div id="bscWeb" class="bsc-web" aria-live="polite"></div>
+    <p class="legal">Faixas de preço de mercado são referências de levantamento público (fonte e data em cada item). Não são o preço da THM. O valor final e a disponibilidade são confirmados pelo vendedor.</p>
+  </div>
+</section>
+<style>
+  .bsc-caixa{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 40px -28px rgba(11,31,75,.4)}
+  .bsc-caixa input{width:100%;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;outline:none}
+  .bsc-caixa input:focus{border-color:var(--navy);box-shadow:0 0 0 4px rgba(22,53,122,.12)}
+  .bsc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .bsc-chips button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+  .bsc-chips button:hover{background:var(--navy);color:#fff}
+  .bsc-dica{margin-top:12px;font-size:14px;color:var(--muted)}
+  .bsc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:26px}
+  .bsc-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s;cursor:pointer}
+  .bsc-card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -22px rgba(11,31,75,.45)}
+  .bsc-card .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+  .bsc-card h3{font-size:18px}
+  .bsc-card .faixa{font-size:20px;font-weight:900;color:var(--navy)}
+  .bsc-card .fonte{font-size:12px;color:var(--muted)}
+  .bsc-card .btn{margin-top:auto;padding:11px 16px;font-size:14px}
+  .bsc-detalhe{margin-top:30px;background:var(--navy);color:#fff;border-radius:22px;padding:28px}
+  .bsc-detalhe h3{color:#fff;font-size:24px}
+  .bsc-detalhe ul{margin:12px 0 0 18px;line-height:1.7;font-size:15px}
+  .bsc-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .bsc-vazio{grid-column:1/-1;text-align:center;padding:28px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+</style>
+<section id="loja">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Loja e instalação</span>
+      <h2>Compre o seu aparelho com instalação</h2>
+      <p class="lead">Escolha o modelo, peça a compra e agende a instalação. Depois, cuidamos da manutenção preventiva.</p>
+    </div>
+    <div class="busca-wrap"><input id="buscaProd" type="search" placeholder="Buscar produto, marca ou modelo..." aria-label="Buscar produto"></div>
+    <div class="chipsf" id="filtros"></div>
+    <div class="prods" id="produtos"><div class="loja-aviso" style="grid-column:1/-1">Carregando produtos...</div></div>
+    <p class="legal">Os preços são exibidos com o desconto informado pela loja, sobre o preço de referência de cada produto. A instalação é cotada à parte, após a visita técnica. Condições de pagamento, prazo de entrega e garantia do fabricante são informados antes da compra. Consulte disponibilidade pelo WhatsApp.</p>
+    <div class="confianca"><span>Condições, prazo e garantia informados antes da compra</span><span>Atendimento somente em Campo Grande-MS</span><span>Pagamento combinado com a equipe</span></div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do primeiro contato ao ar funcionando</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Você chama</h3><p>Fale pelo WhatsApp ou envie o formulário de orçamento.</p></div>
+      <div class="step"><div class="num">2</div><h3>Visita técnica</h3><p>Avaliamos o local e o aparelho, sem custo.</p></div>
+      <div class="step"><div class="num">3</div><h3>Orçamento claro</h3><p>Você recebe o valor detalhado antes de qualquer serviço.</p></div>
+      <div class="step"><div class="num">4</div><h3>Execução e entrega</h3><p>Equipe uniformizada, serviço limpo e teste final com você.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="trabalhe">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Trabalhe conosco</span>
+      <h2>Faça parte da equipe THM</h2>
+      <p class="lead">Estamos sempre em busca de profissionais de climatização em Campo Grande. Escolha a área de interesse, preencha a ficha em poucos minutos e envie seu currículo.</p>
+    </div>
+    <div class="tr-grid">
+      <div class="tr-vaga" data-vaga="Técnico de refrigeração e ar-condicionado"><span class="tag">Técnico · CLT ou PJ</span><h3>Técnico de refrigeração e ar-condicionado</h3><p>Instalação, manutenção e diagnóstico de splits e sistemas centrais.</p></div>
+      <div class="tr-vaga" data-vaga="Instalador de ar-condicionado split"><span class="tag">Instalação · CLT ou diária</span><h3>Instalador de ar-condicionado split</h3><p>Instalação completa, com acabamento, teste e orientação ao cliente.</p></div>
+      <div class="tr-vaga" data-vaga="Auxiliar técnico de instalação"><span class="tag">Auxiliar · CLT ou diária</span><h3>Auxiliar técnico de instalação</h3><p>Apoio em instalações, montagem de suportes, tubulação e limpeza do local.</p></div>
+      <div class="tr-vaga" data-vaga="Técnico de manutenção preventiva"><span class="tag">Manutenção · CLT</span><h3>Técnico de manutenção preventiva</h3><p>Revisões programadas, limpeza, higienização e registro dos serviços.</p></div>
+      <div class="tr-vaga" data-vaga="Técnico de sistemas VRV e grandes projetos"><span class="tag">Especializado · CLT ou PJ</span><h3>Técnico de sistemas VRV e projetos</h3><p>Instalação e manutenção de sistemas para prédios, lojas e empresas.</p></div>
+      <div class="tr-vaga" data-vaga="Projetista de climatização"><span class="tag">Projetos · PJ ou CLT</span><h3>Projetista de climatização</h3><p>Cálculo de carga térmica, dimensionamento de BTU e projetos executivos.</p></div>
+      <div class="tr-vaga" data-vaga="Vendedor(a) de climatização"><span class="tag">Comercial · CLT + comissão</span><h3>Vendedor(a) de climatização</h3><p>Atendimento de clientes, orçamentos e venda de aparelhos com instalação.</p></div>
+      <div class="tr-vaga" data-vaga="Atendente e assistente administrativo"><span class="tag">Administrativo · CLT</span><h3>Atendente e assistente administrativo</h3><p>Atendimento por telefone e WhatsApp, agenda técnica e controle de pedidos.</p></div>
+      <div class="tr-vaga" data-vaga="Estágio em climatização"><span class="tag">Estágio</span><h3>Estágio em climatização</h3><p>Para estudantes de engenharia, técnico em refrigeração ou áreas afins.</p></div>
+    </div>
+    <form class="tr-form" id="formTrabalhe" novalidate>
+      <h3 style="margin-bottom:4px">Ficha de inscrição</h3>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px">Os dados são usados só para o processo seletivo, conforme a LGPD.</p>
+      <div class="rot">Área de interesse</div>
+      <select name="vaga" required><option value="">Escolha a área</option></select>
+      <div class="row2"><input name="nome" placeholder="Nome completo" required autocomplete="name"><input name="cpf" placeholder="CPF" inputmode="numeric"></div>
+      <div class="row2"><input name="nascimento" type="date" aria-label="Data de nascimento"><input name="telefone" placeholder="WhatsApp (com DDD)" inputmode="tel" required autocomplete="tel"></div>
+      <input name="email" type="email" placeholder="E-mail" autocomplete="email">
+      <div class="rot">Endereço</div>
+      <div class="row2"><input name="cep" placeholder="CEP" inputmode="numeric" autocomplete="postal-code"><input name="bairro" placeholder="Bairro"></div>
+      <input name="endereco" placeholder="Rua e número" autocomplete="street-address">
+      <p class="cep-ajuda">Digite o CEP e o endereço é preenchido. Não sabe o CEP? <a href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Consulte nos Correios</a>.</p>
+      <div class="rot">Experiência e disponibilidade</div>
+      <div class="row2">
+        <select name="escolaridade"><option value="">Escolaridade</option><option>Ensino fundamental</option><option>Ensino médio</option><option>Técnico completo</option><option>Superior cursando</option><option>Superior completo</option></select>
+        <select name="cnh"><option value="">CNH</option><option>Não possuo</option><option>A</option><option>B</option><option>AB</option><option>C</option><option>D</option><option>E</option></select>
+      </div>
+      <select name="disponibilidade"><option value="">Disponibilidade</option><option>Período integral</option><option>Meio período</option><option>Finais de semana</option><option>Diária / por demanda</option></select>
+      <textarea name="experiencia" rows="3" placeholder="Conte sua experiência com climatização (anos, marcas, tipos de serviço)"></textarea>
+      <input name="pretensao" placeholder="Pretensão salarial (opcional)">
+      <div class="rot">Currículo (opcional)</div>
+      <input name="curriculo" type="file" accept="application/pdf,.doc,.docx,image/jpeg,image/png" style="padding:10px">
+      <p class="cep-ajuda" style="margin-bottom:12px">PDF, Word ou foto, até 5 MB.</p>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-bottom:14px"><input type="checkbox" name="lgpd" required> Concordo que a THM guarde meus dados para o processo seletivo, conforme a LGPD.</label>
+      <div class="tr-acoes">
+        <button class="btn btn-red" type="submit" id="trEnviar">Enviar ficha e currículo</button>
+        <button class="btn btn-wpp" type="button" id="trZap">Enviar pelo WhatsApp</button>
+      </div>
+      <div class="msg" id="trMsg" style="margin-top:12px;font-size:14px"></div>
+      <p class="cep-ajuda" style="margin-top:14px">Também pode deixar seu currículo impresso na loja: Av. Duque de Caxias, 154 · Vila Planalto · Campo Grande - MS.</p>
+    </form>
+  </div>
+</section>
+<section id="faq" class="soft">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>O orçamento tem custo?</summary><p>Não. O orçamento e a visita técnica para diagnóstico são gratuitos.</p></details>
+      <details><summary>Com que frequência devo fazer a manutenção?</summary><p>Recomendamos limpeza e revisão preventiva ao menos uma vez por ano, e a cada seis meses em ambientes de uso intenso.</p></details>
+      <details><summary>Vocês emitem ART, laudo e PMOC?</summary><p>Sim. Fornecemos laudos técnicos, ART e PMOC para instalação e manutenção de sistemas de ar-condicionado.</p></details>
+      <details><summary>Vocês atendem fora de Campo Grande?</summary><p>Não. Atendemos somente em Campo Grande - MS.</p></details>
+      <details><summary>Quais são os horários de atendimento?</summary><p>De segunda a sexta-feira, das 8h às 11h e das 13h às 18h. Aos sábados e domingos não atendemos.</p></details>
+      <details><summary>Vocês trabalham com todas as marcas?</summary><p>Sim. Somos especializados em todas as marcas de ar-condicionado.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="orcamento">
+  <div class="wrap contact" id="contato">
+    <div>
+      <span class="eyebrow">Contato</span>
+      <h2>Vamos climatizar o seu espaço</h2>
+      <p class="lead">Fale com a gente agora ou envie o pedido pelo formulário. Nossa equipe retorna rapidamente.</p>
+      <div class="info">
+        <div><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></span><div><strong>Endereço</strong><span>Av. Duque de Caxias, 154 · Vila Planalto · Campo Grande - MS, 79100-400</span><br><a href="https://www.google.com/maps/search/?api=1&query=Av.+Duque+de+Caxias,+154,+Campo+Grande+MS" target="_blank" rel="noopener" style="color:var(--red);font-weight:800;font-size:14px">Abrir no Google Maps →</a></div></div>
+        <div><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><strong>Telefone e WhatsApp</strong><span>(67) 9819-7380</span></div></div>
+        <div><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span><div><strong>E-mail</strong><span>thmclimatizacao@gmail.com</span></div></div>
+      </div>
+      <div class="horas">
+        <b>Segunda a sexta</b><span>08h às 11h · 13h às 18h</span>
+        <b>Sábado e domingo</b><span>Fechado</span>
+      </div>
+    </div>
+
+    <form class="form orc" id="formOrcamento" novalidate>
+  <input type="hidden" name="indicado_por" id="refInput">
+  <div class="orc-topo">
+    <h3>Peça seu orçamento</h3>
+    <p>Leva cerca de 2 minutos. Quanto mais detalhes, mais preciso fica o orçamento.</p>
+    <div class="orc-barra"><i id="orcBarra"></i></div>
+    <div class="orc-passos" id="orcPassos"><span class="on">1 Quem é você</span><span>2 Local</span><span>3 Serviço e fotos</span><span>4 Pagamento</span></div>
+  </div>
+
+  <div class="orc-etapa on" data-etapa="1">
+    <p class="orc-rot">Você é:</p>
+    <div class="orc-escolhas">
+      <label class="orc-op"><input type="radio" name="tipo_pessoa" value="fisica" checked><span>Pessoa física</span></label>
+      <label class="orc-op"><input type="radio" name="tipo_pessoa" value="juridica"><span>Empresa (PJ)</span></label>
+    </div>
+    <div class="orc-pf">
+      <input name="nome" placeholder="Seu nome completo" autocomplete="name">
+      <input name="cpf" placeholder="CPF" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="orc-pj" hidden>
+      <input name="razao_social" placeholder="Razão social ou nome fantasia">
+      <div class="row2">
+        <input name="cnpj" placeholder="CNPJ" inputmode="numeric" autocomplete="off">
+        <input name="responsavel" placeholder="Responsável pelo pedido">
+      </div>
+      <input name="cargo" placeholder="Cargo (ex.: síndico, gerente, administrador)">
+    </div>
+    <div class="row2">
+      <input name="telefone" placeholder="WhatsApp (com DDD)" inputmode="tel" autocomplete="tel">
+      <input name="email" type="email" placeholder="E-mail (opcional)" autocomplete="email">
+    </div>
+  </div>
+
+  <div class="orc-etapa" data-etapa="2">
+    <div class="row2">
+      <input name="cep" placeholder="CEP" inputmode="numeric" autocomplete="postal-code">
+      <input name="bairro" placeholder="Bairro">
+    </div>
+    <input name="endereco" placeholder="Rua / avenida" autocomplete="street-address">
+    <div class="row2">
+      <input name="numero" placeholder="Número">
+      <input name="complemento" placeholder="Complemento (bloco, apto, sala)">
+    </div>
+    <div class="orc-geo">
+      <button type="button" class="btn btn-line" id="btnGeo">Usar minha localização atual</button>
+      <p id="geoStatus">Opcional. Com sua permissão, envio a localização exata do local para a equipe chegar mais rápido.</p>
+      <input type="hidden" name="latitude"><input type="hidden" name="longitude"><input type="hidden" name="link_localizacao">
+    </div>
+    <p class="orc-dica">Atendemos somente em Campo Grande - MS.</p>
+  </div>
+
+  <div class="orc-etapa" data-etapa="3">
+    <select name="servico">
+      <option value="">Qual serviço você precisa?</option>
+      <option>Venda de aparelho</option><option>Instalação</option><option>Manutenção preventiva</option>
+      <option>Manutenção corretiva</option><option>Limpeza</option><option>Carga de gás</option>
+      <option>Projeto de climatização</option><option>Sistema VRV</option><option>Laudo, ART ou PMOC</option>
+    </select>
+    <p class="orc-rot">Tipo de contrato:</p>
+    <div class="orc-escolhas">
+      <label class="orc-op"><input type="radio" name="contrato_tipo" value="avulso" checked><span>Serviço avulso</span></label>
+      <label class="orc-op"><input type="radio" name="contrato_tipo" value="manutencao"><span>Contrato de manutenção</span></label>
+      <label class="orc-op"><input type="radio" name="contrato_tipo" value="empresa"><span>Contrato para empresa / PMOC</span></label>
+      <label class="orc-op"><input type="radio" name="contrato_tipo" value="projeto"><span>Projeto + execução</span></label>
+    </div>
+    <div class="row2">
+      <input name="qtd_aparelhos" type="number" min="1" max="50" placeholder="Quantos aparelhos?">
+      <input name="data_preferida" type="date" aria-label="Data preferida">
+    </div>
+    <select name="urgencia">
+      <option value="">Urgência</option>
+      <option>Pode agendar</option><option>Esta semana</option><option>Urgente (ar parado)</option>
+    </select>
+    <textarea name="mensagem" rows="3" placeholder="Descreva o ambiente, a marca e o modelo do aparelho, e o problema, se houver"></textarea>
+
+    <p class="orc-rot">Anexe fotos, vídeo ou áudio <span>(opcional, ajuda muito no orçamento)</span></p>
+    <div class="orc-cap">
+      <button type="button" class="orc-capbtn" data-cap="foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Tirar foto</button>
+      <button type="button" class="orc-capbtn" data-cap="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Gravar vídeo</button>
+      <button type="button" class="orc-capbtn" data-cap="audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>Gravar áudio</button>
+    </div>
+    <p class="orc-sub">Ou envie arquivos da galeria do celular:</p>
+    <div class="orc-anexos">
+      <label class="orc-anex"><b>Fotos</b><span>Até 10 imagens · 15 MB cada</span><input type="file" id="fFotos" accept="image/*" multiple></label>
+      <label class="orc-anex"><b>Vídeo</b><span>Até 1 minuto · 60 MB</span><input type="file" id="fVideo" accept="video/*"></label>
+      <label class="orc-anex"><b>Áudio</b><span>Até 3 minutos · 20 MB</span><input type="file" id="fAudio" accept="audio/*"></label>
+      <label class="orc-anex"><b>Documento</b><span>PDF, até 3 · 10 MB cada</span><input type="file" id="fDoc" accept="application/pdf"></label>
+    </div>
+    <ul class="orc-lista" id="orcLista"></ul>
+    <p class="orc-dica" id="orcAviso"></p>
+  </div>
+
+  <div class="orc-etapa" data-etapa="4">
+    <p class="orc-rot">Como você prefere pagar?</p>
+    <div class="orc-escolhas">
+      <label class="orc-op"><input type="radio" name="pagamento_forma" value="Pix" checked><span>Pix</span></label>
+      <label class="orc-op"><input type="radio" name="pagamento_forma" value="Cartão à vista"><span>Cartão à vista</span></label>
+      <label class="orc-op"><input type="radio" name="pagamento_forma" value="Cartão parcelado"><span>Cartão parcelado</span></label>
+      <label class="orc-op"><input type="radio" name="pagamento_forma" value="Boleto"><span>Boleto</span></label>
+      <label class="orc-op"><input type="radio" name="pagamento_forma" value="Dinheiro"><span>Dinheiro</span></label>
+      <label class="orc-op"><input type="radio" name="pagamento_forma" value="A combinar"><span>A combinar</span></label>
+    </div>
+    <div class="row2">
+      <input name="entrada_valor" inputmode="decimal" placeholder="Entrada (R$), se quiser dar">
+      <select name="parcelas">
+        <option value="">Parcelas do restante</option>
+        <option value="1">1x</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option>
+        <option value="6">6x</option><option value="10">10x</option><option value="12">12x</option>
+      </select>
+    </div>
+    <div class="orc-resumo" id="orcResumo"></div>
+    <label class="orc-check"><input type="checkbox" name="lgpd" required> Concordo que a THM use meus dados e arquivos somente para este orçamento e atendimento, conforme a LGPD.</label>
+    <button class="btn btn-red orc-enviar" type="submit" id="enviar">Enviar pedido e falar no WhatsApp</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="orc-nav">
+    <button type="button" class="btn btn-line" id="orcVoltar" hidden>Voltar</button>
+    <button type="button" class="btn btn-red" id="orcAvancar">Continuar</button>
+  </div>
+</form>
+  </div>
+</section>
+
+<section id="qr" class="qr-sec">
+  <div class="wrap">
+    <div class="qr-box">
+      <img src="assets/qr-whatsapp.png" alt="QR code para chamar a THM no WhatsApp" loading="lazy">
+      <div>
+        <span class="eyebrow">Adesivo e QR code</span>
+        <h2 style="margin-bottom:12px">Leia o QR e fale com a THM</h2>
+        <p class="lead" style="margin-top:0">Aponte a câmera do celular para o código e o WhatsApp abre com a mensagem pronta. Ideal para o carro, a loja, o condomínio ou a manutenção.</p>
+        <div class="qr-acoes">
+          <a class="btn btn-red" href="assets/qr-whatsapp.png" download="qr-whatsapp-thm.png">Baixar QR (PNG)</a>
+          <a class="btn btn-line" href="assets/adesivo-whatsapp-qr.pdf" download>Baixar adesivo (PDF)</a>
+          <button class="btn btn-line" type="button" id="compartilharQr">Compartilhar QR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="avaliacoes">
+  <div class="wrap" style="max-width:1100px;margin:0 auto;padding:56px 22px;text-align:center">
+    <p style="letter-spacing:.12em;font-size:13px;color:#c8102e;font-weight:700;margin:0 0 8px">AVALIAÇÕES E FOTOS</p>
+    <h2 style="margin:0 0 10px;color:#0b1f4b">Quem já confiou na THM</h2>
+    <p style="margin:0 auto 26px;max-width:620px;color:#333">Nota 4,9 com 56 avaliações no Google. As avaliações e as fotos ficam no perfil oficial da empresa, onde você pode conferir cada uma.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="https://maps.app.goo.gl/ZrUPCqcPPdvrSKs46" target="_blank" rel="noopener" style="background:#0b1f4b;color:#fff;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:700">Ver avaliações no Google</a>
+      <a href="https://maps.app.goo.gl/ZrUPCqcPPdvrSKs46" target="_blank" rel="noopener" style="border:2px solid #0b1f4b;color:#0b1f4b;padding:11px 22px;border-radius:12px;text-decoration:none;font-weight:700">Ver fotos no Google</a>
+      <button type="button" id="somAmbiente" aria-pressed="false" style="background:#fff;color:#0b1f4b;border:2px solid #0b1f4b;padding:11px 22px;border-radius:12px;font-weight:700;cursor:pointer">Ligar som ambiente</button>
+    </div>
+    <audio id="audioAmbiente" src="assets/ambiente-ar.wav" loop preload="none"></audio>
+    <p style="font-size:12px;color:#666;margin:14px 0 0">O som ambiente é opcional e começa só se você ligar.</p>
+  </div>
+</section>
+<script>
+(function(){
+  var b=document.getElementById('somAmbiente'), a=document.getElementById('audioAmbiente');
+  if(!b||!a) return;
+  a.volume=0.35;
+  b.addEventListener('click', function(){
+    if(a.paused){ a.play().then(function(){ b.textContent='Desligar som ambiente'; b.setAttribute('aria-pressed','true'); }).catch(function(){}); }
+    else { a.pause(); b.textContent='Ligar som ambiente'; b.setAttribute('aria-pressed','false'); }
+  });
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <strong>THM Climatização</strong>
+        <p style="margin-top:8px">Engenharia de Climatização. Instalação, manutenção e projetos de ar-condicionado em Campo Grande - MS.</p>
+        <p style="margin-top:8px;font-size:13px">CNPJ 52.692.327/0001-75</p>
+      </div>
+      <div>
+        <strong>Navegação</strong>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href='laudo-tecnico.html'>Laudo técnico</a></li><li><a href='pmoc.html'>PMOC</a></li><li><a href='art.html'>ART</a></li><li><a href='instalacao.html'>Instalação</a></li><li><a href='manutencao.html'>Manutenção</a></li>
+          <li><a href="#processo">Como funciona</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Fale conosco</strong>
+        <ul>
+          <li><a href="mailto:thmclimatizacao@gmail.com">thmclimatizacao@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 THM Climatização. Todos os direitos reservados.</span><span>Seg a Sex · 08h às 18h</span></div>
+  </div>
+<div class="share-social" style="max-width:1200px;margin:0 auto;padding:26px 22px 0;border-top:1px solid rgba(255,255,255,.12);color:#fff;font-family:inherit">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start">
+    <div>
+      <strong style="display:block;margin-bottom:10px">Siga a THM</strong>
+      <div id="redesSeguir" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    </div>
+    <div>
+      <strong style="display:block;margin-bottom:10px">Compartilhe esta página</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a data-share="whatsapp" target="_blank" rel="noopener" class="sh">WhatsApp</a>
+        <a data-share="facebook" target="_blank" rel="noopener" class="sh">Facebook</a>
+        <a data-share="x" target="_blank" rel="noopener" class="sh">X</a>
+        <a data-share="linkedin" target="_blank" rel="noopener" class="sh">LinkedIn</a>
+        <a data-share="telegram" target="_blank" rel="noopener" class="sh">Telegram</a>
+        <a data-share="email" class="sh">E-mail</a>
+        <button type="button" id="copiarLinkSite" class="sh" style="cursor:pointer">Copiar link (Instagram e outros)</button>
+        <button type="button" id="maisOpcoesSite" class="sh" style="cursor:pointer;display:none">Mais opções</button>
+        <button type="button" id="salvarContato" class="sh" style="cursor:pointer">Salvar contato da THM</button>
+        <button type="button" id="instalarDiscreto" class="sh" style="cursor:pointer">Instalar app</button>
+        <button type="button" id="indicarAmigo" class="sh" style="cursor:pointer">Indicar e ganhar desconto</button>
+      </div>
+      <p id="copiadoSite" style="font-size:12px;opacity:.8;margin-top:6px;min-height:16px"></p>
+    </div>
+  </div>
+</div>
+<style>.sh{display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:transparent}.sh:hover{background:rgba(255,255,255,.12)}.rede-seg{display:inline-flex;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:13px;font-weight:700}</style>
+<script>
+(function(){
+  // Redes oficiais da THM: preencha as URLs. Enquanto estiverem vazias, o botão não aparece.
+  var REDES = {
+    'Facebook': '',
+    'Instagram': '',
+    'YouTube': '',
+    'TikTok': '',
+    'LinkedIn': '',
+    'Google': ''
+  };
+  var box = document.getElementById('redesSeguir');
+  var ativas = Object.keys(REDES).filter(function(k){ return REDES[k]; });
+  if (!ativas.length) { box.parentElement.style.display = 'none'; }
+  if (ativas.length) {
+    box.innerHTML = ativas.map(function(k){
+      return '<a class="rede-seg" href="' + REDES[k] + '" target="_blank" rel="noopener">' + k + '</a>';
+    }).join('');
+  }
+  var url = location.href.split('#')[0];
+  var titulo = 'THM Climatização - ar-condicionado em Campo Grande - MS';
+  var enc = encodeURIComponent;
+  var links = {
+    whatsapp: 'https://wa.me/?text=' + enc(titulo + ' ' + url),
+    facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url),
+    x: 'https://twitter.com/intent/tweet?url=' + enc(url) + '&text=' + enc(titulo),
+    linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(url),
+    telegram: 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(titulo),
+    email: 'mailto:?subject=' + enc(titulo) + '&body=' + enc(url)
+  };
+  document.querySelectorAll('[data-share]').forEach(function(a){ a.href = links[a.dataset.share]; });
+  function avisar(t){ document.getElementById('copiadoSite').textContent = t; }
+  document.getElementById('copiarLinkSite').addEventListener('click', function(){
+    var txt = titulo + ' ' + url;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ avisar('Link copiado. Cole no Instagram, no Stories ou na bio.'); }, function(){ avisar('Não foi possível copiar. Selecione o endereço da página e copie.'); });
+    else avisar('Copie o endereço da página na barra do navegador.');
+  });
+  if (navigator.share) {
+    var mais = document.getElementById('maisOpcoesSite');
+    mais.style.display = 'inline-flex';
+    mais.addEventListener('click', function(){ navigator.share({ title: titulo, text: titulo, url: url }).catch(function(){}); });
+  }
+})();
+</script>
+<script>
+(function(){
+  var WHATS = '556798197380';
+  document.getElementById('salvarContato').addEventListener('click', function(){
+    var vcf = ['BEGIN:VCARD','VERSION:3.0','FN:THM Climatização','ORG:THM Climatização',
+      'TEL;TYPE=CELL:+556798197380','EMAIL:thmclimatizacao@gmail.com',
+      'ADR;TYPE=WORK:;;Av. Duque de Caxias, 154;Campo Grande;MS;79100-400;Brasil',
+      'URL:' + location.href.split('?')[0].split('#')[0], 'NOTE:Engenharia de climatização em Campo Grande - MS', 'END:VCARD'].join('\r\n');
+    var blob = new Blob([vcf], {type: 'text/vcard;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'THM-Climatizacao.vcf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+    document.getElementById('copiadoSite').textContent = 'Contato baixado. Abra o arquivo para salvar na agenda.';
+  });
+  document.getElementById('instalarDiscreto').addEventListener('click', function(){
+    var msg = document.getElementById('copiadoSite');
+    if (window.__thmPrompt) { window.__thmPrompt.prompt(); return; }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    msg.textContent = ios ? 'No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".'
+      : 'No computador ou Android: use o ícone de instalar na barra de endereço ou o menu do navegador, em "Instalar THM".';
+  });
+  document.getElementById('indicarAmigo').addEventListener('click', function(){
+    var msg = document.getElementById('copiadoSite');
+    var ref = new URLSearchParams(location.search).get('ref') || localStorage.getItem('thm_ref');
+    if (ref) localStorage.setItem('thm_ref', ref.toUpperCase());
+    if (ref) {
+      var link = location.href.split('?')[0].split('#')[0] + '?ref=' + encodeURIComponent(ref);
+      if (navigator.clipboard) navigator.clipboard.writeText('Conheça a THM Climatização: ' + link);
+      msg.textContent = 'Link de indicação copiado. Quando seu amigo fechar e instalar, você ganha desconto na 1ª manutenção.';
+    } else {
+      window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Quero meu código de indicação para ganhar desconto na 1ª manutenção.'), '_blank', 'noopener');
+      msg.textContent = 'Peça seu código de indicação pelo WhatsApp. Com ele, você compartilha seu link.';
+    }
+  });
+})();
+</script>
+</footer>
+
+<button class="topo-btn" id="topoBtn" type="button" aria-label="Voltar ao topo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<a class="float-wpp" href="https://wa.me/556798197380?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20ar-condicionado." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.5A11 11 0 1 0 20.5 3.5zM12 20.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-2.8.9.9-2.7-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+
+<button class="bot-btn" id="botAbrir" aria-label="Abrir assistente">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+  Assistente
+</button>
+<div class="bot" id="bot" role="dialog" aria-label="Assistente virtual">
+  <div class="bot-head">
+    <div><strong>Assistente THM</strong><span>Respostas rápidas e cálculo de BTU</span></div>
+    <button class="bot-mais" id="botMais" aria-expanded="true">Opções ⋯</button>
+    <button id="botFechar" aria-label="Fechar">×</button>
+  </div>
+  <div class="bot-body" id="botCorpo"></div>
+  <div class="bot-opts" id="botOpcoes"></div>
+  <form class="bot-input" id="botForm">
+    <input id="botTexto" placeholder="Digite sua pergunta ou metragem (ex.: 20 m²)" autocomplete="off">
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+
+<div id="capDlg" hidden style="position:fixed;inset:0;z-index:100001;background:rgba(7,19,49,.92);display:flex;align-items:center;justify-content:center;padding:14px">
+  <div style="background:#fff;border-radius:20px;width:min(560px,100%);overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)">
+    <div id="capTitulo" style="background:#0b1f4b;color:#fff;padding:14px 18px;font-weight:800">Captura</div>
+    <div style="background:#000;min-height:200px;display:flex;align-items:center;justify-content:center">
+      <video id="capVideo" playsinline muted autoplay style="width:100%;max-height:60vh;display:block" hidden></video>
+      <audio id="capAudioPrev" controls hidden style="width:90%;margin:40px auto"></audio>
+    </div>
+    <div style="padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <span id="capTempo" style="font-weight:800;color:#0b1f4b;white-space:nowrap">00:00</span>
+      <span id="capDica" style="font-size:12px;color:#5b6478;text-align:right"></span>
+    </div>
+    <div id="capAcoes" style="display:flex;gap:10px;flex-wrap:wrap;padding:0 18px 18px;justify-content:center"></div>
+  </div>
+</div>
+<script type="module">
+  import { supabase, EMPRESA_ID } from './supabase.js';
+
+  const WHATS = '556798197380';
+
+  // ===== Loja =====
+  const reais = (v) => 'R$ ' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const escHtml = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let produtosCache = [];
+  let filtroTipo = 'Todos';
+
+  function precoFinal(p, padrao) {
+    const pct = p.desconto_pct ?? padrao;
+    return { pct, final: Number(p.preco_referencia) * (1 - Number(pct) / 100) };
+  }
+
+  function promoValida(p) {
+    return !p.promo_ate || new Date(p.promo_ate + 'T23:59:59') >= new Date();
+  }
+
+  function renderFiltros() {
+    const tipos = ['Todos', ...new Set(produtosCache.map(p => p.tipo))];
+    document.getElementById('filtros').innerHTML = tipos.map(t =>
+      `<button class="${t === filtroTipo ? 'on' : ''}" data-tipo="${escHtml(t)}">${escHtml(t)}</button>`).join('');
+    document.querySelectorAll('#filtros button').forEach(b => b.addEventListener('click', () => { filtroTipo = b.dataset.tipo; renderFiltros(); renderProdutos(); }));
+  }
+
+  document.getElementById('buscaProd')?.addEventListener('input', () => renderProdutos());
+  let padraoDesconto = 5;
+  function renderProdutos() {
+    const cont = document.getElementById('produtos');
+    const lista = produtosCache
+      .filter(p => filtroTipo === 'Todos' || p.tipo === filtroTipo)
+      .filter(p => { const q = (document.getElementById('buscaProd')?.value || '').trim().toLowerCase(); return !q || Object.values(p).filter(v => typeof v === 'string').join(' ').toLowerCase().includes(q); })
+      .sort((a, b) => (b.destaque - a.destaque));
+    if (!lista.length) {
+      cont.innerHTML = '<div class="loja-aviso" style="grid-column:1/-1">Nenhum produto disponível nesta categoria no momento. Chame no WhatsApp para consultar.</div>';
+      return;
+    }
+    cont.innerHTML = lista.map(p => {
+      const { pct, final } = precoFinal(p, padraoDesconto);
+      const temDesc = Number(pct) > 0;
+      const promo = p.promo_titulo && promoValida(p);
+      const titulo = `${escHtml(p.marca)} ${escHtml(p.modelo)}`;
+      const resumo = `Compra: ${p.marca} ${p.modelo} (${p.tipo}${p.btu ? ', ' + p.btu + ' BTU' : ''}) por ${reais(final)}`;
+      return `<article class="prod">
+        <div class="prod-img">${p.imagem_url ? `<img src="${escHtml(p.imagem_url)}" alt="${titulo}">` : `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`}</div>
+        <div class="prod-body">
+          <div class="prod-meta">${escHtml(p.tipo)}${p.btu ? ' · ' + Number(p.btu).toLocaleString('pt-BR') + ' BTU' : ''}</div>
+          <h3>${titulo}</h3>
+          ${p.descricao ? `<p class="desc">${escHtml(p.descricao)}</p>` : ''}
+          ${promo ? `<span class="promo">${escHtml(p.promo_titulo)}${p.promo_ate ? ' · até ' + new Date(p.promo_ate + 'T12:00:00').toLocaleDateString('pt-BR') : ''}</span>` : ''}
+          <div class="price">
+            ${temDesc ? `<div class="old">De ${reais(p.preco_referencia)}</div>` : ''}
+            <div class="now">${reais(final)} <small>à vista</small></div>
+            ${temDesc ? `<div class="prod-foot">${pct}% de desconto</div>` : ''}
+          </div>
+          ${p.link_compra ? `<a class="btn btn-line" href="${escHtml(p.link_compra)}" target="_blank" rel="noopener nofollow" style="width:100%;margin-bottom:8px">Ver modelo</a>` : ''}
+          <button class="btn btn-red" data-comprar="${escHtml(p.id)}" data-resumo="${escHtml(resumo)}">Comprar com instalação</button>
+        </div>
+      </article>`;
+    }).join('');
+    cont.querySelectorAll('[data-comprar]').forEach(b => b.addEventListener('click', () => comprar(b.dataset.comprar, b.dataset.resumo)));
+  }
+
+  async function carregarLoja() {
+    const cont = document.getElementById('produtos');
+    const { data: cfg } = await supabase.from('configuracoes').select('desconto_padrao').eq('empresa_id', EMPRESA_ID).maybeSingle();
+    if (cfg) padraoDesconto = Number(cfg.desconto_padrao);
+    const { data, error } = await supabase.from('produtos').select('*').eq('empresa_id', EMPRESA_ID).eq('ativo', true);
+    if (error) { cont.innerHTML = '<div class="loja-aviso" style="grid-column:1/-1">Não foi possível carregar os produtos agora.</div>'; return; }
+    produtosCache = data || [];
+    if (!produtosCache.length) {
+      document.getElementById('filtros').innerHTML = '';
+      cont.innerHTML = '<div class="loja-aviso" style="grid-column:1/-1">Os produtos da loja serão publicados em breve. Chame no WhatsApp para consultar modelos e preços.</div>';
+      return;
+    }
+    renderFiltros();
+    renderProdutos();
+  }
+
+  const NIVEIS_BTU = [7000, 9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
+  function calcularBtu(m2, pessoas, sol, equip) {
+    let b = m2 * 600;
+    if (pessoas > 2) b += (pessoas - 2) * 600;
+    if (sol) b *= 1.1;
+    if (equip) b *= 1.1;
+    return NIVEIS_BTU.find(n => n >= b) || Math.ceil(b / 12000) * 12000;
+  }
+
+  document.getElementById('calcForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const m2 = parseFloat(document.getElementById('m2').value);
+    const pessoas = parseInt(document.getElementById('pessoas').value) || 1;
+    const sol = document.getElementById('sol').value === 'sim';
+    const equip = document.getElementById('equip').value === 'sim';
+    const ambiente = document.getElementById('ambiente').value;
+    const out = document.getElementById('resultado');
+    if (!m2 || m2 < 5) { out.innerHTML = '<p>Informe a área do ambiente em m².</p>'; return; }
+    const btu = calcularBtu(m2, pessoas, sol, equip);
+    const faixa = produtosCache.filter(p => p.btu && Math.abs(Number(p.btu) - btu) <= btu * 0.2);
+    const resumo = `${ambiente}, ${m2} m², ${pessoas} pessoa(s)${sol ? ', sol forte' : ''}${equip ? ', cozinha/equipamentos' : ''}. Estimativa: ${btu.toLocaleString('pt-BR')} BTU`;
+    const msg = `Olá! Fiz a estimativa no site: ${resumo}. Quero ajuda para escolher o modelo e agendar a visita.`;
+    const cards = faixa.map(p => {
+      const { pct, final } = precoFinal(p, padraoDesconto);
+      return `<div style="background:#fff;border:1px solid #e1e7f2;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px">
+        <strong>${escHtml(p.marca)} ${escHtml(p.modelo)}</strong>
+        <span style="color:#5b6b86;font-size:14px">${escHtml(p.tipo)} · ${Number(p.btu).toLocaleString('pt-BR')} BTU</span>
+        <span style="font-weight:800;font-size:18px">${reais(final)} <small style="font-weight:600;color:#5b6b86">à vista</small></span>
+        ${Number(pct) > 0 ? `<span style="font-size:13px;color:#1a7f37">${pct}% de desconto</span>` : ''}
+        ${p.link_compra ? `<a class="btn btn-line" href="${escHtml(p.link_compra)}" target="_blank" rel="noopener nofollow">Ver modelo</a>` : ''}
+        <a class="btn btn-red" target="_blank" rel="noopener" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg + ' Modelo de interesse: ' + p.marca + ' ' + p.modelo + '.')}">Quero este modelo</a>
+      </div>`;
+    }).join('');
+    out.innerHTML = `
+      <div style="background:#0b1f4b;color:#fff;border-radius:16px;padding:22px">
+        <div style="font-size:14px;opacity:.85">Potência sugerida para ${escHtml(ambiente.toLowerCase())} de ${m2} m²</div>
+        <div style="font-size:30px;font-weight:900;margin:4px 0">${btu.toLocaleString('pt-BR')} BTU</div>
+        <a class="btn btn-wpp" target="_blank" rel="noopener" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}">Pedir visita técnica pelo WhatsApp</a>
+      </div>
+      ${faixa.length ? `<h3 style="margin:22px 0 12px">Modelos da loja nessa potência</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">${cards}</div>`
+        : `<p style="margin-top:16px">Ainda não há modelos cadastrados nessa potência. Chame no WhatsApp para consultar opções.</p>`}`;
+  });
+
+  async function comprar(id, resumo) {
+    const { error } = await supabase.from('pedidos_orcamento').insert({
+      empresa_id: EMPRESA_ID,
+      nome_cliente: 'Compra pelo site',
+      telefone: 'a confirmar',
+      servico: 'Compra de aparelho',
+      mensagem: resumo + ' | produto_id: ' + id,
+    });
+    const txt = `Olá! Quero comprar com instalação. ${resumo}.`;
+    window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`, '_blank');
+    if (error) console.warn('Pedido não salvo no sistema:', error.message);
+  }
+
+  carregarLoja();
+
+  const form = document.getElementById('formOrcamento');
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('enviar');
+  const etapas = [...form.querySelectorAll('.orc-etapa')];
+  const passos = [...document.querySelectorAll('#orcPassos span')];
+  const voltar = document.getElementById('orcVoltar'), avancar = document.getElementById('orcAvancar');
+  const barra = document.getElementById('orcBarra');
+  let atual = 1;
+  const anexos = { fotos: [], video: null, audio: null, docs: [] };
+  const LIM = { foto: 15*1024*1024, video: 60*1024*1024, videoSeg: 60, audio: 20*1024*1024, audioSeg: 180, doc: 10*1024*1024 };
+  const ref = () => form.querySelector('[name=indicado_por]');
+
+  // Código de indicação (?ref=)
+  (function(){
+    var qs = new URLSearchParams(location.search).get('ref');
+    if (qs) localStorage.setItem('thm_ref', qs.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12));
+    var r = localStorage.getItem('thm_ref');
+    if (r) document.getElementById('refInput').value = r;
+  })();
+
+  const val = (n) => (form.elements[n] ? form.elements[n].value.trim() : '');
+  const tipoPessoa = () => form.querySelector('[name=tipo_pessoa]:checked').value;
+  const marcaInvalido = (el, ruim) => { if (el) el.style.borderColor = ruim ? '#b42318' : ''; };
+
+  function mostrarEtapa(n) {
+    atual = n;
+    etapas.forEach((e, i) => e.classList.toggle('on', i + 1 === n));
+    passos.forEach((p, i) => p.classList.toggle('on', i + 1 === n));
+    barra.style.width = (n / etapas.length * 100) + '%';
+    voltar.hidden = n === 1;
+    avancar.hidden = n === etapas.length;
+    msg.textContent = ''; msg.className = 'msg';
+    if (n === etapas.length) montarResumo();
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function camposDaEtapa(n) {
+    if (n === 1) {
+      const pj = tipoPessoa() === 'juridica';
+      return pj ? ['razao_social', 'responsavel', 'telefone'] : ['nome', 'telefone'];
+    }
+    if (n === 2) return ['cep', 'endereco', 'numero', 'bairro'];
+    if (n === 3) return ['servico'];
+    if (n === 4) return ['lgpd'];
+    return [];
+  }
+
+  function validarEtapa(n) {
+    let ok = true, primeiro = null;
+    camposDaEtapa(n).forEach((c) => {
+      const el = form.elements[c];
+      if (!el) return;
+      const vazio = el.type === 'checkbox' ? !el.checked : !el.value.trim();
+      const telOk = c !== 'telefone' || el.value.replace(/\D/g, '').length >= 10;
+      const ruim = vazio || !telOk;
+      marcaInvalido(el, ruim);
+      if (ruim) { ok = false; primeiro = primeiro || el; }
+    });
+    if (!ok) { msg.className = 'msg err'; msg.textContent = 'Preencha os campos destacados para continuar.'; primeiro && primeiro.focus(); }
+    return ok;
+  }
+
+  // Alternar pessoa física / jurídica
+  form.querySelectorAll('[name=tipo_pessoa]').forEach((r) => r.addEventListener('change', () => {
+    const pj = tipoPessoa() === 'juridica';
+    form.querySelector('.orc-pf').hidden = pj;
+    form.querySelector('.orc-pj').hidden = !pj;
+  }));
+
+  avancar.addEventListener('click', () => { if (validarEtapa(atual)) mostrarEtapa(Math.min(atual + 1, etapas.length)); });
+  voltar.addEventListener('click', () => mostrarEtapa(Math.max(atual - 1, 1)));
+  passos.forEach((p, i) => p.addEventListener('click', () => { if (i + 1 < atual) mostrarEtapa(i + 1); }));
+
+  // Localização do local do serviço
+  const btnGeo = document.getElementById('btnGeo'), geoStatus = document.getElementById('geoStatus');
+  const boxGeo = btnGeo.parentElement;
+  btnGeo.addEventListener('click', () => {
+    if (!navigator.geolocation) { geoStatus.textContent = 'Seu aparelho não permite localização. Digite o endereço acima.'; return; }
+    geoStatus.textContent = 'Procurando sua localização...';
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const la = pos.coords.latitude.toFixed(6), lo = pos.coords.longitude.toFixed(6);
+      form.elements.latitude.value = la; form.elements.longitude.value = lo;
+      form.elements.link_localizacao.value = `https://www.google.com/maps?q=${la},${lo}`;
+      boxGeo.classList.add('ok');
+      geoStatus.textContent = `Localização capturada (precisão de cerca de ${Math.round(pos.coords.accuracy)} m). Ela vai junto com o pedido.`;
+    }, () => { geoStatus.textContent = 'Não foi possível pegar a localização. Verifique a permissão do navegador ou digite o endereço.'; },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  });
+
+  // Anexos com limites de tamanho e duração
+  const fmtMB = (b) => (b / 1048576).toFixed(1) + ' MB';
+  const aviso = (t) => { document.getElementById('orcAviso').textContent = t; };
+  function duracao(file, tag) {
+    return new Promise((res) => {
+      const el = document.createElement(tag); el.preload = 'metadata';
+      const url = URL.createObjectURL(file);
+      el.onloadedmetadata = () => { URL.revokeObjectURL(url); res(el.duration); };
+      el.onerror = () => { URL.revokeObjectURL(url); res(NaN); };
+      el.src = url;
+    });
+  }
+  async function aceitar(tipo, files) {
+    const lista = [...files];
+    for (const f of lista) {
+      if (tipo === 'foto') {
+        if (anexos.fotos.length >= 10) { aviso('Você pode enviar até 10 fotos.'); break; }
+        if (f.size > LIM.foto) { aviso(`A foto "${f.name}" passa de 15 MB.`); continue; }
+        anexos.fotos.push(f);
+      }
+      if (tipo === 'video') {
+        if (f.size > LIM.video) { aviso('O vídeo passa de 60 MB. Grave em resolução menor ou envie um trecho.'); continue; }
+        const s = await duracao(f, 'video');
+        if (!(s <= LIM.videoSeg + 0.5)) { aviso(`O vídeo tem ${isNaN(s) ? 'duração desconhecida' : Math.round(s) + ' s'}. O máximo é 1 minuto.`); continue; }
+        anexos.video = f;
+      }
+      if (tipo === 'audio') {
+        if (f.size > LIM.audio) { aviso('O áudio passa de 20 MB.'); continue; }
+        const s = await duracao(f, 'audio');
+        if (!(s <= LIM.audioSeg + 0.5)) { aviso(`O áudio tem ${isNaN(s) ? 'duração desconhecida' : Math.round(s) + ' s'}. O máximo é 3 minutos.`); continue; }
+        anexos.audio = f;
+      }
+      if (tipo === 'doc') {
+        if (anexos.docs.length >= 3) { aviso('Você pode enviar até 3 documentos.'); break; }
+        if (f.size > LIM.doc) { aviso(`O arquivo "${f.name}" passa de 10 MB.`); continue; }
+        anexos.docs.push(f);
+      }
+    }
+    renderAnexos();
+  }
+  function renderAnexos() {
+    const itens = [];
+    anexos.fotos.forEach((f, i) => itens.push({ t: 'Foto', f, rm: () => anexos.fotos.splice(i, 1) }));
+    if (anexos.video) itens.push({ t: 'Vídeo', f: anexos.video, rm: () => { anexos.video = null; } });
+    if (anexos.audio) itens.push({ t: 'Áudio', f: anexos.audio, rm: () => { anexos.audio = null; } });
+    anexos.docs.forEach((f, i) => itens.push({ t: 'Documento', f, rm: () => anexos.docs.splice(i, 1) }));
+    const ul = document.getElementById('orcLista');
+    ul.innerHTML = itens.map((x, i) => `<li><span>${x.t}: ${x.f.name.replace(/</g,'&lt;')} (${fmtMB(x.f.size)})</span><button type="button" data-i="${i}" style="border:0;background:none;color:#b42318;font-weight:800;cursor:pointer">remover</button></li>`).join('');
+    ul.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { itens[+b.dataset.i].rm(); renderAnexos(); }));
+  }
+  ['fFotos','fVideo','fAudio','fDoc'].forEach((id) => {
+    const tipo = { fFotos: 'foto', fVideo: 'video', fAudio: 'audio', fDoc: 'doc' }[id];
+    document.getElementById(id).addEventListener('change', async (ev) => {
+      aviso(''); await aceitar(tipo, ev.target.files); ev.target.value = '';
+    });
+  });
+
+  // ===== Captura dentro do site (foto, vídeo e áudio) =====
+  const cap = { stream: null, rec: null, chunks: [], tipo: null, timer: null, t0: 0, blob: null, limite: 0 };
+  const capDlg = document.getElementById('capDlg'), capVideo = document.getElementById('capVideo'), capAudio = document.getElementById('capAudioPrev');
+  const capTitulo = document.getElementById('capTitulo'), capTempo = document.getElementById('capTempo'), capDica = document.getElementById('capDica'), capAcoes = document.getElementById('capAcoes');
+  const mmss = (t) => String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  const escolherMime = (lista) => lista.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+
+  function fecharCaptura() {
+    clearInterval(cap.timer);
+    if (cap.rec && cap.rec.state !== 'inactive') { cap.rec.onstop = null; cap.rec.stop(); }
+    if (cap.stream) cap.stream.getTracks().forEach((t) => t.stop());
+    if (capVideo.src) URL.revokeObjectURL(capVideo.src);
+    if (capAudio.src) URL.revokeObjectURL(capAudio.src);
+    capVideo.srcObject = null; capVideo.removeAttribute('src'); capVideo.controls = false; capVideo.muted = true; capVideo.hidden = true;
+    capAudio.removeAttribute('src'); capAudio.hidden = true;
+    cap.stream = null; cap.rec = null; cap.chunks = []; cap.blob = null;
+    capDlg.hidden = true;
+  }
+
+  function botoesCaptura(estado) {
+    let h = '';
+    if (estado === 'inicio') {
+      h = cap.tipo === 'foto'
+        ? '<button type="button" class="cap-acao btn-red" data-a="foto">Tirar foto</button><button type="button" class="cap-acao" style="background:#0b1f4b;color:#fff" data-a="fechar">Concluir</button>'
+        : '<button type="button" class="cap-acao btn-red" data-a="gravar">Começar a gravar</button><button type="button" class="cap-acao" style="background:#eef2fa;color:#0b1f4b" data-a="fechar">Cancelar</button>';
+    }
+    if (estado === 'gravando') h = '<button type="button" class="cap-acao btn-red" data-a="parar">Parar gravação</button>';
+    if (estado === 'revisar') h = '<button type="button" class="cap-acao" style="background:#0b1f4b;color:#fff" data-a="usar">Usar esta gravação</button><button type="button" class="cap-acao" style="background:#eef2fa;color:#0b1f4b" data-a="refazer">Gravar de novo</button>';
+    capAcoes.innerHTML = h;
+  }
+
+  async function abrirCaptura(tipo) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      aviso('Seu navegador não liberou a câmera aqui. Use "Enviar arquivos da galeria" abaixo.'); return;
+    }
+    const comVideo = tipo !== 'audio';
+    try {
+      cap.stream = await navigator.mediaDevices.getUserMedia({
+        video: comVideo ? { facingMode: { ideal: 'environment' }, width: { ideal: tipo === 'foto' ? 3840 : 1920 }, height: { ideal: tipo === 'foto' ? 2160 : 1080 }, frameRate: { ideal: 30 } } : false,
+        audio: tipo !== 'foto' ? { echoCancellation: true, noiseSuppression: true, autoGainControl: true, sampleRate: 48000 } : false
+      });
+    } catch (e) {
+      aviso('Não foi possível usar a câmera ou o microfone. Confira a permissão do navegador (cadeado na barra de endereço).'); return;
+    }
+    cap.tipo = tipo; cap.limite = tipo === 'video' ? 60 : tipo === 'audio' ? 180 : 0;
+    capDlg.hidden = false;
+    capTitulo.textContent = tipo === 'foto' ? 'Tirar fotos' : tipo === 'video' ? 'Gravar vídeo (até 1 minuto)' : 'Gravar áudio (até 3 minutos)';
+    capDica.textContent = tipo === 'audio' ? 'Fale perto do aparelho, em local silencioso.' : tipo === 'video' ? 'Boa luz e câmera firme. Mostre o aparelho e o local.' : 'Boa luz, sem contra-luz. Você pode tirar várias fotos.';
+    capTempo.textContent = tipo === 'foto' ? '' : '00:00 / ' + mmss(cap.limite);
+    if (comVideo) { capVideo.srcObject = cap.stream; capVideo.muted = true; capVideo.controls = false; capVideo.hidden = false; await capVideo.play().catch(() => {}); }
+    else { capVideo.hidden = true; }
+    botoesCaptura('inicio');
+  }
+
+  function tirarFoto() {
+    if (!capVideo.videoWidth) { capDica.textContent = 'Aguarde a câmera abrir e tente de novo.'; return; }
+    if (anexos.fotos.length >= 10) { capDica.textContent = 'Você já tem 10 fotos. Remova alguma para adicionar outra.'; return; }
+    const c = document.createElement('canvas');
+    c.width = capVideo.videoWidth; c.height = capVideo.videoHeight;
+    c.getContext('2d').drawImage(capVideo, 0, 0, c.width, c.height);
+    c.toBlob((b) => {
+      if (!b) { capDica.textContent = 'Não consegui salvar a foto. Tente de novo.'; return; }
+      anexos.fotos.push(new File([b], 'foto-' + Date.now() + '.jpg', { type: 'image/jpeg' }));
+      renderAnexos();
+      capDica.textContent = `Foto ${anexos.fotos.length} salva em alta qualidade (${c.width}×${c.height}).`;
+    }, 'image/jpeg', 0.93);
+  }
+
+  function iniciarGravacao() {
+    const ehVideo = cap.tipo === 'video';
+    const mime = escolherMime(ehVideo ? ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'] : ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm']);
+    const opts = { audioBitsPerSecond: 128000 };
+    if (ehVideo) opts.videoBitsPerSecond = 4000000;
+    if (mime) opts.mimeType = mime;
+    try { cap.rec = new MediaRecorder(cap.stream, opts); }
+    catch (e) { aviso('Este aparelho não consegue gravar aqui. Use "Enviar arquivos da galeria".'); fecharCaptura(); return; }
+    cap.chunks = [];
+    cap.rec.ondataavailable = (e) => { if (e.data && e.data.size) cap.chunks.push(e.data); };
+    cap.rec.onstop = () => {
+      clearInterval(cap.timer);
+      cap.blob = new Blob(cap.chunks, { type: cap.rec.mimeType || (ehVideo ? 'video/webm' : 'audio/webm') });
+      if (ehVideo) { capVideo.srcObject = null; capVideo.src = URL.createObjectURL(cap.blob); capVideo.controls = true; capVideo.muted = false; }
+      else { capAudio.src = URL.createObjectURL(cap.blob); capAudio.hidden = false; }
+      capDica.textContent = `Gravação pronta (${fmtMB(cap.blob.size)}). Confira antes de usar.`;
+      botoesCaptura('revisar');
+    };
+    cap.rec.start(1000);
+    cap.t0 = Date.now();
+    cap.timer = setInterval(() => {
+      const t = (Date.now() - cap.t0) / 1000;
+      capTempo.textContent = '● ' + mmss(t) + ' / ' + mmss(cap.limite);
+      if (t >= cap.limite) pararGravacao();
+    }, 250);
+    botoesCaptura('gravando');
+  }
+  function pararGravacao() { if (cap.rec && cap.rec.state !== 'inactive') cap.rec.stop(); }
+
+  function usarGravacao() {
+    if (!cap.blob) return;
+    const ehVideo = cap.tipo === 'video';
+    const ext = cap.blob.type.includes('mp4') ? (ehVideo ? 'mp4' : 'm4a') : (ehVideo ? 'webm' : 'webm');
+    const arq = new File([cap.blob], (ehVideo ? 'video-' : 'audio-') + Date.now() + '.' + ext, { type: cap.blob.type });
+    const limite = ehVideo ? LIM.video : LIM.audio;
+    if (arq.size > limite) { aviso(`A gravação ficou com ${fmtMB(arq.size)}. O limite é ${ehVideo ? '60' : '20'} MB. Grave um trecho menor.`); botoesCaptura('revisar'); return; }
+    if (ehVideo) anexos.video = arq; else anexos.audio = arq;
+    renderAnexos();
+    aviso(ehVideo ? 'Vídeo adicionado ao pedido.' : 'Áudio adicionado ao pedido.');
+    fecharCaptura();
+  }
+
+  function regravar() {
+    cap.blob = null;
+    if (cap.tipo === 'video') { if (capVideo.src) URL.revokeObjectURL(capVideo.src); capVideo.removeAttribute('src'); capVideo.srcObject = cap.stream; capVideo.muted = true; capVideo.controls = false; capVideo.play().catch(() => {}); }
+    else { capAudio.removeAttribute('src'); capAudio.hidden = true; }
+    capTempo.textContent = '00:00 / ' + mmss(cap.limite);
+    capDica.textContent = '';
+    botoesCaptura('inicio');
+  }
+
+  capAcoes.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'foto') tirarFoto();
+    if (a === 'gravar') iniciarGravacao();
+    if (a === 'parar') pararGravacao();
+    if (a === 'usar') usarGravacao();
+    if (a === 'refazer') regravar();
+    if (a === 'fechar') { fecharCaptura(); }
+  });
+  document.querySelectorAll('[data-cap]').forEach((b) => b.addEventListener('click', () => abrirCaptura(b.dataset.cap)));
+
+  function resumoDados() {
+    const pj = tipoPessoa() === 'juridica';
+    const pag = form.querySelector('[name=pagamento_forma]:checked').value;
+    const contrato = form.querySelector('[name=contrato_tipo]:checked').labels[0].textContent.trim();
+    const nAnex = anexos.fotos.length + (anexos.video ? 1 : 0) + (anexos.audio ? 1 : 0) + anexos.docs.length;
+    return { pj, pag, contrato, nAnex };
+  }
+  function montarResumo() {
+    const r = resumoDados();
+    const quem = r.pj ? `${val('razao_social')} (resp.: ${val('responsavel')})` : val('nome');
+    const entrada = val('entrada_valor');
+    document.getElementById('orcResumo').innerHTML =
+      `<b>Quem:</b> ${quem}<br><b>Local:</b> ${val('endereco')}, ${val('numero')} - ${val('bairro')}<br>` +
+      `<b>Serviço:</b> ${val('servico') || '-'} · ${r.contrato}<br>` +
+      `<b>Pagamento:</b> ${r.pag}${entrada ? ' · entrada R$ ' + entrada : ''}${val('parcelas') ? ' · restante em ' + val('parcelas') + 'x' : ''}<br>` +
+      `<b>Anexos:</b> ${r.nAnex} arquivo(s)`;
+  }
+
+  function linhasWhats(pastaAnex, linkLoc) {
+    const r = resumoDados();
+    const linhas = [
+      'Olá! Quero um orçamento pelo site da THM.',
+      `Tipo: ${r.pj ? 'Empresa (PJ)' : 'Pessoa física'}`,
+      `${r.pj ? 'Razão social' : 'Nome'}: ${r.pj ? val('razao_social') : val('nome')}`,
+      r.pj ? `Responsável: ${val('responsavel')} (${val('cargo') || 'cargo não informado'})` : null,
+      (val('cpf') || val('cnpj')) ? `${r.pj ? 'CNPJ' : 'CPF'}: ${val('cpf') || val('cnpj')}` : null,
+      `WhatsApp: ${val('telefone')}${val('email') ? ' · ' + val('email') : ''}`,
+      `Endereço: ${val('endereco')}, ${val('numero')}${val('complemento') ? ' (' + val('complemento') + ')' : ''} - ${val('bairro')} - CEP ${val('cep')}, Campo Grande - MS`,
+      linkLoc ? `Localização: ${linkLoc}` : null,
+      `Serviço: ${val('servico')} · ${r.contrato}`,
+      val('qtd_aparelhos') ? `Aparelhos: ${val('qtd_aparelhos')}` : null,
+      `Urgência: ${val('urgencia') || 'não informada'}${val('data_preferida') ? ' · data preferida ' + val('data_preferida') : ''}`,
+      val('mensagem') ? `Detalhes: ${val('mensagem')}` : null,
+      `Pagamento: ${r.pag}${val('entrada_valor') ? ' · entrada R$ ' + val('entrada_valor') : ''}${val('parcelas') ? ' · restante em ' + val('parcelas') + 'x' : ''}`,
+      r.nAnex ? `Anexos enviados pelo site: ${r.nAnex} arquivo(s).` : null,
+      ref().value ? `(indicado pelo código ${ref().value})` : null
+    ];
+    return linhas.filter(Boolean).join('\n');
+  }
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    for (let n = 1; n <= etapas.length; n++) {
+      if (!validarEtapa(n)) { mostrarEtapa(n); validarEtapa(n); return; }
+    }
+    btn.disabled = true;
+    msg.className = 'msg'; msg.textContent = 'Enviando seus dados e arquivos...';
+    const janela = window.open('', '_blank');
+    const pasta = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    const subidos = [];
+    const lista = [];
+    anexos.fotos.forEach((f) => lista.push({ tipo: 'foto', f }));
+    if (anexos.video) lista.push({ tipo: 'video', f: anexos.video });
+    if (anexos.audio) lista.push({ tipo: 'audio', f: anexos.audio });
+    anexos.docs.forEach((f) => lista.push({ tipo: 'documento', f }));
+    for (let i = 0; i < lista.length; i++) {
+      const { tipo, f } = lista[i];
+      const seguro = f.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._-]/g, '_').slice(-80);
+      const caminho = `${pasta}/${tipo}-${i + 1}-${seguro}`;
+      const { error: upErr } = await supabase.storage.from('orcamento-anexos').upload(caminho, f, { contentType: f.type || 'application/octet-stream', upsert: false });
+      if (!upErr) subidos.push({ tipo, caminho, nome: f.name, tamanho: f.size });
+      else console.warn('Anexo não enviado:', upErr.message);
+    }
+    const linkLoc = val('link_localizacao') || null;
+    const r = resumoDados();
+    const doc = tipoPessoa() === 'juridica' ? val('cnpj') : val('cpf');
+    const { error } = await supabase.from('pedidos_orcamento').insert({
+      empresa_id: EMPRESA_ID,
+      nome_cliente: r.pj ? val('razao_social') : val('nome'),
+      telefone: val('telefone'),
+      email: val('email') || null,
+      bairro: val('bairro') || null,
+      cep: val('cep') || null,
+      endereco: val('endereco') || null,
+      numero: val('numero') || null,
+      complemento: val('complemento') || null,
+      latitude: val('latitude') ? Number(val('latitude')) : null,
+      longitude: val('longitude') ? Number(val('longitude')) : null,
+      link_localizacao: linkLoc,
+      tipo_pessoa: r.pj ? 'juridica' : 'fisica',
+      documento: doc || null,
+      razao_social: r.pj ? val('razao_social') : null,
+      responsavel: r.pj ? val('responsavel') : null,
+      cargo: r.pj ? (val('cargo') || null) : null,
+      servico: val('servico'),
+      contrato_tipo: form.querySelector('[name=contrato_tipo]:checked').value,
+      mensagem: [val('qtd_aparelhos') ? 'Aparelhos: ' + val('qtd_aparelhos') : '', val('mensagem')].filter(Boolean).join(' | ') || null,
+      data_preferida: val('data_preferida') || null,
+      urgencia: val('urgencia') || null,
+      pagamento_forma: r.pag,
+      entrada_valor: val('entrada_valor') ? Number(val('entrada_valor').replace(',', '.')) : null,
+      parcelas: val('parcelas') ? parseInt(val('parcelas'), 10) : null,
+      anexos: subidos,
+      consentimento_lgpd_em: new Date().toISOString(),
+      indicado_por: ref().value || null,
+    });
+    btn.disabled = false;
+    const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(linhasWhats(pasta, linkLoc))}`;
+    if (janela) janela.location.href = url; else window.location.href = url;
+    if (error) {
+      msg.className = 'msg err';
+      msg.textContent = 'Pedido aberto no WhatsApp. Envie a mensagem para concluir.';
+      return;
+    }
+    const falhas = lista.length - subidos.length;
+    msg.className = 'msg ok';
+    msg.textContent = 'Pedido enviado! Nossa equipe responde em breve.' + (falhas ? ` (${falhas} arquivo(s) não couberam no envio. Mande pelo WhatsApp.)` : '') +
+      ' Para enviar sua posição ao vivo, toque no clipe 📎 no WhatsApp e escolha Localização > Localização em tempo real.';
+    form.reset(); anexos.fotos = []; anexos.video = null; anexos.audio = null; anexos.docs = [];
+    renderAnexos(); boxGeo.classList.remove('ok'); geoStatus.textContent = 'Opcional. Com sua permissão, envio a localização exata do local para a equipe chegar mais rápido.';
+    form.querySelector('.orc-pf').hidden = false; form.querySelector('.orc-pj').hidden = true;
+    mostrarEtapa(1);
+  });
+  form.addEventListener('change', () => { if (atual === etapas.length) montarResumo(); });
+  form.addEventListener('input', () => { if (atual === etapas.length) montarResumo(); });
+  mostrarEtapa(1);
+</script>
+<script>
+(function(){
+  var WHATS = '556798197380';
+  var BOT_OPEN = document.getElementById('botAbrir');
+  var BOT = document.getElementById('bot');
+  var CORPO = document.getElementById('botCorpo');
+  var OPC = document.getElementById('botOpcoes');
+  var FORM = document.getElementById('botForm');
+  var TXT = document.getElementById('botTexto');
+
+  var BASE = {
+    horario: 'Atendemos de segunda a sexta, das 8h às 11h e das 13h às 18h. Aos sábados e domingos estamos fechados.',
+    garantia: 'Todos os serviços têm garantia por escrito. O prazo exato depende do tipo de serviço e é informado no orçamento antes da execução.',
+    pagamento: 'Aceitamos Pix, cartão e dinheiro. Para empresas, também emitimos nota fiscal.',
+    preventiva: 'Recomendamos limpeza e revisão preventiva ao menos uma vez por ano. Em ambientes com muita poeira ou uso intenso, a cada 6 meses.',
+    gotejando: 'Gotejamento de água dentro do ambiente geralmente indica dreno entupido ou aparelho sem inclinação correta. Chame um técnico para verificar. Não deixe o aparelho ligado com vazamento.',
+    naogela: 'Quando o ar não gela, as causas mais comuns são falta de gás, filtros sujos ou falha no compressor. Um técnico faz o diagnóstico na visita.',
+    apartamento: 'Sim, instalamos em apartamentos. Antes, verificamos o regulamento do condomínio e o posicionamento da unidade externa.',
+    documentos: 'Emitimos laudo técnico, ART e PMOC para instalação e manutenção de sistemas de ar-condicionado.',
+    orcamento: 'O orçamento é gratuito. Fazemos uma visita técnica para diagnóstico e enviamos o valor detalhado antes de qualquer serviço.'
+  };
+
+  var OPCOES_INICIAIS = [
+    ['Qual BTU preciso?', 'btu'],
+    ['Quanto custa?', 'orcamento'],
+    ['Horário de atendimento', 'horario'],
+    ['Meu aparelho não gela', 'naogela'],
+    ['Está gotejando água', 'gotejando'],
+    ['Garantia', 'garantia'],
+    ['Formas de pagamento', 'pagamento'],
+    ['ART, laudo e PMOC', 'documentos'],
+    ['Falar com um técnico', 'humano']
+  ];
+
+  function addMsg(texto, quem){
+    var d = document.createElement('div');
+    d.className = 'msg-b ' + (quem === 'user' ? 'user-m' : 'bot-m');
+    d.textContent = texto;
+    CORPO.appendChild(d);
+    CORPO.scrollTop = CORPO.scrollHeight;
+  }
+
+  function setOpcoes(lista){
+    OPC.innerHTML = '';
+    lista.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = o[0];
+      b.onclick = function(){ responder(o[0], o[1]); };
+      OPC.appendChild(b);
+    });
+  }
+
+  function whatsLink(texto){
+    return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto);
+  }
+
+  // Cálculo de BTU: regra prática de 600 BTU por m², com ajuste por sol e pessoas
+  function calcularBTU(m2){
+    var base = m2 * 600;
+    var ajustado = base * 1.1; // margem de segurança
+    var opcoes = [7000, 9000, 12000, 18000, 24000, 30000, 36000, 48000, 60000];
+    var escolhido = opcoes.find(function(v){ return v >= ajustado; }) || 60000;
+    return {base: Math.round(base), recomendado: escolhido};
+  }
+
+  function responder(rotulo, chave){
+    addMsg(rotulo, 'user');
+    if (chave === 'humano'){
+      addMsg('Claro! Você pode falar direto com a nossa equipe pelo WhatsApp. Se preferir, descreva o problema antes de enviar.', 'bot');
+      var a = document.createElement('a');
+      a.href = whatsLink('Olá! Quero falar com um técnico da THM Climatização.');
+      a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Abrir WhatsApp';
+      a.style.cssText = 'display:inline-block;background:#25d366;color:#fff;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:6px;align-self:flex-start';
+      CORPO.appendChild(a);
+      return;
+    }
+    if (chave === 'btu'){
+      addMsg('Me diga a metragem do ambiente em m² (exemplo: 20). Eu calculo a capacidade ideal para você.', 'bot');
+      TXT.placeholder = 'Ex.: 20';
+      TXT.dataset.modo = 'btu';
+      return;
+    }
+    if (chave === 'orcamento'){
+      addMsg(BASE.orcamento + ' Se quiser, me diga a metragem e eu já sugiro o aparelho ideal.', 'bot');
+      TXT.dataset.modo = ''; TXT.placeholder = 'Digite sua pergunta ou metragem (ex.: 20 m²)';
+      return;
+    }
+    addMsg(BASE[chave] || 'Não encontrei essa resposta. Chame um técnico pelo WhatsApp.', 'bot');
+    TXT.dataset.modo = '';
+  }
+
+  function tratarTexto(t){
+    var m = t.toLowerCase();
+    var num = parseFloat((m.match(/(\d+[\.,]?\d*)/) || [])[1]);
+    if (TXT.dataset.modo === 'btu' || (!isNaN(num) && /m²|m2|metro|metros|m /.test(m))){
+      if (isNaN(num) || num <= 0){ addMsg('Não consegui ler a metragem. Digite apenas o número em m², por exemplo: 20.', 'bot'); return; }
+      var r = calcularBTU(num);
+      addMsg('Para ' + num.toString().replace('.', ',') + ' m², a capacidade ideal é de aproximadamente ' + r.recomendado.toLocaleString('pt-BR') + ' BTU.\n\n(cálculo base: ' + r.base.toLocaleString('pt-BR') + ' BTU, com margem de segurança para sol e pessoas. Ambientes com muito sol ou eletrônicos podem exigir um pouco mais.)', 'bot');
+      addMsg('Quer que a equipe confirme a escolha na visita técnica?', 'bot');
+      var a = document.createElement('a');
+      a.href = whatsLink('Olá! Preciso de um ar-condicionado de ' + r.recomendado + ' BTU para ' + num + ' m². Podem orçar?');
+      a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Pedir orçamento deste BTU';
+      a.style.cssText = 'display:inline-block;background:#c8102e;color:#fff;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none;align-self:flex-start';
+      CORPO.appendChild(a);
+      TXT.dataset.modo = '';
+      return;
+    }
+    var k = null;
+    if (/horas|hor[áa]rio|abre|fecha|funciona/.test(m)) k = 'horario';
+    else if (/gela|n[ãa]o esfria|esquentando|quente/.test(m)) k = 'naogela';
+    else if (/goteja|pingando|[áa]gua/.test(m)) k = 'gotejando';
+    else if (/garantia/.test(m)) k = 'garantia';
+    else if (/pix|cart[ãa]o|pagamento|dinheiro|parcel/.test(m)) k = 'pagamento';
+    else if (/art|laudo|pmoc|documento/.test(m)) k = 'documentos';
+    else if (/pre[çc]o|valor|quanto|custo|or[çc]amento/.test(m)) k = 'orcamento';
+    else if (/limpeza|manuten|preventiv|revis/.test(m)) k = 'preventiva';
+    else if (/apartamento|condom[íi]nio/.test(m)) k = 'apartamento';
+    else if (/t[ée]cnico|humano|atendente|falar/.test(m)) k = 'humano';
+    else if (/btu/.test(m)) k = 'btu';
+    if (k){ responder(t, k); return; }
+    addMsg('Não entendi bem. Escolha uma das opções abaixo ou fale direto com um técnico.', 'bot');
+    setOpcoes(OPCOES_INICIAIS);
+  }
+
+  function iniciar(){
+    if (CORPO.childElementCount) return;
+    addMsg('Olá! Sou o assistente da THM Climatização. Posso tirar dúvidas, calcular o BTU ideal do seu ambiente e encaminhar seu pedido para a equipe.', 'bot');
+    setOpcoes(OPCOES_INICIAIS);
+  }
+
+  BOT_OPEN.addEventListener('click', function(){ BOT.classList.add('open'); iniciar(); TXT.focus(); });
+  document.getElementById('botFechar').addEventListener('click', function(){ BOT.classList.remove('open'); });
+  FORM.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var t = TXT.value.trim();
+    if (!t) return;
+    TXT.value = '';
+    addMsg(t, 'user');
+    tratarTexto(t);
+  });
+})();
+</script>
+
+<style>#instalarBox[hidden]{display:none !important}</style>
+<div id="instalarBox" hidden style="position:fixed;left:14px;right:14px;bottom:14px;z-index:9999;background:#0b1f4b;color:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);font-family:inherit">
+  <div style="font-size:14px;line-height:1.4"><strong>Instale o app da THM</strong><br><span id="instalarTxt" style="opacity:.85">Acesso rápido na tela inicial, no celular ou no computador.</span></div>
+  <div style="display:flex;gap:8px;flex-shrink:0">
+    <button type="button" id="instalarBtn" style="background:#c8102e;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer">Instalar</button>
+    <button type="button" id="instalarFechar" aria-label="Fechar" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:10px 12px;cursor:pointer">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  if ('serviceWorker' in navigator) {
+    var jaRecarregou = sessionStorage.getItem('thm_atualizou') === '1';
+    var tinhaControle = !!navigator.serviceWorker.controller;
+    if (jaRecarregou) { sessionStorage.removeItem('thm_atualizou'); }
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if (tinhaControle && !jaRecarregou) { sessionStorage.setItem('thm_atualizou','1'); location.reload(); }
+    });
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(function(reg){ reg.update(); }).catch(function(){});
+    });
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'visible') navigator.serviceWorker.getRegistration().then(function(r){ if (r) r.update(); });
+    });
+  }
+  var box = document.getElementById('instalarBox');
+  var btn = document.getElementById('instalarBtn');
+  var txt = document.getElementById('instalarTxt');
+  var jaInstalado = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  var fechado = sessionStorage.getItem('instalarFechado');
+  if (jaInstalado || fechado) return;
+  var prompt = null;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); prompt = e; window.__thmPrompt = e;
+    box.hidden = false; btn.hidden = false;
+  });
+  if (ios) {
+    box.hidden = false; btn.hidden = true;
+    txt.textContent = 'No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".';
+  }
+  btn.addEventListener('click', function(){
+    if (!prompt) return;
+    prompt.prompt();
+    prompt.userChoice.finally(function(){ box.hidden = true; prompt = null; });
+  });
+  document.getElementById('instalarFechar').addEventListener('click', function(){
+    box.hidden = true; sessionStorage.setItem('instalarFechado','1');
+  });
+  window.addEventListener('appinstalled', function(){ box.hidden = true; });
+})();
+</script>
+
+<script>
+(function(){
+  var hamb=document.getElementById('hamb'), menu=document.getElementById('menuNav');
+  if(hamb&&menu){
+    hamb.addEventListener('click',function(){var o=menu.classList.toggle('open');hamb.setAttribute('aria-expanded',o?'true':'false');hamb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');});
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');hamb.setAttribute('aria-expanded','false');});});
+  }
+  var mais=document.getElementById('botMais'), ops=document.getElementById('botOpcoes');
+  if(mais&&ops){mais.addEventListener('click',function(){var f=ops.classList.toggle('fechado');mais.setAttribute('aria-expanded',f?'false':'true');mais.textContent=f?'Opções ⋯':'Ocultar ⋯';});}
+  document.querySelectorAll('section').forEach(function(s){s.classList.add('rv');});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+    document.querySelectorAll('.rv').forEach(function(s){io.observe(s);});
+  } else { document.querySelectorAll('.rv').forEach(function(s){s.classList.add('in');}); }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('.btn,.hamb,.bot-btn,.bot-opts button,.bot-input button,.svc-btn');
+    if(!b) return;
+    var r=b.getBoundingClientRect(), sp=document.createElement('span');
+    sp.className='ripple'; sp.style.left=(ev.clientX-r.left)+'px'; sp.style.top=(ev.clientY-r.top)+'px';
+    b.appendChild(sp); setTimeout(function(){sp.remove();},800);
+  });
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest('a[href^="#"]'); if(!a||a.getAttribute('href')==='#') return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var t=document.createElement('div'); t.className='brisa-tela'; document.body.appendChild(t);
+    setTimeout(function(){t.remove();},750);
+  });
+  var cq=document.getElementById('compartilharQr');
+  if(cq){cq.addEventListener('click',async function(){
+    var url='https://thm-climatizacao.netlify.app/#qr', txt='Fale com a THM Climatização pelo WhatsApp: ';
+    try{
+      if(navigator.canShare){
+        var blob=await fetch('assets/qr-whatsapp.png').then(function(r){return r.blob();});
+        var f=new File([blob],'qr-whatsapp-thm.png',{type:'image/png'});
+        if(navigator.canShare({files:[f]})){await navigator.share({title:'THM Climatização',text:txt+url,files:[f]});return;}
+      }
+      if(navigator.share){await navigator.share({title:'THM Climatização',text:txt,url:url});return;}
+      await navigator.clipboard.writeText(txt+url); cq.textContent='Link copiado!';
+      setTimeout(function(){cq.textContent='Compartilhar QR';},2000);
+    }catch(e){}
+  });}
+})();
+</script>
+
+<script>
+(function(){
+  var FONTE='Levantamento público "Modelos inverter de ar-condicionado 12.000 BTU" (Mixvale, 21/11/2026)';
+  var URL_FONTE='https://www.mixvale.com.br/2026/11/22/modelos-inverter-de-ar-condicionado-12-000-btu-tem-precos-alvo-entre-r-1-60000-e-r-3-20000/';
+  var CAT=[
+    {m:'Hisense Hi-Efficiency Inverter',b:'Hisense',btu:12000,t:['inverter','frio','economico'],f:[1600,1800],cat:'Econômica'},
+    {m:'Midea AirVolution Connect Inverter',b:'Midea',btu:12000,t:['inverter','wi-fi','frio','economico'],f:[1700,2000],cat:'Econômica'},
+    {m:'TCL Elite Inverter',b:'TCL',btu:12000,t:['inverter','frio','economico'],f:[1750,2050],cat:'Econômica'},
+    {m:'Elgin Eco Inverter III',b:'Elgin',btu:12000,t:['inverter','frio','economico'],f:[1800,2100],cat:'Econômica'},
+    {m:'Gree G-Side Auto Inverter',b:'Gree',btu:12000,t:['inverter','wi-fi','frio','economico'],f:[1850,2100],cat:'Econômica'},
+    {m:'Midea AI Ecomaster',b:'Midea',btu:12000,t:['inverter','wi-fi','ia','intermediario'],f:[1900,2300],cat:'Intermediária'},
+    {m:'LG Dual Inverter Voice +AI',b:'LG',btu:12000,t:['inverter','wi-fi','ia','intermediario'],f:[2000,2400],cat:'Intermediária'},
+    {m:'Electrolux Color Adapt',b:'Electrolux',btu:12000,t:['inverter','intermediario'],f:[2000,2400],cat:'Intermediária'},
+    {m:'Samsung WindFree AI',b:'Samsung',btu:12000,t:['inverter','ia','intermediario'],f:[2100,2500],cat:'Intermediária'},
+    {m:'Samsung WindFree Connect',b:'Samsung',btu:12000,t:['inverter','wi-fi','ia','premium'],f:[2300,2700],cat:'Premium'},
+    {m:'Samsung Digital Inverter Ultra',b:'Samsung',btu:12000,t:['inverter','premium'],f:[2400,2900],cat:'Premium'},
+    {m:'Daikin Full Inverter',b:'Daikin',btu:12000,t:['inverter','frio','premium'],f:[2700,3200],cat:'Premium'}
+  ];
+  var SERV=[
+    {m:'Instalação de split',b:'THM',btu:null,t:['instalação','serviço'],txt:'Instalação com acabamento limpo e teste de funcionamento. Cotada após a visita técnica.'},
+    {m:'Limpeza e higienização',b:'THM',btu:null,t:['limpeza','serviço'],txt:'Limpeza de filtros, serpentina e bandejas. Orçamento com o vendedor.'},
+    {m:'Carga de gás e diagnóstico',b:'THM',btu:null,t:['gás','serviço','carga'],txt:'Verificação do sistema antes de recarregar, para encontrar a causa.'},
+    {m:'Peças e placas de reposição',b:'THM',btu:null,t:['peça','placa','capacitor','sensor','controle','serviço'],txt:'Peças conforme o modelo do aparelho. Disponibilidade e preço com o vendedor.'}
+  ];
+  var BTU_TABELA=[[9000,'9.000'],[12000,'12.000'],[18000,'18.000'],[24000,'24.000']];
+  function brl(v){return 'R$ '+v.toLocaleString('pt-BR');}
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function zap(txt){return 'https://wa.me/556798197380?text='+encodeURIComponent(txt);}
+  function webBusca(txt){return 'https://www.google.com/search?tbm=shop&q='+encodeURIComponent(txt+' preço Campo Grande');}
+  var q=document.getElementById('bscQ'), res=document.getElementById('bscResultados'),
+      dica=document.getElementById('bscDica'), det=document.getElementById('bscDetalhe');
+
+  function sugerirBtu(txt){
+    var m=txt.match(/(\d{1,3})\s*(m²|m2|metros)/i);
+    if(!m) return null;
+    var area=parseInt(m[1],10), btu=area*600;
+    var pessoas=txt.match(/(\d)\s*pessoa/i); if(pessoas && parseInt(pessoas[1],10)>2) btu+=(parseInt(pessoas[1],10)-2)*600;
+    var faixa=BTU_TABELA.find(function(f){return f[0]>=btu;}) || BTU_TABELA[BTU_TABELA.length-1];
+    return {btu:faixa[0], txt:'Para '+area+' m²: a estimativa é de cerca de '+btu.toLocaleString('pt-BR')+' BTU. Sugerimos '+faixa[1]+' BTU. A visita técnica confirma o cálculo.'};
+  }
+  function pontuar(item,termos){
+    var alvo=(item.m+' '+item.b+' '+(item.t||[]).join(' ')+' '+(item.txt||'')).toLowerCase();
+    var n=0;
+    termos.forEach(function(t){
+      if(!t) return;
+      if(item.btu && t.replace(/\D/g,'')==String(item.btu)) n+=3;
+      else if(alvo.indexOf(t)>-1) n+=2;
+    });
+    return n;
+  }
+  function render(){
+    var txt=q.value.trim(), low=txt.toLowerCase();
+    var sug=sugerirBtu(low);
+    dica.textContent=sug?(sug.txt+(sug.btu!==12000?' Os modelos abaixo são de 12.000 BTU. Para a potência sugerida, o vendedor indica os modelos disponíveis.':'')):(txt?'Mostrando o que combina com a sua busca.':'Dica: escreva a metragem do ambiente e a THM sugere a potência.');
+    var termos=low.split(/[\s,]+/).filter(Boolean);
+    if(sug) termos.push(String(sug.btu));
+    var lista=CAT.map(function(c){return {it:c,s:pontuar(c,termos)};})
+      .concat(SERV.map(function(c){return {it:c,s:pontuar(c,termos)};}))
+      .filter(function(x){return !txt || x.s>0;})
+      .sort(function(a,b){return b.s-a.s;});
+    var total=lista.length; if(!mostrarTodos) lista=lista.slice(0,4);
+    if(!lista.length){res.innerHTML='<div class="bsc-vazio">Nada encontrado para essa busca. Tente outro termo ou fale com um vendedor pelo WhatsApp.</div>';return;}
+    res.innerHTML=lista.map(function(x){
+      var c=x.it;
+      if(c.f){
+        return '<article class="bsc-card" data-m="'+esc(c.m)+'"><span class="tag">'+esc(c.cat)+' · '+c.btu.toLocaleString('pt-BR')+' BTU</span><h3>'+esc(c.b)+' '+esc(c.m.replace(c.b+' ',''))+'</h3><span class="faixa">'+brl(c.f[0])+' a '+brl(c.f[1])+'</span><span class="fonte">Faixa de mercado · '+esc(FONTE.split('(')[0].trim())+'</span><button class="btn btn-red" type="button" data-ver="'+esc(c.m)+'">Ver detalhes</button></article>';
+      }
+      return '<article class="bsc-card" data-m="'+esc(c.m)+'"><span class="tag">Serviço</span><h3>'+esc(c.m)+'</h3><span class="fonte">'+esc(c.txt)+'</span><button class="btn btn-red" type="button" data-ver="'+esc(c.m)+'">Ver detalhes</button></article>';
+    }).join('') + (total>4 && !mostrarTodos ? '<button type="button" class="btn btn-line" id="bscMais" style="grid-column:1/-1">Ver mais resultados ('+(total-4)+')</button>' : '');
+  }
+  function detalhe(nome){
+    var c=CAT.concat(SERV).find(function(x){return x.m===nome;}); if(!c) return;
+    var titulo=c.f?(c.b+' '+c.m.replace(c.b+' ','')+' · '+c.btu.toLocaleString('pt-BR')+' BTU'):c.m;
+    var pontos=c.f?['Faixa de mercado: '+brl(c.f[0])+' a '+brl(c.f[1])+' (referência, não é o preço da THM).','Fonte: '+FONTE+'.','Tecnologia: '+c.t.filter(function(t){return ['inverter','wi-fi','ia'].indexOf(t)>-1;}).join(', ')+'.']:[c.txt];
+    det.hidden=false;
+    det.innerHTML='<span class="eyebrow" style="color:#ffb3c1">Escolha selecionada</span><h3>'+esc(titulo)+'</h3><ul>'+pontos.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'+
+      '<div class="bsc-acoes"><a class="btn btn-wpp" target="_blank" rel="noopener" href="'+zap('Olá! Quero negociar o '+(c.f?titulo:c.m)+'. Podem me ajudar com preço, disponibilidade e instalação?')+'">Negociar com um vendedor</a>'+
+      (c.f?'<a class="btn btn-ghost" target="_blank" rel="noopener" href="'+webBusca(c.b+' '+c.m)+'">Ver preços na internet</a>':'')+
+      '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Av.+Duque+de+Caxias,+154,+Campo+Grande+MS">Ver endereço da THM</a></div>'+
+      '<p style="font-size:13px;opacity:.8;margin-top:16px">Antes de comprar, o vendedor confirma modelo, preço, prazo, garantia e instalação.</p>';
+    det.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  let mostrarTodos=false;
+  q.addEventListener('input',function(){mostrarTodos=false;render();});
+  document.querySelectorAll('.bsc-chips button').forEach(function(b){b.addEventListener('click',function(){q.value=b.dataset.q;render();});});
+  res.addEventListener('click',function(e){var m=e.target.closest('#bscMais'); if(m){mostrarTodos=true;render();return;} var b=e.target.closest('[data-ver]'); if(b) detalhe(b.dataset.ver);});
+  render();
+})();
+</script>
+<script type="module">
+  import { supabase, EMPRESA_ID } from './supabase.js';
+  const WHATS2 = '556798197380';
+  const mascaraCep = (v) => v.replace(/\D/g, '').slice(0, 8).replace(/^(\d{5})(\d)/, '$1-$2');
+  async function buscaCep(input) {
+    const cep = input.value.replace(/\D/g, '');
+    if (cep.length !== 8) return null;
+    try {
+      const r = await fetch('https://viacep.com.br/ws/' + cep + '/json/');
+      const d = await r.json();
+      if (d.erro) return { erro: 'CEP não encontrado. Confira o número ou digite o endereço.' };
+      if (d.localidade !== 'Campo Grande' || d.uf !== 'MS') return { erro: 'Atendemos somente em Campo Grande - MS.' };
+      return d;
+    } catch (e) { return { erro: 'Não foi possível buscar o CEP agora. Digite o endereço.' }; }
+  }
+  function ligarCep(form) {
+    if (!form) return;
+    const cep = form.querySelector('[name=cep]');
+    if (!cep) return;
+    cep.addEventListener('input', () => { cep.value = mascaraCep(cep.value); });
+    cep.addEventListener('blur', async () => {
+      const d = await buscaCep(cep);
+      if (!d) return;
+      if (d.erro) { cep.style.borderColor = '#b42318'; alert(d.erro); return; }
+      cep.style.borderColor = '';
+      const end = form.querySelector('[name=endereco]'), bai = form.querySelector('[name=bairro]');
+      if (end) end.value = d.logradouro || end.value;
+      if (bai) bai.value = d.bairro || bai.value;
+    });
+  }
+  ligarCep(document.getElementById('formOrcamento'));
+  ligarCep(document.getElementById('formTrabalhe'));
+
+  const ftr = document.getElementById('formTrabalhe'), trMsg = document.getElementById('trMsg');
+  const selVaga = ftr.querySelector('[name=vaga]');
+  document.querySelectorAll('.tr-vaga').forEach((v) => {
+    selVaga.insertAdjacentHTML('beforeend', `<option>${v.dataset.vaga}</option>`);
+    v.addEventListener('click', () => { selVaga.value = v.dataset.vaga; ftr.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+  const vTxt = (n) => (ftr.elements[n] ? ftr.elements[n].value.trim() : '');
+  function resumoTrabalhe() {
+    return [
+      'Olá! Quero me candidatar pelo site da THM.',
+      `Área: ${vTxt('vaga') || 'não informada'}`,
+      `Nome: ${vTxt('nome')}`,
+      vTxt('cpf') ? `CPF: ${vTxt('cpf')}` : null,
+      vTxt('nascimento') ? `Nascimento: ${vTxt('nascimento')}` : null,
+      `WhatsApp: ${vTxt('telefone')}`,
+      vTxt('email') ? `E-mail: ${vTxt('email')}` : null,
+      `Endereço: ${vTxt('endereco')}, ${vTxt('bairro')} - CEP ${vTxt('cep')}, Campo Grande - MS`,
+      vTxt('escolaridade') ? `Escolaridade: ${vTxt('escolaridade')}` : null,
+      vTxt('cnh') ? `CNH: ${vTxt('cnh')}` : null,
+      vTxt('disponibilidade') ? `Disponibilidade: ${vTxt('disponibilidade')}` : null,
+      vTxt('experiencia') ? `Experiência: ${vTxt('experiencia')}` : null,
+      vTxt('pretensao') ? `Pretensão: ${vTxt('pretensao')}` : null,
+    ].filter(Boolean).join('\n');
+  }
+  function faltaTrabalhe() {
+    const falta = [];
+    if (!vTxt('vaga')) falta.push('área de interesse');
+    if (!vTxt('nome')) falta.push('nome');
+    if (vTxt('telefone').replace(/\D/g, '').length < 10) falta.push('WhatsApp');
+    if (!ftr.elements.lgpd.checked) falta.push('consentimento LGPD');
+    return falta;
+  }
+  document.getElementById('trZap').addEventListener('click', () => {
+    const falta = faltaTrabalhe();
+    if (falta.length) { trMsg.style.color = '#b42318'; trMsg.textContent = 'Preencha: ' + falta.join(', ') + '.'; return; }
+    window.open(`https://wa.me/${WHATS2}?text=${encodeURIComponent(resumoTrabalhe())}`, '_blank', 'noopener');
+    trMsg.style.color = '#14532d'; trMsg.textContent = 'Abrindo o WhatsApp com a sua ficha. Basta enviar a mensagem.';
+  });
+  ftr.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const falta = faltaTrabalhe();
+    if (falta.length) { trMsg.style.color = '#b42318'; trMsg.textContent = 'Preencha: ' + falta.join(', ') + '.'; return; }
+    const btn = document.getElementById('trEnviar'); btn.disabled = true;
+    trMsg.style.color = '#0b1f4b'; trMsg.textContent = 'Enviando sua ficha...';
+    let caminho = null;
+    const arq = ftr.elements.curriculo.files[0];
+    if (arq) {
+      if (arq.size > 5 * 1024 * 1024) { btn.disabled = false; trMsg.style.color = '#b42318'; trMsg.textContent = 'O currículo passa de 5 MB. Envie um arquivo menor.'; return; }
+      const seguro = arq.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._-]/g, '_').slice(-80);
+      caminho = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}/${seguro}`;
+      const { error: upErr } = await supabase.storage.from('curriculos').upload(caminho, arq, { contentType: arq.type || 'application/octet-stream', upsert: false });
+      if (upErr) caminho = null;
+    }
+    const { error } = await supabase.from('candidatos').insert({
+      empresa_id: EMPRESA_ID, vaga: vTxt('vaga'), nome: vTxt('nome'), telefone: vTxt('telefone'),
+      email: vTxt('email') || null, cpf: vTxt('cpf') || null, nascimento: vTxt('nascimento') || null,
+      cep: vTxt('cep') || null, bairro: vTxt('bairro') || null, escolaridade: vTxt('escolaridade') || null,
+      experiencia: vTxt('experiencia') || null, cnh: vTxt('cnh') || null, disponibilidade: vTxt('disponibilidade') || null,
+      pretensao: vTxt('pretensao') || null, observacoes: vTxt('endereco') ? 'Endereço: ' + vTxt('endereco') : null,
+      curriculo_path: caminho, consentimento_lgpd_em: new Date().toISOString()
+    });
+    btn.disabled = false;
+    if (error) { trMsg.style.color = '#b42318'; trMsg.textContent = 'Não consegui enviar agora. Use "Enviar pelo WhatsApp" ou tente de novo.'; return; }
+    trMsg.style.color = '#14532d'; trMsg.textContent = 'Ficha recebida! Entraremos em contato pelo WhatsApp.';
+    ftr.reset();
+  });
+
+  const topo = document.getElementById('topoBtn');
+  window.addEventListener('scroll', () => topo.classList.toggle('on', window.scrollY > 600), { passive: true });
+  topo.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+<script type="module">
+  import { SUPABASE_URL, SUPABASE_KEY } from './supabase.js';
+  const WHATS3 = '556798197380';
+  const box = document.getElementById('bscWeb');
+  const inp = document.getElementById('bscQ');
+  const chips = document.querySelector('#buscador .bsc-chips');
+  const brl = (n) => Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let timer = null, atual = 0;
+  const style = document.createElement('style');
+  style.textContent = `.bsc-web{margin-top:26px}.bsc-web h3{font-size:20px;margin-bottom:4px}.bsc-web .sub{font-size:13px;color:var(--muted);margin-bottom:14px}.bsc-web-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.bsc-web-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}.bsc-web-card .loja{font-size:12px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.06em}.bsc-web-card h4{font-size:15px;line-height:1.3}.bsc-web-card .preco{font-size:20px;font-weight:900;color:var(--navy)}.bsc-web-card .acoes{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:8px}.bsc-web-card .acoes a{text-align:center}.bsc-web .aviso{font-size:13px;color:var(--muted);margin-top:14px}.bsc-web .vazio{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}`;
+  document.head.appendChild(style);
+  const zapNeg = (titulo, preco, loja) => `https://wa.me/${WHATS3}?text=${encodeURIComponent('Olá! Vi no site da THM o ' + titulo + ' por ' + preco + (loja ? ' (' + loja + ')' : '') + '. Podem me ajudar a fechar com instalação?')}`;
+  function mostrar(d) {
+    const itens = d.resultados || [];
+    if (!itens.length) { box.innerHTML = '<div class="vazio">Não encontramos preços para essa busca. Fale com um vendedor pelo WhatsApp.</div>'; return; }
+    box.innerHTML = `<h3>Preços na internet agora</h3><p class="sub">Menor preço primeiro. Valores de lojas consultadas, não da THM. Confirme preço, frete e disponibilidade antes de comprar.</p>
+      <div class="bsc-web-grid">${itens.map((i) => `<article class="bsc-web-card">
+        <span class="loja">${esc(i.loja || 'Loja')}</span>
+        <h4>${esc(i.titulo)}</h4>
+        <span class="preco">${brl(i.preco)}</span>
+        ${i.avaliacao ? `<small>Nota ${esc(i.avaliacao)}</small>` : ''}
+        <div class="acoes">
+          ${i.link ? `<a class="btn btn-line" href="${esc(i.link)}" target="_blank" rel="noopener nofollow">Ver na loja</a>` : ''}
+          <a class="btn btn-wpp" href="${zapNeg(esc(i.titulo), brl(i.preco), esc(i.loja))}" target="_blank" rel="noopener">Negociar com um vendedor</a>
+        </div></article>`).join('')}</div>
+      <p class="aviso">Sua busca é enviada a um serviço de pesquisa de preços para trazer os resultados.</p>`;
+  }
+  async function buscar(texto) {
+    const q = texto.trim();
+    const id = ++atual;
+    if (q.length < 3) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="vazio">Buscando preços na internet...</div>';
+    try {
+      const r = await fetch(SUPABASE_URL + '/functions/v1/buscar-climatizacao', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY },
+        body: JSON.stringify({ q }),
+      });
+      const d = await r.json();
+      if (id !== atual) return;
+      if (!r.ok) { box.innerHTML = '<div class="vazio">' + esc(d.erro || 'Não foi possível buscar agora.') + ' Você pode falar com um vendedor pelo WhatsApp.</div>'; return; }
+      mostrar(d);
+    } catch (e) {
+      if (id === atual) box.innerHTML = '<div class="vazio">Não foi possível buscar agora. Tente de novo em instantes.</div>';
+    }
+  }
+  inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => buscar(inp.value), 700); });
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); buscar(inp.value); } });
+  chips?.addEventListener('click', (e) => { const b = e.target.closest('button[data-q]'); if (b) { clearTimeout(timer); setTimeout(() => buscar(b.dataset.q), 0); } });
+</script>
+</body>
+
+</html>
