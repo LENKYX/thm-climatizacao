@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gestão THM — Área restrita</title>
+<style>
+:root{--navy:#0b1f4b;--navy2:#122a5e;--red:#c8102e;--bg:#f2f5fa;--line:#dbe3ef;--muted:#5b6b86;--ok:#14532d;--warn:#b45309}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:#12203a;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* ===== LOGIN ===== */
+.login-tela{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(150deg,#0b1f4b,#122a5e 60%,#1c3a7a)}
+.login-card{background:#fff;border-radius:22px;padding:32px 28px;width:100%;max-width:420px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.login-logo{font-size:24px;font-weight:900;color:var(--navy);text-align:center;margin-bottom:6px}
+.login-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px}
+.abas{display:flex;gap:8px;margin-bottom:18px;background:var(--bg);border-radius:12px;padding:4px}
+.aba{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;color:var(--muted)}
+.aba.on{background:var(--navy);color:#fff}
+.frm label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--navy)}
+.frm input[type=text],.frm input[type=email],.frm input[type=password],.frm input[type=tel]{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px}
+.frm input:focus{outline:none;border-color:var(--navy)}
+.btn-login{width:100%;margin-top:18px;padding:13px;border:0;border-radius:11px;background:var(--red);color:#fff;font-weight:800;font-size:16px}
+.btn-login:hover{background:#a50d26}
+.lnk{display:block;text-align:center;margin-top:12px;color:var(--muted);font-size:13px;background:none;border:0;width:100%}
+.lnk:hover{color:var(--navy);text-decoration:underline}
+.msg-login{margin-top:12px;font-size:13px;font-weight:600;text-align:center;min-height:18px}
+.msg-login.err{color:var(--red)}.msg-login.ok{color:var(--ok)}
+.chk-dono{display:flex;gap:9px;align-items:flex-start;margin-top:14px;background:#fff7ed;border:1px solid #fed7aa;border-radius:11px;padding:11px 12px;font-size:13px}
+.chk-dono input{margin-top:2px;width:17px;height:17px}
+.chk-dono b{color:#9a3412}
+
+/* ===== APP ===== */
+#app{display:flex;min-height:100vh}
+#sidebar{width:240px;background:var(--navy);color:#cdd8f0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0;z-index:40}
+.sb-logo{padding:20px 18px;font-size:18px;font-weight:900;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.sb-logo span{color:#ff7d91}
+#menuNav{flex:1;overflow-y:auto;padding:10px 8px}
+.mitem{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;color:#cdd8f0;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600;margin-bottom:2px}
+.mitem:hover{background:rgba(255,255,255,.08);color:#fff}
+.mitem.on{background:var(--red);color:#fff}
+.mitem .ic{font-size:17px;width:22px;text-align:center}
+.sb-user{padding:14px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+.sb-user b{color:#fff;display:block;font-size:14px}
+.sb-user button{margin-top:8px;background:rgba(255,255,255,.12);border:0;color:#fff;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:700}
+.sb-user button:hover{background:rgba(255,255,255,.22)}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header.topo{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:30}
+#btnMenu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:17px}
+header.topo h1{font-size:19px;color:var(--navy)}
+#view{padding:24px;max-width:1200px;width:100%}
+
+/* ===== COMPONENTES ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.card .k{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.card .v{font-size:26px;font-weight:900;color:var(--navy);margin-top:5px}
+.card .s{font-size:13px;color:var(--muted);margin-top:3px}
+.barra{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:9px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#22c55e);border-radius:99px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.toolbar h2{font-size:17px;color:var(--navy);margin-right:auto}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:800;font-size:14px}
+.btn-pri{background:var(--navy);color:#fff}.btn-pri:hover{background:var(--navy2)}
+.btn-sec{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.btn-sec:hover{border-color:var(--navy)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#a50d26}
+.btn-sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.tabela{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tabela th{background:var(--navy);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:11px 13px;text-align:left}
+.tabela td{padding:11px 13px;border-top:1px solid var(--line);font-size:14px;vertical-align:middle}
+.tabela tr:hover td{background:#f7f9fd}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.p-ativo,.p-confirmado,.p-concluido,.p-disponivel,.p-aprovado{background:#dcfce7;color:var(--ok)}
+.p-inativo,.p-cancelado,.p-perdida,.p-recusado{background:#fee2e2;color:#b42318}
+.p-ferias,.p-pendente,.p-em_uso,.p-em-curso{background:#fef3c7;color:var(--warn)}
+.p-manutencao{background:#ffedd5;color:#c2410c}
+.vazio{background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:34px;text-align:center;color:var(--muted)}
+.acoes td{white-space:nowrap}
+.acoes button{margin-right:6px}
+.busca{padding:9px 13px;border:1.5px solid var(--line);border-radius:10px;min-width:200px}
+select.filtro{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+
+/* ===== MODAL ===== */
+#modal{position:fixed;inset:0;background:rgba(11,31,75,.55);display:grid;place-items:center;z-index:100;padding:16px}
+.modal-card{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto}
+.modal-card h3{color:var(--navy);margin-bottom:6px}
+.campo{margin-bottom:12px}
+.campo label{display:block;font-size:13px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.campo input,.campo select,.campo textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}
+.campo textarea{min-height:74px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--navy)}
+.campo .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-acoes{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.checkline{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.checkline input{width:17px;height:17px}
+
+/* ===== GUILDA ===== */
+.rank{display:flex;flex-direction:column;gap:10px}
+.rk{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.rk .pos{font-size:20px;font-weight:900;color:var(--muted);width:34px;text-align:center}
+.rk.top .pos{color:#d97706}
+.rk .quem{flex:1;min-width:0}
+.rk .quem b{display:block;color:var(--navy);font-size:15px}
+.rk .quem span{font-size:13px;color:var(--muted)}
+.rk .pts{text-align:right}
+.rk .pts b{font-size:19px;color:var(--navy)}
+.rk .pts span{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.nv-bronze{color:#a16207}.nv-prata{color:#64748b}.nv-ouro{color:#ca8a04}.nv-platina{color:#0891b2}.nv-diamante{color:#7c3aed}
+
+/* ===== CHAT ===== */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 130px);max-width:900px}
+.chat-topo{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.chat-topo h2{margin-right:auto;font-size:17px;color:var(--navy)}
+.chat-caixa{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+#chatLista{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f7f9fd}
+.msg{max-width:78%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:14px;align-self:flex-start;box-shadow:0 2px 6px -4px rgba(11,31,75,.2)}
+.msg.eu{align-self:flex-end;background:#dcfce7;border-color:#bbf7d0}
+.msg .aut{font-size:11px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.msg .hr{font-size:10px;color:var(--muted);text-align:right;margin-top:3px}
+.msg img{max-width:260px;border-radius:9px;display:block;margin-top:5px;cursor:zoom-in}
+.chat-envio{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+.chat-envio input[type=text]{flex:1;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px}
+.icobtn{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:0 13px;font-size:17px}
+.icobtn:hover{border-color:var(--navy)}
+
+/* ===== CHAMADA ===== */
+#chamada{position:fixed;inset:0;background:#071230;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#chamada .vids{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%}
+#chamada video{width:min(46vw,420px);aspect-ratio:4/3;background:#000;border-radius:16px;object-fit:cover;transform:scaleX(-1)}
+#chamada .info{color:#cdd8f0;font-weight:700}
+#chamada .ctrls{display:flex;gap:10px}
+#chamada .ctrls button{border:0;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;background:#1e293b;color:#fff}
+#chamada .ctrls button.fim{background:var(--red)}
+#convite{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);z-index:210;display:flex;gap:12px;align-items:center}
+#convite b{color:var(--navy)}
+#convite .ctrls2{display:flex;gap:8px}
+
+/* ===== PLANILHAS ===== */
+.grid-plan{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table.pln{border-collapse:collapse;width:100%;min-width:560px}
+table.pln th{background:var(--navy);padding:0}
+table.pln th input{width:100%;border:0;background:transparent;color:#fff;font-weight:800;padding:11px 10px;font-size:13px}
+table.pln td{border-top:1px solid var(--line);border-right:1px solid var(--line);padding:0}
+table.pln td input{width:100%;border:0;padding:10px;font-size:14px;background:transparent}
+table.pln td input:focus{outline:2px solid var(--navy);outline-offset:-2px}
+table.pln td.x{width:38px;text-align:center;background:#fee2e2}
+table.pln td.x button{border:0;background:none;color:#b42318;font-weight:900;font-size:16px}
+table.pln th.x{background:#122a5e;text-align:center}
+
+/* ===== DEPÓSITOS ===== */
+.dep-wrap{display:grid;grid-template-columns:260px 1fr;gap:16px}
+.dep-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-weight:700;color:var(--navy)}
+.dep-item.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dep-item span{display:block;font-size:12px;font-weight:500;opacity:.75}
+.movs{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.movs h4{color:var(--navy);margin-bottom:8px;font-size:14px}
+.movs .m{display:flex;gap:10px;font-size:13px;padding:6px 0;border-top:1px dashed var(--line)}
+.movs .m b{min-width:70px}
+.m-entrada{color:var(--ok);font-weight:800}.m-saida{color:var(--red);font-weight:800}
+
+/* ===== GRÁFICO ===== */
+.chart{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.chart h3{color:var(--navy);font-size:15px;margin-bottom:12px}
+.chart svg{width:100%;height:190px}
+
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:13px 18px;border-radius:12px;font-weight:700;font-size:14px;z-index:300;box-shadow:0 20px 40px -15px rgba(0,0,0,.5)}
+.toast.err{background:var(--red)}
+
+@media(max-width:860px){
+  #sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:transform .25s}
+  #sidebar.aberto{transform:none;box-shadow:0 0 60px rgba(0,0,0,.4)}
+  #btnMenu{display:block}
+  #view{padding:16px}
+  .dep-wrap{grid-template-columns:1fr}
+  #chamada video{width:min(92vw,420px)}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="telaLogin" class="login-tela">
+  <div class="login-card">
+    <div class="login-logo">❄️ THM <span style="color:var(--red)">Gestão</span></div>
+    <div class="login-sub">Área restrita — empresa, equipe e operação</div>
+    <div class="abas">
+      <button type="button" class="aba on" id="abaEntrar">Entrar</button>
+      <button type="button" class="aba" id="abaCriar">Criar acesso</button>
+    </div>
+    <form class="frm" id="formEntrar" autocomplete="on">
+      <label for="lnEmail">E-mail</label>
+      <input type="email" id="lnEmail" required autocomplete="username" placeholder="voce@empresa.com">
+      <label for="lnSenha">Senha</label>
+      <input type="password" id="lnSenha" required autocomplete="current-password" placeholder="••••••••">
+      <button class="btn-login" type="submit">Entrar</button>
+      <button class="lnk" type="button" id="btnEsqueci">Esqueci minha senha</button>
+    </form>
+    <form class="frm" id="formCriar" hidden autocomplete="on">
+      <label for="crNome">Nome completo</label>
+      <input type="text" id="crNome" required placeholder="Seu nome">
+      <label for="crTel">WhatsApp</label>
+      <input type="tel" id="crTel" placeholder="(67) 99999-9999">
+      <label for="crEmail">E-mail</label>
+      <input type="email" id="crEmail" required autocomplete="username" placeholder="voce@empresa.com">
+      <label for="crSenha">Senha (mínimo 6 caracteres)</label>
+      <input type="password" id="crSenha" required minlength="6" autocomplete="new-password" placeholder="••••••••">
+      <label class="chk-dono" id="chkDonoLinha" hidden>
+        <input type="checkbox" id="crDono">
+        <span><b>Sou o dono da empresa.</b> Esta conta será a administradora (aparece uma única vez, enquanto não existe dono).</span>
+      </label>
+      <button class="btn-login" type="submit">Criar acesso</button>
+      <button class="lnk" type="button" id="btnVoltarLogin">Já tenho conta — entrar</button>
+    </form>
+    <p class="msg-login" id="loginMsg"></p>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" hidden>
+  <aside id="sidebar">
+    <div class="sb-logo">❄️ THM <span>Gestão</span></div>
+    <nav id="menuNav"></nav>
+    <div class="sb-user"><b id="userName">—</b><span id="userPapel">—</span><br><button type="button" id="btnSair">Sair</button></div>
+  </aside>
+  <main>
+    <header class="topo">
+      <button id="btnMenu" aria-label="Menu">☰</button>
+      <h1 id="tituloView">Painel</h1>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" hidden>
+  <div class="modal-card">
+    <h3 id="modalTitulo"></h3>
+    <div id="modalCorpo"></div>
+    <div class="modal-acoes">
+      <button class="btn btn-sec" type="button" id="modalFecha">Cancelar</button>
+      <button class="btn btn-pri" type="button" id="modalSalva">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CHAMADA ================= -->
+<div id="chamada" hidden>
+  <div class="info" id="chamadaInfo">Chamada…</div>
+  <div class="vids">
+    <video id="vidLocal" autoplay muted playsinline></video>
+    <video id="vidRemoto" autoplay playsinline></video>
+  </div>
+  <div class="ctrls">
+    <button type="button" id="btnMudo">🎤 Mudo</button>
+    <button type="button" id="btnCam">📷 Câmera</button>
+    <button type="button" class="fim" id="btnFimChamada">Encerrar</button>
+  </div>
+</div>
+<div id="convite" hidden>
+  <div>📞 <b id="convDe">alguém</b> está chamando… <span id="convTipo"></span></div>
+  <div class="ctrls2">
+    <button class="btn btn-pri btn-sm" type="button" id="btnAceitar">Aceitar</button>
+    <button class="btn btn-red btn-sm" type="button" id="btnRecusar">Recusar</button>
+  </div>
+</div>
+
+<script type="module">
+import { supabase, EMPRESA_ID } from './supabase.js';
+
+/* ================= util ================= */
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = (v) => (v === null || v === undefined || v === '' ? '—' : Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }));
+const dataBR = (d) => (d ? new Date(d + 'T12:00:00').toLocaleDateString('pt-BR') : '—');
+const horaBR = (t) => (t ? t.slice(0, 5) : '');
+const mesAtual = () => new Date().toISOString().slice(0, 7);
+const hoje = () => new Date().toISOString().slice(0, 10);
+let toastTimer = null;
+function toast(txt, erro) {
+  let el = document.querySelector('.toast');
+  if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = txt;
+  el.className = 'toast' + (erro ? ' err' : '');
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+}
+
+/* ================= estado ================= */
+const EU = { id: null, nome: '', papel: '' };
+const eDono = () => EU.papel === 'dono';
+
+/* ================= auth ================= */
+const loginMsg = (t, tipo) => { const el = $('#loginMsg'); el.textContent = t || ''; el.className = 'msg-login' + (tipo ? ' ' + tipo : ''); };
+
+async function iniciar() {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) { mostraLogin(); return; }
+  await entraApp(session.user);
+}
+function mostraLogin() {
+  $('#telaLogin').hidden = false;
+  $('#app').hidden = true;
+  loginMsg('');
+}
+$('#abaEntrar').onclick = () => { $('#abaEntrar').classList.add('on'); $('#abaCriar').classList.remove('on'); $('#formEntrar').hidden = false; $('#formCriar').hidden = true; loginMsg(''); };
+$('#abaCriar').onclick = async () => {
+  $('#abaCriar').classList.add('on'); $('#abaEntrar').classList.remove('on'); $('#formEntrar').hidden = true; $('#formCriar').hidden = false; loginMsg('');
+  const { data } = await supabase.rpc('tem_dono');
+  $('#chkDonoLinha').hidden = !!data; /* só aparece enquanto não há dono */
+  $('#crDono').checked = false;
+};
+$('#btnVoltarLogin').onclick = () => $('#abaEntrar').click();
+
+$('#formEntrar').onsubmit = async (ev) => {
+  ev.preventDefault();
+  loginMsg('Entrando…', 'ok');
+  const { error } = await supabase.auth.signInWithPassword({ email: $('#lnEmail').value.trim(), password: $('#lnSenha').value });
+  if (error) { loginMsg(error.message.includes('Invalid login') ? 'E-mail ou senha incorretos.' : 'Não foi possível entrar: ' + error.message, 'err'); return; }
+};
+$('#btnEsqueci').onclick = async () => {
+  const email = $('#lnEmail').value.trim();
+  if (!email) { loginMsg('Digite seu e-mail acima para recuperar a senha.', 'err'); return; }
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/gestao.html' });
+  loginMsg(error ? 'Não foi possível enviar agora: ' + error.message : 'Se o e-mail existir, chega uma mensagem de redefinição.', error ? 'err' : 'ok');
+};
+
+$('#formCriar').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const nome = $('#crNome').value.trim(), email = $('#crEmail').value.trim(), senha = $('#crSenha').value, tel = $('#crTel').value.trim();
+  const querDono = $('#crDono').checked && !$('#chkDonoLinha').hidden;
+  loginMsg('Criando acesso…', 'ok');
+  const { data, error } = await supabase.auth.signUp({ email, password: senha, options: { data: { nome } } });
+  if (error) {
+    loginMsg(error.message.includes('already registered') ? 'Este e-mail já tem acesso — use a aba Entrar.' : 'Não foi possível criar: ' + error.message, 'err');
+    return;
+  }
+  const uid = data.user?.id;
+  if (!uid) { loginMsg('Confirme o e-mail enviado e entre em seguida.', 'ok'); return; }
+  const { data: tem } = await supabase.rpc('tem_dono');
+  if (querDono && !tem) {
+    const { error: e2 } = await supabase.rpc('criar_dono', { p_user: uid, p_nome: nome });
+    if (e2) { loginMsg('Conta criada, mas não virou dono: ' + e2.message, 'err'); return; }
+  } else {
+    const { error: e3 } = await supabase.rpc('registrar_acesso', { p_nome: nome, p_telefone: tel || null });
+    if (e3) { loginMsg('Conta criada, mas o cadastro falhou: ' + e3.message, 'err'); return; }
+  }
+  if (data.session) { await entraApp(data.user); }
+  else { $('#abaEntrar').click(); loginMsg('Conta criada! Entre com seu e-mail e senha.', 'ok'); }
+};
+
+$('#btnSair').onclick = async () => { await supabase.auth.signOut(); location.reload(); };
+
+supabase.auth.onAuthStateChange((evt) => { if (evt === 'SIGNED_OUT') mostraLogin(); });
+
+async function entraApp(user) {
+  const { data: perfil } = await supabase.from('perfis').select('*').eq('user_id', user.id).maybeSingle();
+  if (!perfil || !perfil.ativo) {
+    $('#telaLogin').hidden = true;
+    $('#app').hidden = false;
+    $('#menuNav').innerHTML = '';
+    $('#userName').textContent = user.email || '';
+    $('#userPapel').textContent = 'Acesso aguardando aprovação';
+    $('#tituloView').textContent = 'Acesso pendente';
+    $('#view').innerHTML = '<div class="vazio"><b>Seu acesso ainda não foi liberado.</b><br>Peca ao dono da empresa para aprovar seu cadastro no painel dele.<br><br><button class="btn btn-sec" type="button" onclick="location.reload()">Atualizar</button> <button class="btn btn-pri" type="button" id="pendSair">Sair</button></div>';
+    $('#pendSair').onclick = async () => { await supabase.auth.signOut(); location.reload(); };
+    return;
+  }
+  EU.id = user.id;
+  EU.nome = perfil.nome || user.email;
+  EU.papel = perfil.papel;
+  $('#telaLogin').hidden = true;
+  $('#app').hidden = false;
+  $('#userName').textContent = EU.nome;
+  $('#userPapel').textContent = eDono() ? 'Dono · administrador' : 'Equipe';
+  montaMenu();
+  const inicial = eDono() ? 'painel' : 'chat';
+  abre(inicial);
+}
+
+/* ================= menu ================= */
+const MODULOS_MENU = [
+  { id: 'painel', ic: '📊', nome: 'Painel', dono: true },
+  { id: 'funcionarios', ic: '👥', nome: 'Funcionários', dono: true },
+  { id: 'equipamentos', ic: '❄️', nome: 'Equipamentos e valores', dono: true },
+  { id: 'agendamentos', ic: '📅', nome: 'Agendamentos', dono: false },
+  { id: 'metas', ic: '🎯', nome: 'Metas', dono: true },
+  { id: 'veiculos', ic: '🚗', nome: 'Veículos', dono: true },
+  { id: 'ferramentas', ic: '🔧', nome: 'Ferramentas', dono: true },
+  { id: 'resultados', ic: '📈', nome: 'Resultados', dono: true },
+  { id: 'cronograma', ic: '🗓️', nome: 'Cronograma', dono: false },
+  { id: 'planilhas', ic: '📋', nome: 'Planilhas', dono: true },
+  { id: 'depositos', ic: '📦', nome: 'Depósitos e estoque', dono: true },
+  { id: 'guilda', ic: '🏆', nome: 'Guilda da equipe', dono: false },
+  { id: 'chat', ic: '💬', nome: 'Equipe — tempo real', dono: false }
+];
+function montaMenu() {
+  $('#menuNav').innerHTML = MODULOS_MENU.filter((m) => eDono() || !m.dono).map((m) =>
+    `<button class="mitem" data-v="${m.id}"><span class="ic">${m.ic}</span>${esc(m.nome)}</button>`).join('');
+  $('#menuNav').querySelectorAll('.mitem').forEach((b) => { b.onclick = () => abre(b.dataset.v); });
+}
+$('#btnMenu').onclick = () => $('#sidebar').classList.toggle('aberto');
+
+function marcaMenu(id) {
+  document.querySelectorAll('.mitem').forEach((b) => b.classList.toggle('on', b.dataset.v === id));
+  if (window.innerWidth <= 860) $('#sidebar').classList.remove('aberto');
+}
+async function abre(id) {
+  marcaMenu(id);
+  const m = MODULOS_MENU.find((x) => x.id === id);
+  $('#tituloView').textContent = m ? m.nome.replace(' — tempo real', '') : 'Painel';
+  $('#view').innerHTML = '<div class="vazio">Carregando…</div>';
+  try {
+    if (id === 'painel') await viewPainel();
+    else if (id === 'funcionarios') await viewFuncionarios();
+    else if (id === 'agendamentos') await viewAgendamentos();
+    else if (id === 'resultados') await viewResultados();
+    else if (id === 'planilhas') await viewPlanilhas();
+    else if (id === 'depositos') await viewDepositos();
+    else if (id === 'guilda') await viewGuilda();
+    else if (id === 'chat') await viewChat();
+    else await viewGenerico(id);
+  } catch (e) {
+    $('#view').innerHTML = '<div class="vazio">Erro ao carregar: ' + esc(e.message || e) + '</div>';
+  }
+}
+
+/* ================= modal ================= */
+let modalSalvar = null;
+function abreModal(titulo, html, onSalva, textoSalva) {
+  $('#modalTitulo').textContent = titulo;
+  $('#modalCorpo').innerHTML = html;
+  $('#modalSalva').textContent = textoSalva || 'Salvar';
+  modalSalvar = onSalva;
+  $('#modal').hidden = false;
+}
+function fechaModal() { $('#modal').hidden = true; modalSalvar = null; }
+$('#modalFecha').onclick = fechaModal;
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') fechaModal(); });
+$('#modalSalva').onclick = async () => { if (modalSalvar) await modalSalvar(); };
+
+/* ================= defs genéricos ================= */
+const MODULOS = {
+  funcionarios: {
+    tabela: 'funcionarios', titulo: 'Funcionários', donoWrite: true,
+    cols: [
+      { k: 'nome', l: 'Nome', t: 'text', req: true },
+      { k: 'cargo', l: 'Cargo' },
+      { k: 'telefone', l: 'WhatsApp' },
+      { k: 'email', l: 'E-mail', t: 'email' },
+      { k: 'admissao', l: 'Admissão', t: 'date' },
+      { k: 'status', l: 'Status', t: 'select', opts: ['ativo', 'inativo', 'ferias'], def: 'ativo' },
+      { k: 'bio', l: 'Cartão de visitas (bio)', t: 'textarea' },
+      { k: 'publico', l: 'Exibir no site público', t: 'check' },
+      { k: 'ordem', l: 'Ordem no site', t: 'number' },
+      { k: 'obs', l: 'Observações', t: 'textarea' }
+    ],
+    mostrar: ['nome', 'cargo', 'telefone', 'status', 'admissao'],
+    ordem: 'nome'
+  },
+  equipamentos: {
+    tabela: 'equipamentos', titulo: 'Equipamentos e valores', donoWrite: true,
+    cols: [
+      { k: 'marca', l: 'Marca', req: true },
+      { k: 'modelo', l: 'Modelo', req: true },
+      { k: 'tipo', l: 'Tipo (ex.: Split inverter)' },
+      { k: 'btu', l: 'BTU', t: 'number' },
+      { k: 'custo', l: 'Custo (R$)', t: 'money' },
+      { k: 'venda', l: 'Venda (R$)', t: 'money' },
+      { k: 'estoque', l: 'Estoque', t: 'number', def: 0 },
+      { k: 'ativo', l: 'Ativo', t: 'check', def: true },
+      { k: 'obs', l: 'Observações', t: 'textarea' }
+    ],
+    mostrar: ['marca', 'modelo', 'tipo', 'btu', 'custo', 'venda', 'estoque'],
+    formato: { custo: brl, venda: brl },
+    ordem: 'marca'
+  },
+  metas: {
+    tabela: 'metas', titulo: 'Metas', donoWrite: true,
+    cols: [
+      { k: 'titulo', l: 'Meta', req: true },
+      { k: 'periodo', l: 'Período (AAAA-MM)', req: true, def: () => mesAtual() },
+      { k: 'alvo', l: 'Alvo', t: 'money' },
+      { k: 'atual', l: 'Atual', t: 'money', def: 0 },
+      { k: 'unidade', l: 'Unidade', t: 'select', opts: ['R$', 'serviços', 'clientes', 'un'], def: 'R$' },
+      { k: 'obs', l: 'Observações', t: 'textarea' }
+    ],
+    mostrar: ['titulo', 'periodo', 'alvo', 'atual', 'unidade'],
+    especial: 'metas',
+    ordem: 'criado_em'
+  },
+  veiculos: {
+    tabela: 'veiculos', titulo: 'Veículos', donoWrite: true,
+    cols: [
+      { k: 'placa', l: 'Placa', req: true },
+      { k: 'modelo', l: 'Modelo / descrição' },
+      { k: 'km', l: 'Quilometragem', t: 'number', def: 0 },
+      { k: 'status', l: 'Status', t: 'select', opts: ['disponivel', 'em_uso', 'manutencao'], def: 'disponivel' },
+      { k: 'revisao', l: 'Próxima revisão', t: 'date' },
+      { k: 'obs', l: 'Observações', t: 'textarea' }
+    ],
+    mostrar: ['placa', 'modelo', 'km', 'status', 'revisao'],
+    ordem: 'placa'
+  },
+  ferramentas: {
+    tabela: 'ferramentas', titulo: 'Ferramentas', donoWrite: true,
+    cols: [
+      { k: 'nome', l: 'Ferramenta', req: true },
+      { k: 'codigo', l: 'Código / patrimônio' },
+      { k: 'status', l: 'Status', t: 'select', opts: ['disponivel', 'em_uso', 'manutencao', 'perdida'], def: 'disponivel' },
+      { k: 'responsavel', l: 'Responsável' },
+      { k: 'obs', l: 'Observações', t: 'textarea' }
+    ],
+    mostrar: ['nome', 'codigo', 'status', 'responsavel'],
+    ordem: 'nome'
+  },
+  cronograma: {
+    tabela: 'cronograma', titulo: 'Cronograma', donoWrite: false,
+    cols: [
+      { k: 'titulo', l: 'Tarefa', req: true },
+      { k: 'data', l: 'Data', t: 'date', req: true },
+      { k: 'hora', l: 'Hora', t: 'time' },
+      { k: 'responsavel', l: 'Responsável' },
+      { k: 'status', l: 'Status', t: 'select', opts: ['pendente', 'em_curso', 'concluido'], def: 'pendente' },
+      { k: 'obs', l: 'Observações', t: 'textarea' }
+    ],
+    mostrar: ['data', 'hora', 'titulo', 'responsavel', 'status'],
+    ordem: 'data'
+  },
+  resultados: {
+    tabela: 'resultados', titulo: 'Resultados', donoWrite: true,
+    cols: [
+      { k: 'periodo', l: 'Período (AAAA-MM)', req: true, def: () => mesAtual() },
+      { k: 'faturamento', l: 'Faturamento (R$)', t: 'money', def: 0 },
+      { k: 'custos', l: 'Custos (R$)', t: 'money', def: 0 },
+      { k: 'servicos', l: 'Serviços feitos', t: 'number', def: 0 },
+      { k: 'leads', l: 'Leads / contatos', t: 'number', def: 0 },
+      { k: 'obs', l: 'Observações', t: 'textarea' }
+    ],
+    mostrar: ['periodo', 'faturamento', 'custos', 'servicos', 'leads'],
+    formato: { faturamento: brl, custos: brl },
+    especial: 'resultados',
+    ordem: 'periodo'
+  }
+};
+
+/* ================= render genérico ================= */
+function fmtCelula(mod, c, row) {
+  const v = row[c.k];
+  if (c.t === 'check') return v ? '✅' : '—';
+  if (c.t === 'date') return dataBR(v);
+  if (c.t === 'select') return `<span class="pill p-${esc(v)}">${esc(String(v || '—').replace('_', ' '))}</span>`;
+  if (mod.formato && mod.formato[c.k]) return mod.formato[c.k](v);
+  if (v === null || v === undefined || v === '') return '—';
+  return esc(v);
+}
+
+async function viewGenerico(id) {
+  const mod = MODULOS[id];
+  if (!mod) { $('#view').innerHTML = '<div class="vazio">Módulo não encontrado.</div>'; return; }
+  const podeEscrever = eDono();
+  const { data, error } = await supabase.from(mod.tabela).select('*').order(mod.ordem || 'criado_em', { ascending: (mod.ordem || 'criado_em') !== 'criado_em' });
+  if (error) throw new Error(error.message);
+  let rows = data || [];
+  const buscas = mod.mostrar.map((k) => {
+    const c = mod.cols.find((x) => x.k === k);
+    return c ? c.l : k;
+  });
+
+  let extra = '';
+  if (mod.especial === 'metas') extra = metasTopo(rows);
+  if (mod.especial === 'resultados') extra = resultadosCharte(rows);
+
+  const html = `
+    <div class="toolbar">
+      <h2>${esc(mod.titulo)} <span style="color:var(--muted);font-weight:600">(${rows.length})</span></h2>
+      <input class="busca" id="gBusca" placeholder="Filtrar…">
+      ${podeEscrever ? '<button class="btn btn-pri" type="button" id="gNovo">＋ Novo</button>' : ''}
+    </div>
+    ${extra}
+    <div style="overflow:auto">
+    <table class="tabela" id="gTabela">
+      <thead><tr>${mod.mostrar.map((k, i) => `<th>${esc(buscas[i])}</th>`).join('')}<th></th></tr></thead>
+      <tbody>
+        ${rows.map((r) => `<tr data-id="${r.id}" data-busca="${esc(mod.mostrar.map((k) => String(r[k] ?? '')).join(' ').toLowerCase())}">
+          ${mod.mostrar.map((k) => {
+            const c = mod.cols.find((x) => x.k === k) || { k };
+            return `<td>${fmtCelula(mod, c, r)}</td>`;
+          }).join('')}
+          <td class="acoes">
+            ${podeEscrever ? `<button class="btn btn-sec btn-sm" type="button" data-ed="${r.id}">Editar</button>
+            <button class="btn btn-red btn-sm" type="button" data-del="${r.id}">Excluir</button>` : ''}
+          </td></tr>`).join('')}
+      </tbody>
+    </table>
+    </div>
+    ${rows.length === 0 ? '<div class="vazio" style="margin-top:14px">Nada por aqui ainda. Clique em “＋ Novo” para cadastrar.</div>' : ''}
+  `;
+  $('#view').innerHTML = html;
+
+  $('#gBusca').oninput = (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#gTabela tbody tr').forEach((tr) => { tr.hidden = q && !tr.dataset.busca.includes(q); });
+  };
+  if (podeEscrever) {
+    $('#gNovo').onclick = () => formGenerico(mod, null);
+    document.querySelectorAll('[data-ed]').forEach((b) => { b.onclick = () => formGenerico(mod, rows.find((r) => r.id === b.dataset.ed)); });
+    document.querySelectorAll('[data-del]').forEach((b) => {
+      b.onclick = async () => {
+        if (!confirm('Excluir este registro?')) return;
+        const { error: e } = await supabase.from(mod.tabela).delete().eq('id', b.dataset.del);
+        if (e) toast('Erro: ' + e.message, true); else { toast('Excluído.'); abre(id); }
+      };
+    });
+  }
+}
+
+function metasTopo(rows) {
+  const alvo = rows.filter((m) => m.periodo === mesAtual());
+  if (!alvo.length) return '';
+  return '<div class="cards">' + alvo.map((m) => {
+    const pct = m.alvo > 0 ? Math.min(100, Math.round((m.atual / m.alvo) * 100)) : 0;
+    const val = m.unidade === 'R$' ? `${brl(m.atual)} de ${brl(m.alvo)}` : `${m.atual} de ${m.alvo} ${m.unidade}`;
+    return `<div class="card"><div class="k">${esc(m.titulo)}</div><div class="v">${pct}%</div><div class="s">${esc(val)}</div><div class="barra"><i style="width:${pct}%"></i></div></div>`;
+  }).join('') + '</div>';
+}
+
+function resultadosCharte(rows) {
+  const ult = rows.slice().sort((a, b) => String(b.periodo).localeCompare(String(a.periodo))).slice(0, 6).reverse();
+  if (!ult.length) return '';
+  const max = Math.max(...ult.map((r) => Number(r.faturamento) || 0), 1);
+  const w = 100 / ult.length;
+  const bars = ult.map((r, i) => {
+    const h = ((Number(r.faturamento) || 0) / max) * 150;
+    const hc = ((Number(r.custos) || 0) / max) * 150;
+    const x = i * w;
+    return `<rect x="${x + w * 0.15}" y="${160 - h}" width="${w * 0.32}" height="${h}" rx="4" fill="#2563eb"/><rect x="${x + w * 0.52}" y="${160 - hc}" width="${w * 0.32}" height="${hc}" rx="4" fill="#f87171"/><text x="${x + w / 2}" y="176" text-anchor="middle" font-size="10" fill="#5b6b86">${esc(r.periodo.slice(5))}/${esc(r.periodo.slice(2, 4))}</text>`;
+  }).join('');
+  const lucros = ult.map((r) => `<div class="card"><div class="k">${esc(r.periodo)}</div><div class="v" style="font-size:18px">${brl((Number(r.faturamento) || 0) - (Number(r.custos) || 0))}</div><div class="s">lucro · ${r.servicos} serviços</div></div>`).join('');
+  return `<div class="chart"><h3>Últimos meses — <span style="color:#2563eb">■</span> faturamento &nbsp; <span style="color:#f87171">■</span> custos</h3>
+    <svg viewBox="0 0 100 185" preserveAspectRatio="none">${bars}</svg></div>
+    <div class="cards">${lucros}</div>`;
+}
+
+function formGenerico(mod, row) {
+  const campos = mod.cols.map((c) => {
+    const v = row ? row[c.k] : (typeof c.def === 'function' ? c.def() : (c.def ?? ''));
+    const id = 'f_' + c.k;
+    let inp;
+    if (c.t === 'textarea') inp = `<textarea id="${id}">${esc(v ?? '')}</textarea>`;
+    else if (c.t === 'select') inp = `<select id="${id}">${(c.opts || []).map((o) => `<option value="${esc(o)}" ${v === o ? 'selected' : ''}>${esc(String(o).replace('_', ' '))}</option>`).join('')}</select>`;
+    else if (c.t === 'check') inp = `<label class="checkline"><input type="checkbox" id="${id}" ${v ? 'checked' : ''}> Sim</label>`;
+    else if (c.t === 'date') inp = `<input type="date" id="${id}" value="${esc(v ?? '')}">`;
+    else if (c.t === 'time') inp = `<input type="time" id="${id}" value="${esc(v ?? '')}">`;
+    else if (c.t === 'number' || c.t === 'money') inp = `<input type="number" step="${c.t === 'money' ? '0.01' : '1'}" id="${id}" value="${esc(v ?? '')}">`;
+    else inp = `<input type="text" id="${id}" value="${esc(v ?? '')}">`;
+    return `<div class="campo"><label for="${id}">${esc(c.l)}${c.req ? ' *' : ''}</label>${inp}</div>`;
+  }).join('');
+  abreModal((row ? 'Editar ' : 'Novo ') + mod.titulo.toLowerCase().replace(/s$/, ''), campos, async () => {
+    const obj = {};
+    for (const c of mod.cols) {
+      const el = $('#f_' + c.k);
+      if (c.t === 'check') obj[c.k] = el.checked;
+      else if (c.t === 'number' || c.t === 'money') obj[c.k] = el.value === '' ? null : Number(el.value);
+      else obj[c.k] = el.value === '' ? null : el.value;
+    }
+    for (const c of mod.cols) {
+      if (c.req && (obj[c.k] === null || obj[c.k] === '')) { toast('Preencha: ' + c.l, true); return; }
+    }
+    let res;
+    if (row) res = await supabase.from(mod.tabela).update(obj).eq('id', row.id);
+    else res = await supabase.from(mod.tabela).insert(Object.assign({ empresa_id: EMPRESA_ID }, obj));
+    if (res.error) { toast('Erro: ' + res.error.message, true); return; }
+    fechaModal();
+    toast('Salvo!');
+    abre(idFromTitulo(mod));
+  });
+}
+function idFromTitulo(mod) { return Object.keys(MODULOS).find((k) => MODULOS[k] === mod); }
+
+/* ================= painel ================= */
+async function viewPainel() {
+  const [ag, met, res, cad, est, gui] = await Promise.all([
+    supabase.from('agendamentos').select('*').eq('empresa_id', EMPRESA_ID),
+    supabase.from('metas').select('*').eq('empresa_id', EMPRESA_ID),
+    supabase.from('resultados').select('*').eq('empresa_id', EMPRESA_ID),
+    supabase.from('cadastros').select('*').eq('status', 'pendente'),
+    supabase.from('estoque').select('*').eq('empresa_id', EMPRESA_ID),
+    supabase.from('guilda').select('*, funcionarios(nome)').eq('empresa_id', EMPRESA_ID)
+  ]);
+  const ags = ag.data || [];
+  const hojeN = ags.filter((a) => a.data === hoje() && a.status !== 'cancelado').length;
+  const pend = ags.filter((a) => a.status === 'pendente').length;
+  const m = (met.data || []).find((x) => x.periodo === mesAtual());
+  const r = (res.data || []).find((x) => x.periodo === mesAtual());
+  const pendCad = (cad.data || []).length;
+  const critico = (est.data || []).filter((i) => Number(i.quantidade) <= Number(i.minimo) && Number(i.minimo) > 0).length;
+  const guilda = (gui.data || []);
+  const soma = {};
+  guilda.forEach((g) => { const n = g.funcionarios?.nome || '—'; soma[n] = (soma[n] || 0) + g.pontos; });
+  const lider = Object.entries(soma).sort((a, b) => b[1] - a[1])[0];
+
+  const pctMeta = m && m.alvo > 0 ? Math.min(100, Math.round((m.atual / m.alvo) * 100)) : null;
+  const lucro = r ? (Number(r.faturamento) || 0) - (Number(r.custos) || 0) : null;
+
+  $('#view').innerHTML = `
+    <div class="cards">
+      <div class="card"><div class="k">Agendamentos hoje</div><div class="v">${hojeN}</div><div class="s">${pend} pendente(s) no total</div></div>
+      <div class="card"><div class="k">Meta do mês</div><div class="v">${pctMeta === null ? '—' : pctMeta + '%'}</div><div class="s">${m ? esc(m.titulo) : 'sem meta definida'}</div>${pctMeta !== null ? `<div class="barra"><i style="width:${pctMeta}%"></i></div>` : ''}</div>
+      <div class="card"><div class="k">Resultado de ${mesAtual()}</div><div class="v" style="font-size:20px">${r ? brl(lucro) : '—'}</div><div class="s">${r ? 'fat. ' + brl(r.faturamento) + ' · custos ' + brl(r.custos) : 'sem lançamento'}</div></div>
+      <div class="card"><div class="k">Líder da guilda</div><div class="v" style="font-size:20px">${lider ? esc(lider[0]) : '—'}</div><div class="s">${lider ? lider[1] + ' pontos' : 'sem pontuações'}</div></div>
+      <div class="card"><div class="k">Acessos pendentes</div><div class="v">${pendCad}</div><div class="s">${pendCad ? 'aprovar no módulo Funcionários' : 'tudo em dia'}</div></div>
+      <div class="card"><div class="k">Estoque crítico</div><div class="v">${critico}</div><div class="s">itens no mínimo ou abaixo</div></div>
+    </div>
+    <div class="toolbar"><h2>Acesso rápido</h2></div>
+    <div class="cards">
+      ${MODULOS_MENU.filter((x) => x.id !== 'painel').map((x) => `<button class="card" style="text-align:left;border:1px solid var(--line);cursor:pointer" data-ir="${x.id}"><div class="k">${x.ic} Abrir</div><div class="v" style="font-size:16px">${esc(x.nome)}</div></button>`).join('')}
+    </div>`;
+  document.querySelectorAll('[data-ir]').forEach((b) => { b.onclick = () => abre(b.dataset.ir); });
+}
+
+/* ================= funcionários + acessos ================= */
+async function viewFuncionarios() {
+  await viewGenerico('funcionarios');
+  if (!eDono()) return;
+  const { data: cads } = await supabase.from('cadastros').select('*').eq('status', 'pendente').order('criado_em');
+  const pend = cads || [];
+  const box = document.createElement('div');
+  box.style.marginTop = '22px';
+  box.innerHTML = `<div class="toolbar"><h2>Acessos pedindo liberação (${pend.length})</h2></div>` +
+    (pend.length ? `<table class="tabela"><thead><tr><th>Nome</th><th>E-mail</th><th>Pedido em</th><th></th></tr></thead><tbody>
+      ${pend.map((c) => `<tr><td><b>${esc(c.nome || '—')}</b></td><td>${esc(c.email || '—')}</td><td>${new Date(c.criado_em).toLocaleDateString('pt-BR')}</td>
+      <td class="acoes"><button class="btn btn-pri btn-sm" data-ap="${c.user_id}">Aprovar</button><button class="btn btn-red btn-sm" data-rc="${c.user_id}">Recusar</button></td></tr>`).join('')}
+    </tbody></table>` : '<div class="vazio">Nenhum acesso aguardando.</div>');
+  $('#view').appendChild(box);
+  box.querySelectorAll('[data-ap]').forEach((b) => {
+    b.onclick = async () => {
+      const { error } = await supabase.rpc('aprovar_acesso', { p_user: b.dataset.ap });
+      if (error) toast('Erro: ' + error.message, true); else { toast('Acesso aprovado!'); viewFuncionarios(); }
+    };
+  });
+  box.querySelectorAll('[data-rc]').forEach((b) => {
+    b.onclick = async () => {
+      const { error } = await supabase.rpc('recusar_acesso', { p_user: b.dataset.rc });
+      if (error) toast('Erro: ' + error.message, true); else { toast('Acesso recusado.'); viewFuncionarios(); }
+    };
+  });
+}
+
+/* ================= agendamentos ================= */
+async function viewAgendamentos() {
+  await viewGenerico('agendamentos');
+  if (!eDono()) return;
+  const avancar = async (row) => {
+    const fluxo = { pendente: 'confirmado', confirmado: 'concluido' };
+    const novo = fluxo[row.status];
+    if (!novo) return;
+    const { error } = await supabase.from('agendamentos').update({ status: novo }).eq('id', row.id);
+    if (error) toast('Erro: ' + error.message, true); else { toast('Status → ' + novo); viewAgendamentos(); }
+  };
+  /* botões de status rápido */
+  document.querySelectorAll('#gTabela tbody tr').forEach((tr) => {
+    const id = tr.dataset.id;
+    const td = tr.querySelector('td.acoes');
+    if (!td) return;
+    const b = document.createElement('button');
+    b.className = 'btn btn-sec btn-sm';
+    b.type = 'button';
+    b.textContent = 'Avançar status';
+    b.onclick = async () => {
+      const { data: row } = await supabase.from('agendamentos').select('*').eq('id', id).single();
+      if (row) avancar(row);
+    };
+    td.prepend(b);
+  });
+}
+
+/* ================= guilda ================= */
+function nivelDe(p) {
+  if (p >= 600) return { n: 'Diamante', c: 'nv-diamante', e: '💎' };
+  if (p >= 300) return { n: 'Platina', c: 'nv-platina', e: '🔷' };
+  if (p >= 150) return { n: 'Ouro', c: 'nv-ouro', e: '🥇' };
+  if (p >= 50) return { n: 'Prata', c: 'nv-prata', e: '🥈' };
+  return { n: 'Bronze', c: 'nv-bronze', e: '🥉' };
+}
+async function viewGuilda() {
+  const [f, g] = await Promise.all([
+    supabase.from('funcionarios').select('*').eq('empresa_id', EMPRESA_ID),
+    supabase.from('guilda').select('*, funcionarios(nome, cargo)').eq('empresa_id', EMPRESA_ID).order('criado_em', { ascending: false })
+  ]);
+  const funcs = f.data || [];
+  const movs = g.data || [];
+  const soma = {};
+  movs.forEach((m) => { soma[m.funcionario_id] = (soma[m.funcionario_id] || 0) + m.pontos; });
+  const ranking = funcs.map((fn) => ({ fn, pts: soma[fn.id] || 0 })).sort((a, b) => b.pts - a.pts);
+  const medal = ['🥇', '🥈', '🥉'];
+  const hist = movs.slice(0, 12);
+
+  $('#view').innerHTML = `
+    <div class="toolbar">
+      <h2>Classificação — guilda THM</h2>
+      ${eDono() ? '<button class="btn btn-pri" type="button" id="gPontos">＋ Adicionar pontos</button>' : ''}
+    </div>
+    <div class="rank">
+      ${ranking.length ? ranking.map((r, i) => {
+        const nv = nivelDe(r.pts);
+        return `<div class="rk ${i < 3 ? 'top' : ''}">
+          <div class="pos">${medal[i] || '#' + (i + 1)}</div>
+          <div class="quem"><b>${esc(r.fn.nome)}</b><span>${esc(r.fn.cargo || 'equipe')} · ${esc(r.fn.status || 'ativo')}</span></div>
+          <div class="pts"><b>${r.pts}</b><span class="${nv.c}">${nv.e} ${nv.n}</span></div>
+        </div>`;
+      }).join('') : '<div class="vazio">Cadastre os funcionários no módulo Funcionários para montar a classificação.</div>'}
+    </div>
+    <div class="movs" style="margin-top:18px">
+      <h4>Últimas pontuações</h4>
+      ${hist.length ? hist.map((m) => `<div class="m"><b class="${m.pontos >= 0 ? 'm-entrada' : 'm-saida'}">${m.pontos >= 0 ? '+' : ''}${m.pontos}</b><span>${esc(m.funcionarios?.nome || '—')} — ${esc(m.motivo || 'sem motivo')} · ${new Date(m.criado_em).toLocaleDateString('PT-br')}</span>${eDono() ? `<button class="btn btn-sec btn-sm" data-rmg="${m.id}" style="margin-left:auto">remover</button>` : ''}</div>`).join('') : '<div class="m">Nenhuma pontuação ainda.</div>'}
+    </div>`;
+
+  document.querySelectorAll('[data-rmg]').forEach((b) => {
+    b.onclick = async () => {
+      if (!confirm('Remover esta pontuação?')) return;
+      const { error } = await supabase.from('guilda').delete().eq('id', b.dataset.rmg);
+      if (error) toast('Erro: ' + error.message, true); else viewGuilda();
+    };
+  });
+  const btnP = $('#gPontos');
+  if (btnP) {
+    btnP.onclick = () => {
+      if (!ranking.length) { toast('Cadastre funcionários primeiro.', true); return; }
+      abreModal('Adicionar pontos', `
+        <div class="campo"><label for="ptFunc">Funcionário</label><select id="ptFunc">${ranking.map((r) => `<option value="${r.fn.id}">${esc(r.fn.nome)}</option>`).join('')}</select></div>
+        <div class="campo"><label for="ptQtd">Pontos</label><input type="number" id="ptQtd" value="10"></div>
+        <div class="campo"><label for="ptMot">Motivo</label><input type="text" id="ptMot" placeholder="Serviço concluído, meta atingida…"></div>`,
+        async () => {
+          const qtd = Number($('#ptQtd').value);
+          if (!qtd) { toast('Informe os pontos.', true); return; }
+          const { error } = await supabase.from('guilda').insert({ empresa_id: EMPRESA_ID, funcionario_id: $('#ptFunc').value, pontos: qtd, motivo: $('#ptMot').value || null });
+          if (error) { toast('Erro: ' + error.message, true); return; }
+          fechaModal(); toast('Pontos adicionados!'); viewGuilda();
+        }, 'Adicionar');
+    };
+  }
+}
+
+/* ================= planilhas ================= */
+async function viewPlanilhas() {
+  const { data, error } = await supabase.from('planilhas').select('*').eq('empresa_id', EMPRESA_ID).order('nome');
+  if (error) throw new Error(error.message);
+  const lista = data || [];
+  $('#view').innerHTML = `
+    <div class="toolbar"><h2>Planilhas (${lista.length})</h2><button class="btn btn-pri" type="button" id="plNova">＋ Nova planilha</button></div>
+    <div class="cards">
+      ${lista.map((p) => `<div class="card" style="cursor:pointer" data-abr="${p.id}">
+        <div class="k">📋 Planilha</div>
+        <div class="v" style="font-size:18px">${esc(p.nome)}</div>
+        <div class="s">${(p.linhas || []).length} linha(s) · atualizada ${new Date(p.atualizado_em).toLocaleDateString('PT-br')}</div>
+        <div style="margin-top:10px;display:flex;gap:8px"><button class="btn btn-pri btn-sm" data-abr="${p.id}">Abrir</button>${eDono() ? `<button class="btn btn-red btn-sm" data-del="${p.id}">Excluir</button>` : ''}</div>
+      </div>`).join('') || '<div class="vazio">Nenhuma planilha. Crie a primeira para controlar qualquer coisa (preços internos, fornecedores, checklist…).</div>'}
+    </div>`;
+  $('#plNova').onclick = () => {
+    abreModal('Nova planilha', `
+      <div class="campo"><label for="plNome">Nome</label><input type="text" id="plNome" placeholder="Ex.: Fornecedores, Checklist de instalação…"></div>
+      <div class="campo"><label for="plCols">Colunas (separadas por vírgula)</label><input type="text" id="plCols" value="Data, Descrição, Valor, Observação"></div>`,
+      async () => {
+        const nome = $('#plNome').value.trim();
+        if (!nome) { toast('Dê um nome.', true); return; }
+        const labels = $('#plCols').value.split(',').map((s) => s.trim()).filter(Boolean);
+        const colunas = (labels.length ? labels : ['Coluna1']).map((l, i) => ({ k: 'c' + (i + 1), l }));
+        const { error: e } = await supabase.from('planilhas').insert({ empresa_id: EMPRESA_ID, nome, colunas, linhas: [colunas.reduce((o, c) => (o[c.k] = '', o), {})] });
+        if (e) { toast('Erro: ' + e.message, true); return; }
+        fechaModal(); toast('Planilha criada!'); viewPlanilhas();
+      }, 'Criar');
+  };
+  document.querySelectorAll('[data-abr]').forEach((b) => { b.onclick = (ev) => { ev.stopPropagation(); abrePlanilha(lista.find((p) => p.id === b.dataset.abr)); }; });
+  document.querySelectorAll('[data-del]').forEach((b) => {
+    b.onclick = async (ev) => {
+      ev.stopPropagation();
+      if (!confirm('Excluir a planilha inteira?')) return;
+      const { error: e } = await supabase.from('planilhas').delete().eq('id', b.dataset.del);
+      if (e) toast('Erro: ' + e.message, true); else viewPlanilhas();
+    };
+  });
+}
+
+function abrePlanilha(p) {
+  if (!p) return;
+  $('#tituloView').textContent = 'Planilha · ' + p.nome;
+  let colunas = Array.isArray(p.colunas) ? JSON.parse(JSON.stringify(p.colunas)) : [];
+  let linhas = Array.isArray(p.linhas) ? JSON.parse(JSON.stringify(p.linhas)) : [];
+  if (!colunas.length) colunas = [{ k: 'c1', l: 'Coluna 1' }];
+
+  const pinta = () => {
+    $('#view').innerHTML = `
+      <div class="toolbar">
+        <h2>📋 ${esc(p.nome)}</h2>
+        <button class="btn btn-sec" type="button" id="plVoltar">← Voltar</button>
+        <button class="btn btn-sec" type="button" id="plCol">＋ Coluna</button>
+        <button class="btn btn-sec" type="button" id="plLin">＋ Linha</button>
+        <button class="btn btn-sec" type="button" id="plCsv">⬇ CSV</button>
+        <button class="btn btn-sec" type="button" id="plImp">⬆ Importar CSV</button>
+        <button class="btn btn-pri" type="button" id="plSave">Salvar</button>
+        <input type="file" id="plFile" accept=".csv,text/csv" hidden>
+      </div>
+      <div class="grid-plan">
+        <table class="pln">
+          <thead><tr>${colunas.map((c, i) => `<th><input value="${esc(c.l)}" data-cl="${i}"></th>`).join('')}<th class="x"></th></tr></thead>
+          <tbody>
+            ${linhas.map((linha, li) => `<tr>${colunas.map((c) => `<td><input value="${esc(linha[c.k] ?? '')}" data-r="${li}" data-c="${esc(c.k)}"></td>`).join('')}<td class="x"><button data-rm="${li}">×</button></td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px;font-size:13px;color:var(--muted)">Digite direto nas células e clique em Salvar. “CSV” baixa uma cópia para Excel/Google Planilhas.</p>`;
+
+    $('#plVoltar').onclick = () => viewPlanilhas();
+    $('#plCol').onclick = () => { colunas.push({ k: 'c' + Date.now().toString(36), l: 'Coluna ' + (colunas.length + 1) }); pinta(); };
+    $('#plLin').onclick = () => { linhas.push({}); pinta(); };
+    $('#view').querySelectorAll('[data-rm]').forEach((b) => { b.onclick = () => { linhas.splice(Number(b.dataset.rm), 1); pinta(); }; });
+    $('#view').querySelectorAll('input[data-cl]').forEach((inp) => { inp.onchange = () => { colunas[Number(inp.dataset.cl)].l = inp.value; }; });
+    $('#view').querySelectorAll('input[data-r]').forEach((inp) => {
+      inp.onchange = () => { const li = Number(inp.dataset.r); if (!linhas[li]) linhas[li] = {}; linhas[li][inp.dataset.c] = inp.value; };
+    });
+    $('#plSave').onclick = async () => {
+      const { error } = await supabase.from('planilhas').update({ colunas, linhas, atualizado_em: new Date().toISOString() }).eq('id', p.id);
+      if (error) toast('Erro: ' + error.message, true); else toast('Planilha salva!');
+    };
+    $('#plCsv').onclick = () => {
+      const q = (s) => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+      const csv = [colunas.map((c) => q(c.l)).join(';'), ...linhas.map((l) => colunas.map((c) => q(l[c.k] ?? '')).join(';'))].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = p.nome.replace(/[^\wÀ-ÿ -]/g, '') + '.csv';
+      a.click();
+    };
+    $('#plImp').onclick = () => $('#plFile').click();
+    $('#plFile').onchange = (ev) => {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const fr = new FileReader();
+      fr.onload = () => {
+        try {
+          const linhasTxt = String(fr.result).replace(/^\ufeff/, '').split(/\r?\n/).filter((l) => l.trim());
+          if (linhasTxt.length < 2) { toast('CSV sem dados.', true); return; }
+          const sep = linhasTxt[0].includes(';') ? ';' : ',';
+          const parse = (l) => { const out = []; let cur = '', asp = false; for (const ch of l) { if (ch === '"') asp = !asp; else if (ch === sep && !asp) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
+          const cab = parse(linhasTxt[0]).map((s) => s.trim());
+          colunas = cab.map((l, i) => ({ k: 'c' + (i + 1), l: l || 'Coluna ' + (i + 1) }));
+          linhas = linhasTxt.slice(1).map((lt) => { const vals = parse(lt); const o = {}; colunas.forEach((c, i) => { o[c.k] = (vals[i] || '').trim(); }); return o; });
+          pinta();
+          toast('Importado! Clique em Salvar para confirmar.');
+        } catch (e) { toast('Não consegui ler o CSV.', true); }
+      };
+      fr.readAsText(f, 'utf-8');
+    };
+  };
+  pinta();
+}
+
+/* ================= depósitos ================= */
+let depSel = null;
+async function viewDepositos() {
+  const { data: deps, error } = await supabase.from('depositos').select('*').eq('empresa_id', EMPRESA_ID).order('nome');
+  if (error) throw new Error(error.message);
+  const lista = deps || [];
+  if (depSel && !lista.find((d) => d.id === depSel)) depSel = null;
+  if (!depSel && lista.length) depSel = lista[0].id;
+
+  $('#view').innerHTML = `
+    <div class="toolbar"><h2>Depósitos</h2>${eDono() ? '<button class="btn btn-pri" type="button" id="depNovo">＋ Novo depósito</button>' : ''}</div>
+    <div class="dep-wrap">
+      <div>
+        ${lista.map((d) => `<div class="dep-item ${d.id === depSel ? 'on' : ''}" data-dep="${d.id}">${esc(d.nome)}<span>${esc(d.endereco || 'sem endereço')}</span></div>`).join('') || '<div class="vazio">Nenhum depósito ainda.</div>'}
+      </div>
+      <div id="depDetalhe"></div>
+    </div>`;
+
+  $('#depNovo') && ($('#depNovo').onclick = () => {
+    abreModal('Novo depósito', `
+      <div class="campo"><label for="dpNome">Nome</label><input type="text" id="dpNome" placeholder="Depósito central, van…"></div>
+      <div class="campo"><label for="dpEnd">Endereço</label><input type="text" id="dpEnd"></div>`,
+      async () => {
+        const nome = $('#dpNome').value.trim();
+        if (!nome) { toast('Dê um nome.', true); return; }
+        const { error: e } = await supabase.from('depositos').insert({ empresa_id: EMPRESA_ID, nome, endereco: $('#dpEnd').value || null });
+        if (e) { toast('Erro: ' + e.message, true); return; }
+        fechaModal(); toast('Depósito criado!'); viewDepositos();
+      }, 'Criar');
+  });
+  document.querySelectorAll('[data-dep]').forEach((el) => { el.onclick = () => { depSel = el.dataset.dep; viewDepositos(); }; });
+  pintaDepDetalhe();
+}
+
+async function pintaDepDetalhe() {
+  const alvo = $('#depDetalhe');
+  if (!alvo) return;
+  if (!depSel) { alvo.innerHTML = '<div class="vazio">Selecione ou crie um depósito.</div>'; return; }
+  const [itens, movs, dep] = await Promise.all([
+    supabase.from('estoque').select('*').eq('deposito_id', depSel).order('item'),
+    supabase.from('estoque_mov').select('*').eq('empresa_id', EMPRESA_ID).order('criado_em', { ascending: false }).limit(15),
+    supabase.from('depositos').select('*').eq('id', depSel).maybeSingle()
+  ]);
+  const listaItens = itens.data || [];
+  const hist = (movs.data || []).filter((m) => listaItens.some((i) => i.id === m.item_id));
+  const nomes = {};
+  listaItens.forEach((i) => { nomes[i.id] = i.item; });
+
+  alvo.innerHTML = `
+    <div class="toolbar"><h2>${esc(dep.data?.nome || 'Depósito')}</h2>
+      ${eDono() ? '<button class="btn btn-pri" type="button" id="itNovo">＋ Item</button>' : ''}</div>
+    <div style="overflow:auto">
+    <table class="tabela"><thead><tr><th>Item</th><th>Quantidade</th><th>Mínimo</th><th></th></tr></thead><tbody>
+      ${listaItens.map((i) => {
+        const critico = Number(i.minimo) > 0 && Number(i.quantidade) <= Number(i.minimo);
+        return `<tr><td><b>${esc(i.item)}</b>${critico ? ' <span class="pill p-pendente">crítico</span>' : ''}<br><span style="font-size:12px;color:var(--muted)">${esc(i.obs || '')}</span></td>
+        <td>${i.quantidade} ${esc(i.unidade)}</td><td>${i.minimo}</td>
+        <td class="acoes">${eDono() ? `
+          <button class="btn btn-pri btn-sm" data-ent="${i.id}">Entrada</button>
+          <button class="btn btn-sec btn-sm" data-sai="${i.id}">Saída</button>
+          <button class="btn btn-red btn-sm" data-del="${i.id}">×</button>` : ''}</td></tr>`;
+      }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">Sem itens. Clique em “＋ Item”.</td></tr>'}
+    </tbody></table></div>
+    <div class="movs"><h4>Últimos movimentos</h4>
+      ${hist.length ? hist.map((m) => `<div class="m"><b class="${m.tipo === 'entrada' ? 'm-entrada' : 'm-saida'}">${m.tipo === 'entrada' ? '+' : '−'}${m.quantidade}</b>
+        <span>${esc(nomes[m.item_id] || 'item removido')} · ${esc(m.responsavel || '—')} · ${dataBR(m.data)}${m.obs ? ' · ' + esc(m.obs) : ''}</span></div>`).join('') : '<div class="m">Nenhum movimento.</div>'}
+    </div>`;
+
+  $('#itNovo') && ($('#itNovo').onclick = () => {
+    abreModal('Novo item no estoque', `
+      <div class="campo"><label for="itNome">Item</label><input type="text" id="itNome" placeholder="Tubo de cobre, gás R-32, filtro…"></div>
+      <div class="duo"><div class="campo"><label for="itQtd">Quantidade</label><input type="number" step="0.01" id="itQtd" value="0"></div>
+      <div class="campo"><label for="itUn">Unidade</label><input type="text" id="itUn" value="un" placeholder="un, m, kg, L"></div></div>
+      <div class="campo"><label for="itMin">Estoque mínimo (alerta)</label><input type="number" step="0.01" id="itMin" value="0"></div>
+      <div class="campo"><label for="itObs">Observação</label><input type="text" id="itObs"></div>`,
+      async () => {
+        const item = $('#itNome').value.trim();
+        if (!item) { toast('Dê o nome do item.', true); return; }
+        const { error: e } = await supabase.from('estoque').insert({ empresa_id: EMPRESA_ID, deposito_id: depSel, item, quantidade: Number($('#itQtd').value) || 0, unidade: $('#itUn').value || 'un', minimo: Number($('#itMin').value) || 0, obs: $('#itObs').value || null });
+        if (e) { toast('Erro: ' + e.message, true); return; }
+        fechaModal(); toast('Item adicionado!'); pintaDepDetalhe();
+      }, 'Adicionar');
+  });
+  document.querySelectorAll('[data-del]').forEach((b) => {
+    b.onclick = async () => {
+      if (!confirm('Excluir este item do estoque?')) return;
+      const { error } = await supabase.from('estoque').delete().eq('id', b.dataset.del);
+      if (error) toast('Erro: ' + error.message, true); else pintaDepDetalhe();
+    };
+  });
+  const movModal = (tipo, id) => {
+    abreModal((tipo === 'entrada' ? 'Entrada' : 'Saída') + ' no estoque', `
+      <div class="campo"><label for="mvQtd">Quantidade</label><input type="number" step="0.01" id="mvQtd"></div>
+      <div class="campo"><label for="mvResp">Responsável</label><input type="text" id="mvResp" value="${esc(EU.nome)}"></div>
+      <div class="campo"><label for="mvObs">Observação</label><input type="text" id="mvObs"></div>`,
+      async () => {
+        const qtd = Number($('#mvQtd').value);
+        if (!qtd || qtd <= 0) { toast('Quantidade inválida.', true); return; }
+        const { data: item } = await supabase.from('estoque').select('*').eq('id', id).single();
+        if (!item) { toast('Item não encontrado.', true); return; }
+        const novaQtd = tipo === 'entrada' ? Number(item.quantidade) + qtd : Number(item.quantidade) - qtd;
+        if (novaQtd < 0) { toast('Estoque insuficiente para saída.', true); return; }
+        const { error: e1 } = await supabase.from('estoque_mov').insert({ empresa_id: EMPRESA_ID, item_id: id, tipo, quantidade: qtd, responsavel: $('#mvResp').value || null, obs: $('#mvObs').value || null });
+        if (e1) { toast('Erro: ' + e1.message, true); return; }
+        const { error: e2 } = await supabase.from('estoque').update({ quantidade: novaQtd }).eq('id', id);
+        if (e2) { toast('Erro: ' + e2.message, true); return; }
+        fechaModal(); toast('Movimento registrado!'); pintaDepDetalhe();
+      }, tipo === 'entrada' ? 'Registrar entrada' : 'Registrar saída');
+  };
+  document.querySelectorAll('[data-ent]').forEach((b) => { b.onclick = () => movModal('entrada', b.dataset.ent); });
+  document.querySelectorAll('[data-sai]').forEach((b) => { b.onclick = () => movModal('saida', b.dataset.sai); });
+}
+
+/* ================= chat tempo real ================= */
+let chatCanal = null;
+let chatRender = false;
+async function viewChat() {
+  const { data, error } = await supabase.from('chat_mensagens').select('*').order('criado_em', { ascending: false }).limit(100);
+  if (error) throw new Error(error.message);
+  const msgs = (data || []).reverse();
+
+  $('#view').innerHTML = `
+    <div class="chat-wrap">
+      <div class="chat-topo">
+        <h2>💬 Equipe — tempo real</h2>
+        <button class="btn btn-sec" type="button" id="chAudio">🎤 Áudio</button>
+        <button class="btn btn-pri" type="button" id="chVideo">📹 Vídeo</button>
+      </div>
+      <div class="chat-caixa">
+        <div id="chatLista"></div>
+        <form class="chat-envio" id="chatForm">
+          <label class="icobtn" title="Enviar imagem" style="display:grid;place-items:center;cursor:pointer">📎<input type="file" id="chatImg" accept="image/*" hidden></label>
+          <input type="text" id="chatTxt" placeholder="Mensagem para a equipe…" autocomplete="off">
+          <button class="btn btn-pri" type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>`;
+
+  const lista = $('#chatLista');
+  const pinta = (m) => {
+    const el = document.createElement('div');
+    el.className = 'msg' + (m.autor === EU.id ? ' eu' : '');
+    el.dataset.id = m.id;
+    el.innerHTML = `<div class="aut">${esc(m.autor_nome || 'equipe')}</div>
+      ${m.texto ? esc(m.texto) : ''}
+      ${m.imagem_url ? `<img src="${esc(m.imagem_url)}" alt="imagem da equipe">` : ''}
+      <div class="hr">${new Date(m.criado_em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</div>`;
+    lista.appendChild(el);
+    const img = el.querySelector('img');
+    if (img) img.onclick = () => window.open(m.imagem_url, '_blank');
+  };
+  msgs.forEach(pinta);
+  lista.scrollTop = lista.scrollHeight;
+
+  if (chatCanal) { await supabase.removeChannel(chatCanal); chatCanal = null; }
+  chatCanal = supabase.channel('chat-thm-' + EMPRESA_ID)
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_mensagens' }, (payload) => {
+      const m = payload.new;
+      if (document.querySelector(`#chatLista .msg[data-id="${m.id}"]`)) return;
+      pinta(m);
+      lista.scrollTop = lista.scrollHeight;
+    })
+    .subscribe();
+
+  $('#chatForm').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const txt = $('#chatTxt').value.trim();
+    if (!txt) return;
+    $('#chatTxt').value = '';
+    const { error: e } = await supabase.from('chat_mensagens').insert({ empresa_id: EMPRESA_ID, autor: EU.id, autor_nome: EU.nome, texto: txt });
+    if (e) toast('Erro: ' + e.message, true);
+  };
+  $('#chatImg').onchange = async (ev) => {
+    const f = ev.target.files[0];
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { toast('Máximo5 MB.', true); return; }
+    const caminho = `${EU.id}/${Date.now()}-${f.name.replace(/[^\w.-]/g, '_')}`;
+    const { error: up } = await supabase.storage.from('gestao').upload(caminho, f);
+    if (up) { toast('Falha no envio: ' + up.message, true); return; }
+    const { data: pub } = supabase.storage.from('gestao').getPublicUrl(caminho);
+    const { error: e } = await supabase.from('chat_mensagens').insert({ empresa_id: EMPRESA_ID, autor: EU.id, autor_nome: EU.nome, imagem_url: pub.publicUrl });
+    if (e) toast('Erro: ' + e.message, true);
+    ev.target.value = '';
+  };
+
+  $('#chVideo').onclick = () => iniciaChamada('video');
+  $('#chAudio').onclick = () => iniciaChamada('audio');
+}
+
+/* ================= chamadas (WebRTC) ================= */
+let chamCanal = null;
+let pc = null, meusStreams = null;
+let chamadaAtiva = false, chamando = false;
+let pendente = null;      /* convite recebido, esperando aceitar/recusar */
+let ultimaOferta = null;  /* oferta que chegou antes de aceitar */
+let minhaOferta = null;   /* oferta enviada (reenvio se pedirem) */
+let meuTipo = 'audio';
+
+function garanteCanalChamada() {
+  if (chamCanal) return chamCanal;
+  chamCanal = supabase.channel('chamada-thm-' + EMPRESA_ID)
+    .on('broadcast', { event: 'sinal' }, async ({ payload }) => {
+      if (!payload || payload.de === EU.id) return;
+      try { await trataSinal(payload); } catch (e) { console.warn('sinal', e); }
+    })
+    .subscribe();
+  return chamCanal;
+}
+async function broadcast(payload) {
+  const c = garanteCanalChamada();
+  await c.send({ type: 'broadcast', event: 'sinal', payload: Object.assign({ de: EU.id, deNome: EU.nome }, payload) });
+}
+async function processaOferta(p) {
+  await pc.setRemoteDescription(new RTCSessionDescription(p.sdp));
+  const answer = await pc.createAnswer();
+  await pc.setLocalDescription(answer);
+  await broadcast({ t: 'resposta', sdp: answer });
+  ultimaOferta = null;
+}
+async function trataSinal(p) {
+  if (p.t === 'convite') {
+    if (chamadaAtiva || chamando || pendente) { await broadcast({ t: 'ocupado' }); return; }
+    pendente = p;
+    ultimaOferta = null;
+    $('#convDe').textContent = p.deNome || 'alguém';
+    $('#convTipo').textContent = p.tipo === 'video' ? '📷 vídeo' : '🎤 áudio';
+    $('#convite').hidden = false;
+  } else if (p.t === 'ocupado' && chamando) {
+    chamando = false;
+    toast('A outra pessoa já está em outra chamada.', true);
+    finalizaChamada(false);
+  } else if (p.t === 'recusa' && chamando) {
+    chamando = false;
+    toast('Chamada recusada.', true);
+    finalizaChamada(false);
+  } else if (p.t === 'oferta') {
+    if (chamando) return; /* quem chamou só espera a resposta */
+    if (chamadaAtiva && pc) await processaOferta(p);
+    else ultimaOferta = p; /* chegou antes de eu aceitar */
+  } else if (p.t === 'pedir-oferta' && chamando && minhaOferta) {
+    await broadcast({ t: 'oferta', sdp: minhaOferta, tipo: meuTipo });
+  } else if (p.t === 'resposta' && pc) {
+    await pc.setRemoteDescription(new RTCSessionDescription(p.sdp));
+    chamando = false;
+    chamadaAtiva = true;
+    $('#chamadaInfo').textContent = 'Em conversa ✓';
+  } else if (p.t === 'ice' && pc && p.cand) {
+    try { await pc.addIceCandidate(new RTCIceCandidate(p.cand)); } catch (e) { console.warn(e); }
+  } else if (p.t === 'fim') {
+    const eraPend = !!pendente;
+    finalizaChamada(false);
+    if (eraPend || chamadaAtiva) toast('Chamada encerrada.');
+  }
+}
+async function iniciaChamada(tipo) {
+  if (chamadaAtiva || chamando || pendente) { toast('Já existe uma chamada em andamento.', true); return; }
+  chamando = true;
+  meuTipo = tipo;
+  garanteCanalChamada();
+  try {
+    meusStreams = await navigator.mediaDevices.getUserMedia({ audio: true, video: tipo === 'video' });
+  } catch (e) { chamando = false; toast('Não consegui acessar microfone/câmera: ' + e.message, true); return; }
+  $('#vidLocal').srcObject = meusStreams;
+  $('#chamadaInfo').textContent = 'Chamando a equipe…';
+  $('#chamada').hidden = false;
+  await montaPc();
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  minhaOferta = offer;
+  await broadcast({ t: 'convite', tipo });
+  await broadcast({ t: 'oferta', sdp: offer, tipo });
+}
+async function montaPc() {
+  pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+  if (meusStreams) meusStreams.getTracks().forEach((tr) => pc.addTrack(tr, meusStreams));
+  pc.onicecandidate = (e) => { if (e.candidate) broadcast({ t: 'ice', cand: e.candidate.toJSON() }); };
+  pc.ontrack = (e) => { $('#vidRemoto').srcObject = e.streams[0]; };
+  pc.onconnectionstatechange = () => { if (pc && ['failed'].includes(pc.connectionState)) finalizaChamada(true); };
+}
+async function finalizaChamada(avisa) {
+  const algumAtivo = chamadaAtiva || chamando || !!pendente;
+  if (avisa && algumAtivo) await broadcast({ t: 'fim' });
+  chamadaAtiva = false; chamando = false; pendente = null; ultimaOferta = null; minhaOferta = null;
+  $('#convite').hidden = true;
+  $('#chamada').hidden = true;
+  $('#vidRemoto').srcObject = null;
+  $('#vidLocal').srcObject = null;
+  $('#btnMudo').textContent = '🎤 Mudo';
+  $('#btnCam').textContent = '📷 Câmera';
+  if (meusStreams) { meusStreams.getTracks().forEach((t) => t.stop()); meusStreams = null; }
+  if (pc) { try { pc.close(); } catch (e) {} pc = null; }
+}
+$('#btnAceitar').onclick = async () => {
+  const p = pendente;
+  pendente = null;
+  $('#convite').hidden = true;
+  if (!p) return;
+  try {
+    meusStreams = await navigator.mediaDevices.getUserMedia({ audio: true, video: p.tipo === 'video' });
+  } catch (e) { toast('Microfone/câmera bloqueado.', true); await broadcast({ t: 'recusa' }); return; }
+  chamadaAtiva = true;
+  $('#vidLocal').srcObject = meusStreams;
+  $('#chamada').hidden = false;
+  $('#chamadaInfo').textContent = 'Em conversa com ' + (p.deNome || 'a equipe');
+  await montaPc();
+  if (ultimaOferta) await processaOferta(ultimaOferta);
+  else await broadcast({ t: 'pedir-oferta' });
+};
+$('#btnRecusar').onclick = async () => { pendente = null; $('#convite').hidden = true; await broadcast({ t: 'recusa' }); };
+$('#btnFimChamada').onclick = () => finalizaChamada(true);
+$('#btnMudo').onclick = () => {
+  if (!meusStreams) return;
+  const ligado = meusStreams.getAudioTracks().some((t) => t.enabled);
+  meusStreams.getAudioTracks().forEach((t) => { t.enabled = !ligado; });
+  $('#btnMudo').textContent = ligado ? '🔇 Desmutar' : '🎤 Mudo';
+};
+$('#btnCam').onclick = () => {
+  if (!meusStreams) return;
+  const trs = meusStreams.getVideoTracks();
+  if (!trs.length) { toast('Sem câmera nesta chamada.'); return; }
+  const ligado = trs.some((t) => t.enabled);
+  trs.forEach((t) => { t.enabled = !ligado; });
+  $('#btnCam').textContent = ligado ? '📷 Ligar câmera' : '📷 Câmera';
+};
+
+/* ================= boot ================= */
+iniciar();
+</script>
+</body>
+</html>
