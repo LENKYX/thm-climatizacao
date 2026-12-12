@@ -219,13 +219,6 @@
   .float-wpp{position:fixed;right:20px;bottom:20px;z-index:60;width:52px;height:52px;border-radius:50%;background:rgba(37,211,102,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(37,211,102,.6);transition:transform .2s}
   .float-wpp:hover{transform:scale(1.07)}
 
-  /* Galeria - nosso trabalho */
-  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .galeria a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft);aspect-ratio:4/3}
-  .galeria img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease,filter .45s ease;filter:saturate(1.02)}
-  .galeria a:hover img{transform:scale(1.06)}
-  @media(max-width:960px){.galeria{grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:640px){.galeria{grid-template-columns:repeat(2,1fr);gap:8px}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b1f4b">
@@ -401,6 +394,8 @@
   .bot-btn{position:fixed!important;bottom:116px!important;right:92px!important;background:#fff!important;color:var(--navy)!important;box-shadow:0 14px 28px -12px rgba(0,0,0,.6)!important;border:1.5px solid var(--navy)!important}
   .topo-btn{position:fixed;left:14px;bottom:104px;z-index:58;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--navy);box-shadow:0 8px 20px -10px rgba(11,31,75,.5);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
   .topo-btn.on{opacity:1;pointer-events:auto;transform:none}
+  .bot-btn,.float-wpp,.topo-btn{transition:transform .3s ease,opacity .3s ease}
+  .bot-btn.recuado,.float-wpp.recuado,.topo-btn.recuado{transform:translateY(150px)!important;opacity:0!important;pointer-events:none!important}
   #instalarBox{top:82px!important;bottom:auto!important}
   .bot{bottom:200px!important}
   @media(max-width:640px){.bot{left:8px!important;right:8px!important;bottom:8px!important}}
@@ -422,6 +417,7 @@
   .tr-acoes .btn{flex:1;min-width:180px}
   @media(max-width:640px){.tr-form .row2{grid-template-columns:1fr}.tr-form{padding:18px}}
 </style>
+<style id="unbadge">#nl-badge-frame,#nl-badge,#netlify-badge,.netlify-badge,[data-netlify-badge],[id^="nl-badge"],iframe[src*="netlify.com/badge"],iframe[src*="netlify-badge"],iframe[src*="app.netlify.com/badge"]{display:none!important}</style>
 </head>
 
 <body>
@@ -466,7 +462,7 @@
       <a href="#buscador">Buscador</a>
       <a href="#loja">Loja</a>
       <a href="#processo">Como funciona</a>
-      <a href="#trabalhos">Trabalhos</a>
+      <a href="trabalhos.html">Trabalhos</a>
             <a href="#trabalhe">Trabalhe conosco</a>
       <a href="#faq">Dúvidas</a>
       <a href="#qr">Adesivo QR</a>
@@ -517,6 +513,26 @@
       <h3>Compromisso com você</h3>
       <p>Antes de qualquer serviço, você recebe o diagnóstico e o orçamento detalhado. Se algo não ficar como combinado, a gente resolve.</p>
           </div>
+  </div>
+</section>
+
+<section id="marcas" style="background:var(--navy);color:#fff;padding:20px 0">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:center;text-align:center">
+    <strong style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Marcas que atendemos</strong>
+    <span style="font-weight:800;font-size:15px">Daikin</span>
+    <span style="font-weight:800;font-size:15px">LG</span>
+    <span style="font-weight:800;font-size:15px">Samsung</span>
+    <span style="font-weight:800;font-size:15px">Midea</span>
+    <span style="font-weight:800;font-size:15px">Elgin</span>
+    <span style="font-weight:800;font-size:15px">Consul</span>
+    <span style="font-weight:800;font-size:15px">Fujitsu</span>
+    <span style="font-weight:800;font-size:15px">Springer</span>
+    <span style="font-weight:800;font-size:15px">Electrolux</span>
+    <span style="font-weight:800;font-size:15px">Gree</span>
+    <span style="font-weight:800;font-size:15px">Hisense</span>
+    <span style="font-weight:800;font-size:15px">TCL</span>
+    <span style="font-weight:800;font-size:15px">AUX</span>
+    <span style="font-weight:700;font-size:14px;opacity:.75">e outras</span>
   </div>
 </section>
 
@@ -719,8 +735,6 @@
     </div>
     <div id="bscResultados" class="bsc-grid"></div>
     <div id="bscDetalhe" class="bsc-detalhe" hidden></div>
-    <div id="bscWeb" class="bsc-web" aria-live="polite"></div>
-    <p class="legal">Faixas de preço de mercado são referências de levantamento público (fonte e data em cada item). Não são o preço da THM. O valor final e a disponibilidade são confirmados pelo vendedor.</p>
   </div>
 </section>
 <style>
@@ -756,8 +770,8 @@
     <div class="busca-wrap"><input id="buscaProd" type="search" placeholder="Buscar produto, marca ou modelo..." aria-label="Buscar produto"></div>
     <div class="chipsf" id="filtros"></div>
     <div class="prods" id="produtos"><div class="loja-aviso" style="grid-column:1/-1">Carregando produtos...</div></div>
-    <p class="legal">Os preços são exibidos com o desconto informado pela loja, sobre o preço de referência de cada produto. A instalação é cotada à parte, após a visita técnica. Condições de pagamento, prazo de entrega e garantia do fabricante são informados antes da compra. Consulte disponibilidade pelo WhatsApp.</p>
-    <div class="confianca"><span>Condições, prazo e garantia informados antes da compra</span><span>Atendimento somente em Campo Grande-MS</span><span>Pagamento combinado com a equipe</span></div>
+    <p class="legal">Valores, condições de pagamento, prazo de entrega e garantia do fabricante são informados pela central de vendas antes da compra. A instalação é cotada após a visita técnica. Confirme disponibilidade pelo WhatsApp antes de visitar a loja.</p>
+    <div class="confianca"><span>Condições, prazo e garantia informados antes da compra</span><span>Atendimento somente em Campo Grande-MS</span><span>Pagamento combinado com a equipe</span><span>Garantia do serviço por escrito</span></div>
   </div>
 </section>
 
@@ -772,34 +786,6 @@
       <div class="step"><div class="num">2</div><h3>Visita técnica</h3><p>Avaliamos o local e o aparelho, sem custo.</p></div>
       <div class="step"><div class="num">3</div><h3>Orçamento claro</h3><p>Você recebe o valor detalhado antes de qualquer serviço.</p></div>
       <div class="step"><div class="num">4</div><h3>Execução e entrega</h3><p>Equipe uniformizada, serviço limpo e teste final com você.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="trabalhos">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Nosso trabalho</span>
-      <h2>Instalações e manutenções recentes</h2>
-      <p class="lead">Um pouco do que a equipe THM entrega por dia em Campo Grande. Toque numa foto para ver em tamanho cheio.</p>
-    </div>
-    <div class="galeria">
-      <a href="assets/trabalho/t01.jpg" target="_blank" rel="noopener" aria-label="Ver foto 1 do trabalho da THM"><img src="assets/trabalho/t01.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 1" loading="lazy"></a>
-      <a href="assets/trabalho/t02.jpg" target="_blank" rel="noopener" aria-label="Ver foto 2 do trabalho da THM"><img src="assets/trabalho/t02.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 2" loading="lazy"></a>
-      <a href="assets/trabalho/t03.jpg" target="_blank" rel="noopener" aria-label="Ver foto 3 do trabalho da THM"><img src="assets/trabalho/t03.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 3" loading="lazy"></a>
-      <a href="assets/trabalho/t04.jpg" target="_blank" rel="noopener" aria-label="Ver foto 4 do trabalho da THM"><img src="assets/trabalho/t04.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 4" loading="lazy"></a>
-      <a href="assets/trabalho/t05.jpg" target="_blank" rel="noopener" aria-label="Ver foto 5 do trabalho da THM"><img src="assets/trabalho/t05.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 5" loading="lazy"></a>
-      <a href="assets/trabalho/t06.jpg" target="_blank" rel="noopener" aria-label="Ver foto 6 do trabalho da THM"><img src="assets/trabalho/t06.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 6" loading="lazy"></a>
-      <a href="assets/trabalho/t07.jpg" target="_blank" rel="noopener" aria-label="Ver foto 7 do trabalho da THM"><img src="assets/trabalho/t07.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 7" loading="lazy"></a>
-      <a href="assets/trabalho/t08.jpg" target="_blank" rel="noopener" aria-label="Ver foto 8 do trabalho da THM"><img src="assets/trabalho/t08.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 8" loading="lazy"></a>
-      <a href="assets/trabalho/t09.jpg" target="_blank" rel="noopener" aria-label="Ver foto 9 do trabalho da THM"><img src="assets/trabalho/t09.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 9" loading="lazy"></a>
-      <a href="assets/trabalho/t10.jpg" target="_blank" rel="noopener" aria-label="Ver foto 10 do trabalho da THM"><img src="assets/trabalho/t10.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 10" loading="lazy"></a>
-      <a href="assets/trabalho/t11.jpg" target="_blank" rel="noopener" aria-label="Ver foto 11 do trabalho da THM"><img src="assets/trabalho/t11.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 11" loading="lazy"></a>
-      <a href="assets/trabalho/t12.jpg" target="_blank" rel="noopener" aria-label="Ver foto 12 do trabalho da THM"><img src="assets/trabalho/t12.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 12" loading="lazy"></a>
-      <a href="assets/trabalho/t13.jpg" target="_blank" rel="noopener" aria-label="Ver foto 13 do trabalho da THM"><img src="assets/trabalho/t13.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 13" loading="lazy"></a>
-      <a href="assets/trabalho/t14.jpg" target="_blank" rel="noopener" aria-label="Ver foto 14 do trabalho da THM"><img src="assets/trabalho/t14.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 14" loading="lazy"></a>
-      <a href="assets/trabalho/t15.jpg" target="_blank" rel="noopener" aria-label="Ver foto 15 do trabalho da THM"><img src="assets/trabalho/t15.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 15" loading="lazy"></a>
-      <a href="assets/trabalho/t16.jpg" target="_blank" rel="noopener" aria-label="Ver foto 16 do trabalho da THM"><img src="assets/trabalho/t16.jpg" alt="Trabalho de climatização da THM em Campo Grande - foto 16" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -1070,6 +1056,7 @@
           <li><a href="#servicos">Serviços</a></li>
           <li><a href='laudo-tecnico.html'>Laudo técnico</a></li><li><a href='pmoc.html'>PMOC</a></li><li><a href='art.html'>ART</a></li><li><a href='instalacao.html'>Instalação</a></li><li><a href='manutencao.html'>Manutenção</a></li>
           <li><a href="#processo">Como funciona</a></li>
+          <li><a href="trabalhos.html">Trabalhos</a></li>
           <li><a href="#faq">Dúvidas</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
@@ -1077,6 +1064,7 @@
       <div>
         <strong>Fale conosco</strong>
         <ul>
+          <li><a href="tel:+5567998197380">(67) 99819-7380</a></li>
           <li><a href="mailto:thmclimatizacao@gmail.com">thmclimatizacao@gmail.com</a></li>
         </ul>
       </div>
@@ -1270,23 +1258,15 @@
       return;
     }
     cont.innerHTML = lista.map(p => {
-      const { pct, final } = precoFinal(p, padraoDesconto);
-      const temDesc = Number(pct) > 0;
-      const promo = p.promo_titulo && promoValida(p);
       const titulo = `${escHtml(p.marca)} ${escHtml(p.modelo)}`;
-      const resumo = `Compra: ${p.marca} ${p.modelo} (${p.tipo}${p.btu ? ', ' + p.btu + ' BTU' : ''}) por ${reais(final)}`;
+      const resumo = `Compra: ${p.marca} ${p.modelo} (${p.tipo}${p.btu ? ', ' + p.btu + ' BTU' : ''}) — quero consultar valores com a central de vendas`;
       return `<article class="prod">
         <div class="prod-img">${p.imagem_url ? `<img src="${escHtml(p.imagem_url)}" alt="${titulo}">` : `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`}</div>
         <div class="prod-body">
           <div class="prod-meta">${escHtml(p.tipo)}${p.btu ? ' · ' + Number(p.btu).toLocaleString('pt-BR') + ' BTU' : ''}</div>
           <h3>${titulo}</h3>
           ${p.descricao ? `<p class="desc">${escHtml(p.descricao)}</p>` : ''}
-          ${promo ? `<span class="promo">${escHtml(p.promo_titulo)}${p.promo_ate ? ' · até ' + new Date(p.promo_ate + 'T12:00:00').toLocaleDateString('pt-BR') : ''}</span>` : ''}
-          <div class="price">
-            ${temDesc ? `<div class="old">De ${reais(p.preco_referencia)}</div>` : ''}
-            <div class="now">${reais(final)} <small>à vista</small></div>
-            ${temDesc ? `<div class="prod-foot">${pct}% de desconto</div>` : ''}
-          </div>
+          <div class="price"><div class="now" style="font-size:15px">Consulte a central de vendas</div></div>
           <button class="btn btn-red" data-comprar="${escHtml(p.id)}" data-resumo="${escHtml(resumo)}">Comprar com instalação</button>
         </div>
       </article>`;
@@ -1333,12 +1313,10 @@
     const resumo = `${ambiente}, ${m2} m², ${pessoas} pessoa(s)${sol ? ', sol forte' : ''}${equip ? ', cozinha/equipamentos' : ''}. Estimativa: ${btu.toLocaleString('pt-BR')} BTU`;
     const msg = `Olá! Fiz a estimativa no site: ${resumo}. Quero ajuda para escolher o modelo e agendar a visita.`;
     const cards = faixa.map(p => {
-      const { pct, final } = precoFinal(p, padraoDesconto);
       return `<div style="background:#fff;border:1px solid #e1e7f2;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px">
         <strong>${escHtml(p.marca)} ${escHtml(p.modelo)}</strong>
         <span style="color:#5b6b86;font-size:14px">${escHtml(p.tipo)} · ${Number(p.btu).toLocaleString('pt-BR')} BTU</span>
-        <span style="font-weight:800;font-size:18px">${reais(final)} <small style="font-weight:600;color:#5b6b86">à vista</small></span>
-        ${Number(pct) > 0 ? `<span style="font-size:13px;color:#1a7f37">${pct}% de desconto</span>` : ''}
+        <span style="font-size:13px;color:#5b6b86">Valores com a central de vendas</span>
         <a class="btn btn-red" target="_blank" rel="noopener" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg + ' Modelo de interesse: ' + p.marca + ' ' + p.modelo + '.')}">Quero este modelo</a>
       </div>`;
     }).join('');
@@ -2005,7 +1983,6 @@
 
 <script>
 (function(){
-  var FONTE='Levantamento público "Modelos inverter de ar-condicionado 12.000 BTU" (nov/2026)';
   var CAT=[
     {m:'Hisense Hi-Efficiency Inverter',b:'Hisense',btu:12000,t:['inverter','frio','economico'],f:[1600,1800],cat:'Econômica'},
     {m:'Midea AirVolution Connect Inverter',b:'Midea',btu:12000,t:['inverter','wi-fi','frio','economico'],f:[1700,2000],cat:'Econômica'},
@@ -2066,7 +2043,7 @@
     res.innerHTML=lista.map(function(x){
       var c=x.it;
       if(c.f){
-        return '<article class="bsc-card" data-m="'+esc(c.m)+'"><span class="tag">'+esc(c.cat)+' · '+c.btu.toLocaleString('pt-BR')+' BTU</span><h3>'+esc(c.b)+' '+esc(c.m.replace(c.b+' ',''))+'</h3><span class="faixa">'+brl(c.f[0])+' a '+brl(c.f[1])+'</span><span class="fonte">Faixa de mercado · '+esc(FONTE.split('(')[0].trim())+'</span><button class="btn btn-red" type="button" data-ver="'+esc(c.m)+'">Ver detalhes</button></article>';
+        return '<article class="bsc-card" data-m="'+esc(c.m)+'"><span class="tag">'+esc(c.cat)+' · '+c.btu.toLocaleString('pt-BR')+' BTU</span><h3>'+esc(c.b)+' '+esc(c.m.replace(c.b+' ',''))+'</h3><span class="fonte">Valores com a central de vendas</span><button class="btn btn-red" type="button" data-ver="'+esc(c.m)+'">Ver detalhes</button></article>';
       }
       return '<article class="bsc-card" data-m="'+esc(c.m)+'"><span class="tag">Serviço</span><h3>'+esc(c.m)+'</h3><span class="fonte">'+esc(c.txt)+'</span><button class="btn btn-red" type="button" data-ver="'+esc(c.m)+'">Ver detalhes</button></article>';
     }).join('') + (total>4 && !mostrarTodos ? '<button type="button" class="btn btn-line" id="bscMais" style="grid-column:1/-1">Ver mais resultados ('+(total-4)+')</button>' : '');
@@ -2074,7 +2051,7 @@
   function detalhe(nome){
     var c=CAT.concat(SERV).find(function(x){return x.m===nome;}); if(!c) return;
     var titulo=c.f?(c.b+' '+c.m.replace(c.b+' ','')+' · '+c.btu.toLocaleString('pt-BR')+' BTU'):c.m;
-    var pontos=c.f?['Faixa de mercado: '+brl(c.f[0])+' a '+brl(c.f[1])+' (referência, não é o preço da THM).','Fonte: '+FONTE+'.','Tecnologia: '+c.t.filter(function(t){return ['inverter','wi-fi','ia'].indexOf(t)>-1;}).join(', ')+'.']:[c.txt];
+    var pontos=c.f?['Valores não são exibidos no site: fale com a central de vendas pelo WhatsApp.','Tecnologia: '+c.t.filter(function(t){return ['inverter','wi-fi','ia'].indexOf(t)>-1;}).join(', ')+'.']:[c.txt];
     det.hidden=false;
     det.innerHTML='<span class="eyebrow" style="color:#ffb3c1">Escolha selecionada</span><h3>'+esc(titulo)+'</h3><ul>'+pontos.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'+
       '<div class="bsc-acoes"><a class="btn btn-wpp" target="_blank" rel="noopener" href="'+zap('Olá! Quero negociar o '+(c.f?titulo:c.m)+'. Podem me ajudar com preço, disponibilidade e instalação?')+'">Negociar com um vendedor</a>'+
@@ -2194,57 +2171,7 @@
   topo.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 </script>
 
-<script type="module">
-  import { SUPABASE_URL, SUPABASE_KEY } from './supabase.js';
-  const WHATS3 = '556798197380';
-  const box = document.getElementById('bscWeb');
-  const inp = document.getElementById('bscQ');
-  const chips = document.querySelector('#buscador .bsc-chips');
-  const brl = (n) => Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  let timer = null, atual = 0;
-  const style = document.createElement('style');
-  style.textContent = `.bsc-web{margin-top:26px}.bsc-web h3{font-size:20px;margin-bottom:4px}.bsc-web .sub{font-size:13px;color:var(--muted);margin-bottom:14px}.bsc-web-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.bsc-web-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}.bsc-web-card .loja{font-size:12px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.06em}.bsc-web-card h4{font-size:15px;line-height:1.3}.bsc-web-card .preco{font-size:20px;font-weight:900;color:var(--navy)}.bsc-web-card .acoes{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:8px}.bsc-web-card .acoes a{text-align:center}.bsc-web .aviso{font-size:13px;color:var(--muted);margin-top:14px}.bsc-web .vazio{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}`;
-  document.head.appendChild(style);
-  const zapNeg = (titulo, preco, loja) => `https://wa.me/${WHATS3}?text=${encodeURIComponent('Olá! Vi no site da THM o ' + titulo + ' por ' + preco + (loja ? ' (' + loja + ')' : '') + '. Podem me ajudar a fechar com instalação?')}`;
-  function mostrar(d) {
-    const itens = d.resultados || [];
-    if (!itens.length) { box.innerHTML = '<div class="vazio">Não encontramos preços para essa busca. Fale com um vendedor pelo WhatsApp.</div>'; return; }
-    box.innerHTML = `<h3>Preços na internet agora</h3><p class="sub">Menor preço primeiro. Valores de lojas consultadas, não da THM. Confirme preço, frete e disponibilidade antes de comprar.</p>
-      <div class="bsc-web-grid">${itens.map((i) => `<article class="bsc-web-card">
-        <span class="loja">${esc(i.loja || 'Loja')}</span>
-        <h4>${esc(i.titulo)}</h4>
-        <span class="preco">${brl(i.preco)}</span>
-        ${i.avaliacao ? `<small>Nota ${esc(i.avaliacao)}</small>` : ''}
-        <div class="acoes">
-          ${i.link ? `<a class="btn btn-line" href="${esc(i.link)}" target="_blank" rel="noopener nofollow">Ver na loja</a>` : ''}
-          <a class="btn btn-wpp" href="${zapNeg(esc(i.titulo), brl(i.preco), esc(i.loja))}" target="_blank" rel="noopener">Negociar com um vendedor</a>
-        </div></article>`).join('')}</div>
-      <p class="aviso">Sua busca é enviada a um serviço de pesquisa de preços para trazer os resultados.</p>`;
-  }
-  async function buscar(texto) {
-    const q = texto.trim();
-    const id = ++atual;
-    if (q.length < 3) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="vazio">Buscando preços na internet...</div>';
-    try {
-      const r = await fetch(SUPABASE_URL + '/functions/v1/buscar-climatizacao', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY },
-        body: JSON.stringify({ q }),
-      });
-      const d = await r.json();
-      if (id !== atual) return;
-      if (!r.ok) { box.innerHTML = '<div class="vazio">' + esc(d.erro || 'Não foi possível buscar agora.') + ' Você pode falar com um vendedor pelo WhatsApp.</div>'; return; }
-      mostrar(d);
-    } catch (e) {
-      if (id === atual) box.innerHTML = '<div class="vazio">Não foi possível buscar agora. Tente de novo em instantes.</div>';
-    }
-  }
-  inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => buscar(inp.value), 700); });
-  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); buscar(inp.value); } });
-  chips?.addEventListener('click', (e) => { const b = e.target.closest('button[data-q]'); if (b) { clearTimeout(timer); setTimeout(() => buscar(b.dataset.q), 0); } });
-</script>
+<script src="ui.js" defer></script>
 </body>
 
 </html>
