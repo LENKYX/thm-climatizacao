@@ -1758,7 +1758,7 @@
     const mailto = 'mailto:thmclimatizacao@gmail.com?subject=' + encodeURIComponent('Orçamento pelo site — ' + (nomeCli || '')) + '&body=' + encodeURIComponent(texto);
     const urlH = url.replace(/&/g, '&amp;'), mailH = mailto.replace(/&/g, '&amp;');
     const botoes = '<span style="display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
-      '<a class="btn btn-wpp" href="' + urlH + '" target="_blank" rel="noopener">Abrir WhatsApp e enviar</a>' +
+      '<a class="btn btn-wpp" data-direto href="' + urlH + '" target="_blank" rel="noopener">Abrir WhatsApp e enviar</a>' +
       '<a class="btn btn-line" href="' + mailH + '">Enviar por e-mail</a></span>';
     try {
       const a = document.createElement('a');

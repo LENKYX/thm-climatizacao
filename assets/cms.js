@@ -5,6 +5,16 @@
   var SB = 'https://uzififnhdzfobynsbcgk.supabase.co/rest/v1';
   var KEY = 'sb_publishable_jtehBcXBxRt74KU9zW44Pw_hUi_-H2i';
 
+  /* ---------- abrir sempre no topo ---------- */
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { /* ignora */ }
+  var _hash = location.hash;
+  if (_hash === '#avaliacoes') {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignora */ }
+    _hash = '';
+    setTimeout(function () { popAval(); }, 700);
+  }
+  if (!_hash) { try { window.scrollTo(0, 0); } catch (e) { /* ignora */ } }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -119,4 +129,115 @@
       }
     });
   }
+
+  /* ================= POP-UPS: botões abrem em janelinha por cima ================= */
+  var st = document.createElement('style');
+  st.textContent = [
+    '#pop{position:fixed;inset:0;z-index:99999;background:rgba(6,16,40,.62);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}',
+    '#pop[hidden]{display:none}',
+    '.pop-card{background:#fff;border-radius:20px;max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:24px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45)}',
+    '.pop-x{position:absolute;top:12px;right:12px;border:0;background:#eef2fa;width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer;color:#0b1f4b;font-weight:700}',
+    '.pop-x:hover{background:#e2e9f7}',
+    '.pop-tit{font-size:20px;font-weight:900;color:#0b1f4b;margin:0 44px 10px 0;line-height:1.3}',
+    '.pop-txt{font-size:14.5px;color:#5b6478;line-height:1.6;margin:0}',
+    '.pop-info{background:#f3f6fc;border:1px solid #e4eaf6;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px;color:#101828;line-height:1.55}',
+    '.pop-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}',
+    '.pop-card form.form{border:0;box-shadow:none;padding:0;background:transparent}',
+    '.pop-card .orc{padding:0}'
+  ].join('');
+  document.head.appendChild(st);
+  var pop = document.createElement('div');
+  pop.id = 'pop';
+  pop.hidden = true;
+  pop.innerHTML = '<div class="pop-card"><button class="pop-x" type="button" aria-label="Fechar">✕</button><div id="popCorpo"></div></div>';
+  document.body.appendChild(pop);
+  var popCorpo = document.getElementById('popCorpo');
+  var popAoFechar = null, popTrava = '';
+  function escA(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
+  function abrePop(html, aoFechar) {
+    fechaPop();
+    popAoFechar = aoFechar || null;
+    popCorpo.innerHTML = html;
+    pop.hidden = false;
+    popTrava = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    var c = pop.querySelector('.pop-card');
+    if (c) c.scrollTop = 0;
+  }
+  function fechaPop() {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    document.body.style.overflow = popTrava;
+    if (popAoFechar) { try { popAoFechar(); } catch (e) { /* ignora */ } popAoFechar = null; }
+    popCorpo.innerHTML = '';
+  }
+  function popWhats(a) {
+    var href = a.getAttribute('href') || '#';
+    abrePop(
+      '<div class="pop-tit">💬 WhatsApp — Central de vendas</div>' +
+      '<p class="pop-txt">Fale direto com a equipe THM pelo WhatsApp. Respondemos rápido, de segunda a sexta, das 8h às 18h. Orçamento sem custo.</p>' +
+      '<div class="pop-info">📞 <b>(67) 9819-7380</b><br><span style="font-size:13px;color:#5b6478">Campo Grande - MS e região</span></div>' +
+      '<div class="pop-cta">' +
+      '<a class="btn btn-wpp" href="' + escA(href) + '" target="_blank" rel="noopener">Continuar no WhatsApp →</a>' +
+      '<button class="btn btn-ghost" type="button" data-popfecha>Agora não</button></div>'
+    );
+  }
+  function popGoogle(a) {
+    var href = a.getAttribute('href') || '#';
+    var txt = (a.textContent || '').trim();
+    var ehAval = /avalia/i.test(txt);
+    var ehFoto = /foto/i.test(txt);
+    var tit = ehFoto ? '📸 Fotos da THM' : ehAval ? '⭐ Avaliações da THM' : '📍 Como chegar até a THM';
+    var corpo;
+    if (ehAval || ehFoto) {
+      corpo = '<div class="pop-info">⭐ <b>4,9 de 5,0</b> · <b>56 avaliações</b> no Google<br>' +
+        '<span style="font-size:13.5px;color:#5b6478">Clientes reais de Campo Grande. As fotos e avaliações completas ficam no perfil oficial da empresa.</span></div>' +
+        '<div class="pop-cta">' +
+        '<a class="btn btn-red" href="' + escA(href) + '" target="_blank" rel="noopener">' + (ehFoto ? 'Ver fotos no Google' : 'Ver avaliações no Google') + ' →</a>' +
+        '<a class="btn btn-ghost" href="trabalhos.html">Ver nossos trabalhos aqui</a></div>';
+    } else {
+      corpo = '<div class="pop-info">🏠 <b>Av. Duque de Caxias, 154</b> · Vila Planalto<br>Campo Grande - MS, 79100-400</div>' +
+        '<div class="pop-cta"><a class="btn btn-red" href="' + escA(href) + '" target="_blank" rel="noopener">Abrir no Google Maps →</a></div>';
+    }
+    abrePop('<div class="pop-tit">' + tit + '</div>' + corpo);
+  }
+  function popAval() {
+    abrePop(
+      '<div class="pop-tit">⭐ Avaliações e fotos da THM</div>' +
+      '<div class="pop-info">⭐ <b>4,9 de 5,0</b> · <b>56 avaliações</b> no Google<br>' +
+      '<span style="font-size:13.5px;color:#5b6478">As avaliações e as fotos completas ficam no perfil oficial da empresa.</span></div>' +
+      '<div class="pop-cta">' +
+      '<a class="btn btn-red" href="https://maps.app.goo.gl/ZrUPCqcPPdvrSKs46" target="_blank" rel="noopener">Ver avaliações no Google →</a>' +
+      '<a class="btn btn-ghost" href="trabalhos.html">Ver nossos trabalhos aqui</a></div>'
+    );
+  }
+  function popOrcamento() {
+    var form = document.getElementById('formOrcamento');
+    if (!form) return false;
+    var ref = document.createComment('orcamento');
+    form.parentNode.insertBefore(ref, form);
+    abrePop('<div id="popOrc"></div>', function () {
+      if (ref.parentNode) { ref.parentNode.insertBefore(form, ref); ref.parentNode.removeChild(ref); }
+    });
+    document.getElementById('popOrc').appendChild(form);
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-popfecha]')) { e.preventDefault(); fechaPop(); return; }
+    var a = t.closest('a');
+    if (!a || a.closest('#pop')) return;
+    if (a.hasAttribute('data-direto')) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('wa.me') !== -1) { e.preventDefault(); popWhats(a); return; }
+    if (href.indexOf('google.com/maps') !== -1 || href.indexOf('maps.app.goo.gl') !== -1 || href.indexOf('goo.gl/maps') !== -1) { e.preventDefault(); popGoogle(a); return; }
+    if (href === '#orcamento' || href === 'index.html#orcamento') {
+      if (document.getElementById('formOrcamento')) { e.preventDefault(); popOrcamento(); }
+      return;
+    }
+    if (href === '#avaliacoes' || /index\.html#avaliacoes$/.test(href)) { e.preventDefault(); popAval(); return; }
+  }, false);
 })();
