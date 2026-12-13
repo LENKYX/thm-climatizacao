@@ -133,7 +133,7 @@
   /* ================= POP-UPS: botões abrem em janelinha por cima ================= */
   var st = document.createElement('style');
   st.textContent = [
-    '#pop{position:fixed;inset:0;z-index:99999;background:rgba(6,16,40,.62);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}',
+    '#pop{position:fixed;inset:0;z-index:99999;background:rgba(6,16,40,.62);display:flex;align-items:center;justify-content:center;padding:16px}',
     '#pop[hidden]{display:none}',
     '.pop-card{background:#fff;border-radius:20px;max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:24px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45)}',
     '.pop-x{position:absolute;top:12px;right:12px;border:0;background:#eef2fa;width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer;color:#0b1f4b;font-weight:700}',
@@ -149,10 +149,10 @@
   var pop = document.createElement('div');
   pop.id = 'pop';
   pop.hidden = true;
-  pop.innerHTML = '<div class="pop-card"><button class="pop-x" type="button" aria-label="Fechar">✕</button><div id="popCorpo"></div></div>';
+  pop.innerHTML = '<div class="pop-card"><button class="pop-x" type="button" data-popfecha aria-label="Fechar">✕</button><div id="popCorpo"></div></div>';
   document.body.appendChild(pop);
   var popCorpo = document.getElementById('popCorpo');
-  var popAoFechar = null, popTrava = '';
+  var popAoFechar = null, popTrava = '', popEstado = false, popIgnora = 0;
   function escA(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   }
@@ -165,14 +165,30 @@
     document.body.style.overflow = 'hidden';
     var c = pop.querySelector('.pop-card');
     if (c) c.scrollTop = 0;
+    // o botão "voltar" do celular fecha o pop-up antes de sair da página
+    try { if (!popEstado) { history.pushState({ thmPop: 1 }, ''); popEstado = true; } } catch (e) { /* ignora */ }
   }
-  function fechaPop() {
+  function fechaPop(semHist) {
     if (pop.hidden) return;
     pop.hidden = true;
     document.body.style.overflow = popTrava;
     if (popAoFechar) { try { popAoFechar(); } catch (e) { /* ignora */ } popAoFechar = null; }
     popCorpo.innerHTML = '';
+    if (!semHist && popEstado) {
+      popEstado = false;
+      popIgnora++;
+      try { history.back(); } catch (e) { popIgnora = Math.max(0, popIgnora - 1); }
+    }
   }
+  window.addEventListener('popstate', function () {
+    if (popIgnora > 0) { popIgnora--; return; }
+    if (pop.hidden) { popEstado = false; return; }
+    popEstado = false;
+    fechaPop(true);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !pop.hidden) fechaPop();
+  });
   function popWhats(a) {
     var href = a.getAttribute('href') || '#';
     abrePop(
@@ -228,11 +244,12 @@
     var t = e.target;
     if (!t || !t.closest) return;
     if (t.closest('[data-popfecha]')) { e.preventDefault(); fechaPop(); return; }
+    if (t === pop) { fechaPop(); return; }
     var a = t.closest('a');
     if (!a || a.closest('#pop')) return;
     if (a.hasAttribute('data-direto')) return;
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('wa.me') !== -1) { e.preventDefault(); popWhats(a); return; }
+    if (/wa\.me\/\d/.test(href)) { e.preventDefault(); popWhats(a); return; }
     if (href.indexOf('google.com/maps') !== -1 || href.indexOf('maps.app.goo.gl') !== -1 || href.indexOf('goo.gl/maps') !== -1) { e.preventDefault(); popGoogle(a); return; }
     if (href === '#orcamento' || href === 'index.html#orcamento') {
       if (document.getElementById('formOrcamento')) { e.preventDefault(); popOrcamento(); }

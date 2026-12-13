@@ -30,7 +30,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,19,49,.96);backdrop-fi
 .menu a:hover{color:#fff}
 .menu a,.nav .btn{white-space:nowrap}
 .nav .btn{padding:11px 18px;font-size:14px}
-@media(max-width:960px){.menu{display:none}}
+@media(max-width:960px){
+  .nav{flex-wrap:wrap;height:auto;padding:12px 0;row-gap:6px}
+  .menu{display:flex;order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .menu::-webkit-scrollbar{display:none}
+}
 .hero{position:relative;overflow:hidden;color:#fff;padding:90px 0 96px;background:radial-gradient(800px 480px at 85% 10%,rgba(200,16,46,.35),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(22,53,122,.9),transparent 60%),linear-gradient(135deg,#071331 0%,var(--navy) 55%,#10295e 100%)}
 .hero .eyebrow{color:#ff7d91}
 .hero .eyebrow::before{background:#ff7d91}
