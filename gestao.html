@@ -22,9 +22,6 @@ a,label,summary{-webkit-tap-highlight-color:transparent}
 .login-card{background:#fff;border-radius:22px;padding:32px 28px;width:100%;max-width:420px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
 .login-logo{font-size:24px;font-weight:900;color:var(--navy);text-align:center;margin-bottom:6px}
 .login-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px}
-.abas{display:flex;gap:8px;margin-bottom:18px;background:var(--bg);border-radius:12px;padding:4px}
-.aba{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;color:var(--muted)}
-.aba.on{background:var(--navy);color:#fff}
 .frm label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:var(--navy)}
 .frm input[type=text],.frm input[type=email],.frm input[type=password],.frm input[type=tel]{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px}
 .frm input:focus{outline:none;border-color:var(--navy)}
@@ -34,9 +31,6 @@ a,label,summary{-webkit-tap-highlight-color:transparent}
 .lnk:hover{color:var(--navy);text-decoration:underline}
 .msg-login{margin-top:12px;font-size:13px;font-weight:600;text-align:center;min-height:18px}
 .msg-login.err{color:var(--red)}.msg-login.ok{color:var(--ok)}
-.chk-dono{display:flex;gap:9px;align-items:flex-start;margin-top:14px;background:#fff7ed;border:1px solid #fed7aa;border-radius:11px;padding:11px 12px;font-size:13px}
-.chk-dono input{margin-top:2px;width:17px;height:17px}
-.chk-dono b{color:#9a3412}
 
 /* ===== APP ===== */
 #app{display:flex;min-height:100vh}
@@ -193,34 +187,11 @@ table.pln th.x{background:#122a5e;text-align:center}
 <div id="telaLogin" class="login-tela">
   <div class="login-card">
     <div class="login-logo">❄️ THM <span style="color:var(--red)">Gestão</span></div>
-    <div class="login-sub">Área restrita — empresa, equipe e operação</div>
-    <div class="abas">
-      <button type="button" class="aba on" id="abaEntrar">Entrar</button>
-      <button type="button" class="aba" id="abaCriar">Criar acesso</button>
-    </div>
+    <div class="login-sub">Área restrita — administradores da empresa</div>
     <form class="frm" id="formEntrar" autocomplete="on">
-      <label for="lnEmail">E-mail</label>
-      <input type="email" id="lnEmail" required autocomplete="username" placeholder="voce@empresa.com">
-      <label for="lnSenha">Senha</label>
-      <input type="password" id="lnSenha" required autocomplete="current-password" placeholder="••••••••">
+      <label for="lnSenha">Senha do administrador</label>
+      <input type="password" id="lnSenha" required autocomplete="current-password" placeholder="••••••••" autofocus>
       <button class="btn-login" type="submit">Entrar</button>
-      <button class="lnk" type="button" id="btnEsqueci">Esqueci minha senha</button>
-    </form>
-    <form class="frm" id="formCriar" hidden autocomplete="on">
-      <label for="crNome">Nome completo</label>
-      <input type="text" id="crNome" required placeholder="Seu nome">
-      <label for="crTel">WhatsApp</label>
-      <input type="tel" id="crTel" placeholder="(67) 99999-9999">
-      <label for="crEmail">E-mail</label>
-      <input type="email" id="crEmail" required autocomplete="username" placeholder="voce@empresa.com">
-      <label for="crSenha">Senha (mínimo 6 caracteres)</label>
-      <input type="password" id="crSenha" required minlength="6" autocomplete="new-password" placeholder="••••••••">
-      <label class="chk-dono" id="chkDonoLinha" hidden>
-        <input type="checkbox" id="crDono">
-        <span><b>Sou o dono da empresa.</b> Esta conta será a administradora (aparece uma única vez, enquanto não existe dono).</span>
-      </label>
-      <button class="btn-login" type="submit">Criar acesso</button>
-      <button class="lnk" type="button" id="btnVoltarLogin">Já tenho conta — entrar</button>
     </form>
     <p class="msg-login" id="loginMsg"></p>
   </div>
@@ -316,50 +287,21 @@ function mostraLogin() {
   $('#app').hidden = true;
   loginMsg('');
 }
-$('#abaEntrar').onclick = () => { $('#abaEntrar').classList.add('on'); $('#abaCriar').classList.remove('on'); $('#formEntrar').hidden = false; $('#formCriar').hidden = true; loginMsg(''); };
-$('#abaCriar').onclick = async () => {
-  $('#abaCriar').classList.add('on'); $('#abaEntrar').classList.remove('on'); $('#formEntrar').hidden = true; $('#formCriar').hidden = false; loginMsg('');
-  const { data } = await supabase.rpc('tem_dono');
-  $('#chkDonoLinha').hidden = !!data; /* só aparece enquanto não há dono */
-  $('#crDono').checked = !data; /* primeiro acesso já vem marcado como dono */
-};
-$('#btnVoltarLogin').onclick = () => $('#abaEntrar').click();
-
+const ADMIN_EMAIL = 'admin@thmclimatizacao.com.br';
+function normSenha(v) {
+  var s = String(v || '').toLowerCase().replace(/[^0-9a-z]/g, '');
+  var m = s.match(/^(\d+)([a-z]*)$/);
+  if (!m) return String(v || '');
+  var d = m[1];
+  if (d.length === 10 && d.indexOf('67') === 0) d = '55' + d;
+  return d + m[2];
+}
 $('#formEntrar').onsubmit = async (ev) => {
   ev.preventDefault();
   loginMsg('Entrando…', 'ok');
-  const { data, error } = await supabase.auth.signInWithPassword({ email: $('#lnEmail').value.trim(), password: $('#lnSenha').value });
-  if (error) { loginMsg(error.message.includes('Invalid login') ? 'E-mail ou senha incorretos.' : 'Não foi possível entrar: ' + error.message, 'err'); return; }
+  const { data, error } = await supabase.auth.signInWithPassword({ email: ADMIN_EMAIL, password: normSenha($('#lnSenha').value) });
+  if (error) { loginMsg(error.message.includes('Invalid login') ? 'Senha incorreta.' : 'Não foi possível entrar: ' + error.message, 'err'); return; }
   try { await entraApp(data.user); } catch (e) { loginMsg('Não foi possível abrir o painel: ' + ((e && e.message) || e), 'err'); }
-};
-$('#btnEsqueci').onclick = async () => {
-  const email = $('#lnEmail').value.trim();
-  if (!email) { loginMsg('Digite seu e-mail acima para recuperar a senha.', 'err'); return; }
-  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/gestao.html' });
-  loginMsg(error ? 'Não foi possível enviar agora: ' + error.message : 'Se o e-mail existir, chega uma mensagem de redefinição.', error ? 'err' : 'ok');
-};
-
-$('#formCriar').onsubmit = async (ev) => {
-  ev.preventDefault();
-  const nome = $('#crNome').value.trim(), email = $('#crEmail').value.trim(), senha = $('#crSenha').value, tel = $('#crTel').value.trim();
-  loginMsg('Criando acesso…', 'ok');
-  const { data, error } = await supabase.auth.signUp({ email, password: senha, options: { data: { nome } } });
-  if (error) {
-    loginMsg(error.message.includes('already registered') ? 'Este e-mail já tem acesso — use a aba Entrar.' : 'Não foi possível criar: ' + error.message, 'err');
-    return;
-  }
-  const uid = data.user?.id;
-  if (!uid) { loginMsg('Confirme o e-mail enviado e entre em seguida.', 'ok'); return; }
-  const { data: tem } = await supabase.rpc('tem_dono');
-  if (!tem) { /* primeiro acesso da empresa: este usuário SEMPRE vira o dono */
-    const { error: e2 } = await supabase.rpc('criar_dono', { p_user: uid, p_nome: nome });
-    if (e2) { loginMsg('Conta criada, mas não virou dono: ' + e2.message, 'err'); return; }
-  } else {
-    const { error: e3 } = await supabase.rpc('registrar_acesso', { p_nome: nome, p_telefone: tel || null });
-    if (e3) { loginMsg('Conta criada, mas o cadastro falhou: ' + e3.message, 'err'); return; }
-  }
-  if (data.session) { await entraApp(data.user); }
-  else { $('#abaEntrar').click(); loginMsg('Conta criada! Entre com seu e-mail e senha.', 'ok'); }
 };
 
 $('#btnSair').onclick = async () => { await supabase.auth.signOut(); location.reload(); };
@@ -375,7 +317,7 @@ async function entraApp(user) {
     $('#userName').textContent = user.email || '';
     $('#userPapel').textContent = 'Acesso aguardando aprovação';
     $('#tituloView').textContent = 'Acesso pendente';
-    $('#view').innerHTML = '<div class="vazio"><b>Seu acesso ainda não foi liberado.</b><br>Peça ao dono da empresa para aprovar seu cadastro no painel dele.<br><br><button class="btn btn-sec" type="button" onclick="location.reload()">Atualizar</button> <button class="btn btn-pri" type="button" id="pendSair">Sair</button></div>';
+    $('#view').innerHTML = '<div class="vazio"><b>Seu acesso ainda não foi liberado.</b><br>Peça ao administrador da empresa para liberar este acesso no painel.<br><br><button class="btn btn-sec" type="button" onclick="location.reload()">Atualizar</button> <button class="btn btn-pri" type="button" id="pendSair">Sair</button></div>';
     $('#pendSair').onclick = async () => { await supabase.auth.signOut(); location.reload(); };
     return;
   }
@@ -385,7 +327,7 @@ async function entraApp(user) {
   $('#telaLogin').hidden = true;
   $('#app').hidden = false;
   $('#userName').textContent = EU.nome;
-  $('#userPapel').textContent = eDono() ? 'Dono · administrador' : 'Equipe';
+  $('#userPapel').textContent = eDono() ? 'Administrador' : 'Equipe';
   montaMenu();
   const inicial = eDono() ? 'painel' : 'chat';
   abre(inicial);
