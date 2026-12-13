@@ -1930,15 +1930,22 @@
     setOpcoes(OPCOES_INICIAIS);
   }
 
-  BOT_OPEN.addEventListener('click', function(){ BOT.classList.add('open'); iniciar(); TXT.focus(); });
-  document.getElementById('botFechar').addEventListener('click', function(){ BOT.classList.remove('open'); });
-  FORM.addEventListener('submit', function(ev){
+  if (BOT_OPEN) BOT_OPEN.addEventListener('click', function(){ BOT.classList.add('open'); iniciar(); TXT.focus(); });
+  var BF = document.getElementById('botFechar');
+  if (BF) BF.addEventListener('click', function(){ BOT.classList.remove('open'); });
+  if (FORM) FORM.addEventListener('submit', function(ev){
     ev.preventDefault();
     var t = TXT.value.trim();
     if (!t) return;
     TXT.value = '';
     addMsg(t, 'user');
     tratarTexto(t);
+  });
+  // O assistente abre pelo menu "Ajuda" (renderizado depois deste script):
+  // ao clicar em "Assistente", inicia a conversa com a saudação.
+  document.addEventListener('click', function(ev){
+    var it = ev.target && ev.target.closest && ev.target.closest('a.ajuda-item');
+    if (it && it.textContent.indexOf('Assistente') !== -1) { iniciar(); if (TXT) TXT.focus(); }
   });
 })();
 </script>
