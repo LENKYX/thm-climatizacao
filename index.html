@@ -399,6 +399,20 @@
   /* Botões flutuantes antigos removidos — substituídos pelo menu de ajuda unificado */
   .bot{bottom:200px!important}
   @media(max-width:640px){.bot{left:8px!important;right:8px!important;bottom:8px!important}}
+  /* ===== Menu de ajuda unificado ===== */
+  .ajuda-wrap{position:fixed;left:14px;bottom:14px;z-index:9990}
+  .ajuda-btn{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:12px 20px 12px 13px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:14.5px;box-shadow:0 16px 34px -12px rgba(0,0,0,.55);cursor:pointer;transition:transform .16s ease,background .16s ease}
+  .ajuda-btn:hover{background:#132c62;transform:translateY(-2px)}
+  .ajuda-btn[aria-expanded="true"]{background:var(--red)}
+  .ajuda-ico{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);font-size:14px;font-weight:900;line-height:1}
+  .ajuda-btn[aria-expanded="true"] .ajuda-ico{background:rgba(255,255,255,.22)}
+  .ajuda-menu{position:absolute;left:0;bottom:calc(100% + 12px);min-width:246px;max-width:calc(100vw - 28px);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 34px 70px -28px rgba(4,12,32,.65);padding:8px;display:none;flex-direction:column;gap:2px}
+  .ajuda-menu.open{display:flex;animation:ajudaSobe .18s ease}
+  @keyframes ajudaSobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .ajuda-item{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:0;border-radius:12px;background:none;color:var(--navy);font:inherit;font-weight:700;font-size:14.5px;text-decoration:none;text-align:left;cursor:pointer;transition:background .14s ease}
+  .ajuda-item:hover{background:#eef3ff}
+  .ajuda-ic{font-size:17px;line-height:1}
+  @media(max-width:640px){.ajuda-wrap{left:10px;bottom:10px}.ajuda-menu{min-width:230px}}
 </style>
 <style id="unbadge">#nl-badge-frame,#nl-badge,#netlify-badge,.netlify-badge,[data-netlify-badge],[id^="nl-badge"],iframe[src*="netlify.com/badge"],iframe[src*="netlify-badge"],iframe[src*="app.netlify.com/badge"]{display:none!important}</style>
 <style id="eq-css">
@@ -1102,32 +1116,49 @@
     </div>
     <div class="copy"><span>© 2026 THM Climatização. Todos os direitos reservados.</span><span>Seg a Sex · 08h às 18h</span></div>
   </div>
-<div class="share-social" style="max-width:1200px;margin:0 auto;padding:26px 22px 0;border-top:1px solid rgba(255,255,255,.12);color:#fff;font-family:inherit">
-  <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start">
-    <div>
-      <strong style="display:block;margin-bottom:10px">Siga a THM</strong>
-      <div id="redesSeguir" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<div class="share-social">
+  <div class="share-cols">
+    <div class="share-col">
+      <strong class="share-tit">Siga a THM</strong>
+      <div id="redesSeguir" class="sh-grid"></div>
     </div>
-    <div>
-      <strong style="display:block;margin-bottom:10px">Compartilhe esta página</strong>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <div class="share-col">
+      <strong class="share-tit">Compartilhe esta página</strong>
+      <div class="sh-grid">
         <a data-share="whatsapp" target="_blank" rel="noopener" class="sh">WhatsApp</a>
         <a data-share="facebook" target="_blank" rel="noopener" class="sh">Facebook</a>
         <a data-share="x" target="_blank" rel="noopener" class="sh">X</a>
         <a data-share="linkedin" target="_blank" rel="noopener" class="sh">LinkedIn</a>
         <a data-share="telegram" target="_blank" rel="noopener" class="sh">Telegram</a>
-        <a data-share="email" class="sh">E-mail</a><a class="sh" href="#qr">Adesivo QR</a>
-        <button type="button" id="copiarLinkSite" class="sh" style="cursor:pointer">Copiar link (Instagram e outros)</button>
-        <button type="button" id="maisOpcoesSite" class="sh" style="cursor:pointer;display:none">Mais opções</button>
-        <button type="button" id="salvarContato" class="sh" style="cursor:pointer">Salvar contato da THM</button>
-        <button type="button" id="instalarDiscreto" class="sh" style="cursor:pointer">Instalar app</button>
-        <button type="button" id="indicarAmigo" class="sh" style="cursor:pointer">Indicar e ganhar desconto</button>
+        <a data-share="email" class="sh">E-mail</a>
       </div>
-      <p id="copiadoSite" style="font-size:12px;opacity:.8;margin-top:6px;min-height:16px"></p>
+      <div class="sh-grid sh-grid-2">
+        <a class="sh" href="#qr">Adesivo QR</a>
+        <button type="button" id="copiarLinkSite" class="sh">Copiar link (Instagram e outros)</button>
+        <button type="button" id="maisOpcoesSite" class="sh" style="display:none">Mais opções</button>
+        <button type="button" id="salvarContato" class="sh">Salvar contato da THM</button>
+        <button type="button" id="instalarDiscreto" class="sh">Instalar app</button>
+        <button type="button" id="indicarAmigo" class="sh">Indicar e ganhar desconto</button>
+      </div>
+      <p id="copiadoSite" class="sh-aviso"></p>
     </div>
   </div>
 </div>
-<style>.sh{display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:transparent}.sh:hover{background:rgba(255,255,255,.12)}.rede-seg{display:inline-flex;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:13px;font-weight:700}</style>
+<style>
+.share-social{max-width:1200px;margin:0 auto;padding:30px 22px 12px;border-top:1px solid rgba(255,255,255,.12);color:#fff}
+.share-cols{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.share-col{flex:1 1 320px;min-width:0}
+.share-tit{display:flex;align-items:center;gap:9px;font-size:15px;margin:0 0 13px}
+.share-tit::before{content:"";width:16px;height:3.5px;border-radius:3px;background:var(--red)}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.sh-grid-2{margin-top:9px}
+.sh{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;background:rgba(255,255,255,.06);cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.sh:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.36);transform:translateY(-2px)}
+.sh:active{transform:scale(.97)}
+.sh-aviso{font-size:12.5px;opacity:.85;margin:11px 0 0;min-height:16px}
+.rede-seg{display:flex;align-items:center;justify-content:center;min-height:48px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;transition:transform .16s ease,background .16s ease}
+.rede-seg:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+</style>
 <script>
 (function(){
   // Redes oficiais da THM: preencha as URLs. Enquanto estiverem vazias, o botão não aparece.
