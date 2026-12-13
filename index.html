@@ -775,7 +775,7 @@
     </div>
     <div class="busca-wrap"><input id="buscaProd" type="search" placeholder="Buscar produto, marca ou modelo..." aria-label="Buscar produto"></div>
     <div class="chipsf" id="filtros"></div>
-    <div class="prods" id="produtos"><div class="loja-aviso" style="grid-column:1/-1">Carregando produtos...</div></div>
+    <div class="prods" id="produtosGrid"><div class="loja-aviso" style="grid-column:1/-1">Carregando produtos...</div></div>
     <p class="legal">Valores, condições de pagamento, prazo de entrega e garantia do fabricante são informados pela central de vendas antes da compra. A instalação é cotada após a visita técnica. Confirme disponibilidade pelo WhatsApp antes de visitar a loja.</p>
     <div class="confianca"><span>Condições, prazo e garantia informados antes da compra</span><span>Atendimento somente em Campo Grande-MS</span><span>Pagamento combinado com a equipe</span><span>Garantia do serviço por escrito</span></div>
   </div>
@@ -1258,7 +1258,7 @@
 
   document.getElementById('buscaProd')?.addEventListener('input', () => renderProdutos());
   function renderProdutos() {
-    const cont = document.getElementById('produtos');
+    const cont = document.getElementById('produtosGrid');
     const lista = produtosCache
       .filter(p => filtroTipo === 'Todos' || p.tipo === filtroTipo)
       .filter(p => { const q = (document.getElementById('buscaProd')?.value || '').trim().toLowerCase(); return !q || Object.values(p).filter(v => typeof v === 'string').join(' ').toLowerCase().includes(q); })
@@ -1285,7 +1285,7 @@
   }
 
   async function carregarLoja() {
-    const cont = document.getElementById('produtos');
+    const cont = document.getElementById('produtosGrid');
     const { data, error } = await supabase.from('produtos').select('id,empresa_id,marca,modelo,tipo,btu,descricao,imagem_url,destaque,ativo,promo_titulo,promo_ate,link_compra').eq('empresa_id', EMPRESA_ID).eq('ativo', true);
     if (error) { cont.innerHTML = '<div class="loja-aviso" style="grid-column:1/-1">Não foi possível carregar os produtos agora.</div>'; return; }
     produtosCache = data || [];
